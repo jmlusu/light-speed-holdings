@@ -4,11 +4,8 @@ import { BigImageSection } from '../components/site/BigImageSection';
 import { ProofPosturePanel } from '../components/home/ProofPosturePanel';
 import { ImageCarousel } from '../components/site/ImageCarousel';
 import { InfographicBlock } from '../components/site/InfographicBlock';
-import { WhatWeBuildGrid } from '../components/home/WhatWeBuildGrid';
-import { HAOMTGVSection } from '../components/home/HAOMTGVSection';
-import { IntentToExecutionLifecycle } from '../components/home/IntentToExecutionLifecycle';
-import { InsightsSection } from '../components/home/InsightsSection';
-import { AboutSection } from '../components/home/AboutSection';
+import { AboutSection } from '../components/AboutSection';
+import { FeatureRows } from '../components/FeatureRows';
 import { FaqSection } from '../components/site/FaqSection';
 import { DistinctCTA } from '../components/DistinctCTA';
 
@@ -21,14 +18,18 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) 
   const isLight = theme === 'light';
 
   return (
-    <div className={`relative min-h-screen ${isLight ? 'bg-[#F7F8F9] text-ls-navy' : 'bg-[#0A0D14] text-white'}`}>
-      <div className={`fixed inset-0 z-0 pointer-events-none ${isLight ? 'bg-[#F7F8F9]' : 'bg-[#0A0D14]'}`} aria-hidden="true" />
+    <div className="relative min-h-screen">
+      <div
+        className="fixed inset-0 z-0 pointer-events-none"
+        style={{ backgroundColor: isLight ? '#F7F8F9' : '#0A0D14' }}
+        aria-hidden="true"
+      />
 
       <main id="main-content" className="relative z-10 w-full">
-        {/* Sequence 1 - HERO */}
+        {/* Sequence 1 - HERO (Cinematic Hero — unchanged) */}
         <HeroSection theme={theme} onRequestBriefing={onRequestBriefing} />
 
-        {/* Sequence 2 - BIG IMAGERY / MISSION */}
+        {/* Sequence 2 - BIG IMAGERY / MISSION (Full-bleed triptych — unchanged) */}
         <BigImageSection
           theme={theme}
           src="/assets/images/identity_triptych_foundations_1793818127924.avif"
@@ -36,44 +37,38 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) 
           caption="ASPIRE. ACT. ACHIEVE. - building AI-native companies from Malawi to Africa."
         />
 
-        {/* Honest posture, visible early without adding a primary choice */}
+        {/* Sequence 3 - HONEST POSTURE (Standalone surface — unchanged) */}
         <ProofPosturePanel theme={theme} />
 
-        {/* Sequence 3 - VISUAL STORY (carousel) */}
-        <ImageCarousel
+        {/* Sequence 4 - FEATURE ROWS (Varied layout) */}
+        <FeatureRows
           theme={theme}
-          images={[
-            { src: '/assets/images/pharos_editorial_hero_1793817662034.avif', alt: 'Pharos editorial', caption: 'Pharos - thought leadership for agentic AI.' },
-            { src: '/assets/images/pharos_canonical_architecture_1793817675241.avif', alt: 'Canonical architecture', caption: 'Canonical architecture.' },
-            { src: '/assets/aistudio/lightspeed_malawi_map_rightside_292682fa.jpg', alt: 'Malawi map', caption: 'From Malawi to Africa.' },
+          eyebrow="PHAROS HIGHLIGHTS"
+          title="Governed Agentic Operations"
+          rows={[
+            {
+              title: 'Human Authority',
+              lead: 'Strategic intent and boundary definition keep human directors in control of commercial objectives, risk limits, and budgets.',
+              divider: false,
+            },
+            {
+              title: 'Orchestration',
+              lead: 'The orchestrator turns intent into a directed task graph with explicit checkpoints, preserving deterministic execution paths.',
+              divider: 'cyan',
+            },
+            {
+              title: 'Persistent Memory',
+              lead: 'Contextual knowledge retrieval from isolated memory for compliance rules, historical precedents, and context vectors.',
+              divider: 'navy',
+            },
           ]}
+          layout="stacked"
         />
 
-        {/* Sequence 4 - MISSION / VISION / VALUES INFOGRAPHIC */}
-        <InfographicBlock
-          theme={theme}
-          title="Mission, Vision & Values"
-          items={[
-            { label: 'Mission', value: 'Build AI-native companies', image: '/assets/aistudio/AI_Venture_Studio_Lifecycle_Pipeline_30708830.png' },
-            { label: 'Vision', value: 'AI-native Africa', image: '/assets/diagrams/micro-illustrations/glyph-governance.svg' },
-            { label: 'Values', value: 'Aspire. Act. Achieve.', image: '/assets/diagrams/micro-illustrations/glyph-orchestration.svg' },
-          ]}
-        />
+        {/* Sequence 5 - ABOUT US (About section — unchanged) */}
+        <AboutSection theme={theme} onOpenContactModal={() => onRequestBriefing?.('briefing')} />
 
-        {/* Sequence 5 - COMMERCIAL SOLUTIONS OVERVIEW */}
-        <WhatWeBuildGrid theme={theme} />
-
-        {/* Sequence 6 - TECHNICAL GOVERNANCE */}
-        <HAOMTGVSection theme={theme} />
-        <IntentToExecutionLifecycle theme={theme} />
-
-        {/* Sequence 9 - PHAROS HIGHLIGHTS */}
-        <InsightsSection theme={theme} />
-
-        {/* Sequence 10 - WHO WE ARE */}
-        <AboutSection theme={theme} />
-
-        {/* Sequence 11 - FAQ */}
+        {/* Sequence 6 - FAQ (FaqSection — unchanged) */}
         <FaqSection theme={theme} id="faq" />
 
         {/* Final CTA */}
