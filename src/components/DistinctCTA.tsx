@@ -33,8 +33,6 @@ export const DistinctCTA: React.FC<DistinctCTAProps> = ({
           className="w-full h-full object-cover object-center transition-all duration-700 opacity-70 filter saturate-110 brightness-100"
           loading="lazy"
         />
-        {/* Darker Atmospheric Scrim Overlay for maximum typography legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070A40]/85 via-[#070A40]/70 to-[#070A40]/90" />
       </div>
 
       <div className={`max-w-7xl mx-auto relative z-20 w-full ${editorial ? 'grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-end' : 'text-center space-y-8 sm:space-y-10'}`}>
