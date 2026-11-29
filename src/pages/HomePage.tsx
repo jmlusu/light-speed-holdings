@@ -1,7 +1,6 @@
 import React from 'react';
 import { HeroSection } from '../components/HeroSection';
 import { BigImageSection } from '../components/site/BigImageSection';
-import { ProofPosturePanel } from '../components/home/ProofPosturePanel';
 import { ImageCarousel } from '../components/site/ImageCarousel';
 import { InfographicBlock } from '../components/site/InfographicBlock';
 import { AboutSection } from '../components/AboutSection';
@@ -37,10 +36,7 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) 
           caption="ASPIRE. ACT. ACHIEVE. - building AI-native companies from Malawi to Africa."
         />
 
-        {/* Sequence 3 - HONEST POSTURE (Standalone surface — unchanged) */}
-        <ProofPosturePanel theme={theme} />
-
-        {/* Sequence 4 - FEATURE ROWS (Varied layout) */}
+        {/* Sequence 3 - FEATURE ROWS (Varied layout) */}
         <FeatureRows
           theme={theme}
           eyebrow="PHAROS HIGHLIGHTS"
