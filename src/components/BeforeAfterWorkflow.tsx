@@ -274,46 +274,47 @@ export const BeforeAfterWorkflow: React.FC<BeforeAfterWorkflowProps> = ({ theme 
         {/* =========================================================================
             SECTION HEADER
             ========================================================================= */}
-        <div className="text-center max-w-4xl mx-auto mb-12 space-y-5">
+        <div className="mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end">
 
-          {/* Category Badge */}
-          <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-mono font-bold tracking-widest uppercase shadow-lg ${
-            isLight ? 'bg-white border-slate-300 text-[#070A40]' : 'bg-[#070A40]/90 border-slate-700/80 text-slate-200'
-          }`}>
-            <span className="w-2 h-2 rounded-sm bg-[#E63946] rotate-45 animate-pulse" />
-            <span>WORKFLOW COLLAPSING ARCHITECTURE</span>
+          {/* Category Badge + Editorial Headline */}
+          <div className="lg:col-span-8">
+            <div className={`inline-flex items-center gap-2 px-3 py-1.5 border-l-2 border-l-[#E63946] text-xs font-mono font-bold tracking-widest uppercase ${
+              isLight ? 'text-[#070A40]' : 'text-slate-200'
+            }`}>
+              <span className="w-2 h-2 rounded-sm bg-[#E63946] rotate-45 animate-pulse" />
+              <span>WORKFLOW COLLAPSING ARCHITECTURE</span>
+            </div>
+
+            <h2 className={`mt-6 text-4xl sm:text-6xl lg:text-7xl font-black font-display tracking-tight leading-[0.95] ${
+              isLight ? 'text-[#070A40]' : 'text-white'
+            }`}>
+              Governed AI-Native Operations
+            </h2>
           </div>
 
-          {/* Main Title with Cyan Accent */}
-          <h2 className={`text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight leading-tight ${
-            isLight ? 'text-[#070A40]' : 'text-white'
-          }`}>
-            Governed AI-Native Operations
-          </h2>
+          {/* Supporting Copy + Tagline */}
+          <div className="lg:col-span-4 lg:pb-2">
+            <p className={`text-base sm:text-lg leading-relaxed font-sans font-medium ${
+              isLight ? 'text-[#6B7280]' : 'text-[#9CA3AF]'
+            }`}>
+              LightSpeed replaces fragmented tools and manual handoffs with governed execution graphs.
+            </p>
 
-          {/* Supporting Copy */}
-          <p className={`text-base sm:text-lg leading-relaxed max-w-3xl mx-auto font-sans font-medium ${
-            isLight ? 'text-[#6B7280]' : 'text-[#9CA3AF]'
-          }`}>
-            LightSpeed replaces fragmented tools and manual handoffs with governed execution graphs.
-          </p>
-
-          {/* Corporate Tagline & Cyan Dividers */}
-          <div className="pt-1 flex items-center justify-center gap-4 text-xs font-mono tracking-widest text-[#00BFFF] font-bold">
-            <div className="h-px w-16 sm:w-28 bg-gradient-to-r from-transparent via-[#00BFFF]/60 to-[#00BFFF]" />
-            <span className="text-[#00BFFF] drop-shadow-[0_0_8px_rgba(0,191,255,0.4)]">
-              ASPIRE. ACT. ACHIEVE.
-            </span>
-            <div className="h-px w-16 sm:w-28 bg-gradient-to-l from-transparent via-[#00BFFF]/60 to-[#00BFFF]" />
+            <div className="mt-6 flex items-center gap-3 text-xs font-mono tracking-widest text-[#00BFFF] font-bold">
+              <div className="h-px w-10 bg-[#00BFFF]" />
+              <span className="text-[#00BFFF]">
+                ASPIRE. ACT. ACHIEVE.
+              </span>
+            </div>
           </div>
         </div>
 
         {/* =========================================================================
             INTERACTIVE CONTROLS BAR (Filters & Simulation Trigger)
             ========================================================================= */}
-        <div className="mb-10 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl border backdrop-blur-xl transition-all duration-300 shadow-lg ${
-          isLight ? 'bg-white/80 border-slate-200' : 'bg-[#070A40]/80 border-white/10'
-        }">
+        <div className={`mb-12 flex flex-col sm:flex-row items-center justify-between gap-4 py-4 border-y transition-colors duration-300 ${
+          isLight ? 'border-slate-200' : 'border-white/10'
+        }`}>
           {/* Filter Tabs */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-mono font-bold text-[#9CA3AF] uppercase mr-2 flex items-center gap-1">
@@ -380,37 +381,29 @@ export const BeforeAfterWorkflow: React.FC<BeforeAfterWorkflowProps> = ({ theme 
         {/* =========================================================================
             COMPARISON CONTAINER (3-COLUMN DESKTOP SPLIT)
             ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center relative">
 
           {/* ─────────────────────────────────────────────────────────────
               LEFT PANEL: TRADITIONAL OPERATIONS (Red #E63946 Theme)
               ───────────────────────────────────────────────────────────── */}
-          <div className={`lg:col-span-5 rounded-3xl p-6 sm:p-8 relative overflow-hidden transition-all duration-300 backdrop-blur-2xl border shadow-2xl ${
-            isLight
-              ? 'bg-white/95 border-[#E63946]/30 shadow-red-500/10'
-              : 'bg-[#070A40]/90 border-[#E63946]/40 shadow-[0_0_50px_rgba(230,57,70,0.2)]'
-          }`}>
+          <div className="lg:col-span-5 relative border-t-2 border-t-[#E63946] pt-6">
             {/* Corner Ambient Glow Accent */}
-            <div className="absolute top-0 left-0 w-32 h-32 bg-[#E63946]/20 rounded-br-full blur-2xl pointer-events-none" />
+            <div className="absolute -top-6 left-0 w-24 h-24 bg-[#E63946]/10 rounded-br-full blur-3xl pointer-events-none" />
 
             {/* Header Lockup */}
-            <div className="flex items-center justify-between pb-5 border-b border-[#E63946]/20">
+            <div className="pb-6 border-b border-[#E63946]/20">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#E63946] to-red-950 p-0.5 shadow-lg shadow-[#E63946]/30 flex items-center justify-center shrink-0">
-                  <div className={`w-full h-full rounded-[14px] flex items-center justify-center ${
-                    isLight ? 'bg-red-50 text-[#E63946]' : 'bg-[#120407] text-[#E63946]'
-                  }`}>
-                    <Layers className="w-6 h-6 text-[#E63946]" />
-                  </div>
+                <div className="w-11 h-11 rounded-lg flex items-center justify-center shrink-0 bg-[#E63946]/10 text-[#E63946]">
+                  <Layers className="w-5 h-5 text-[#E63946]" />
                 </div>
 
                 <div>
-                  <h3 className={`text-xl sm:text-2xl font-black font-display ${
+                  <h3 className={`text-2xl sm:text-3xl font-black font-display tracking-tight ${
                     isLight ? 'text-[#070A40]' : 'text-white'
                   }`}>
                     Traditional Operations
                   </h3>
-                  <p className="text-[11px] font-mono font-bold text-[#E63946] tracking-widest uppercase mt-0.5">
+                  <p className="text-[11px] font-mono font-bold text-[#E63946] tracking-widest uppercase mt-1">
                     FRAGMENTED · SLOW · SILOED
                   </p>
                 </div>
@@ -418,7 +411,7 @@ export const BeforeAfterWorkflow: React.FC<BeforeAfterWorkflowProps> = ({ theme 
             </div>
 
             {/* Kicker Subhead */}
-            <p className={`text-xs font-mono mt-4 mb-5 ${
+            <p className={`text-xs font-mono mt-6 mb-6 ${
               isLight ? 'text-[#6B7280]' : 'text-[#9CA3AF]'
             }`}>
               Click or hover any operational challenge to inspect governance solution:
@@ -439,26 +432,26 @@ export const BeforeAfterWorkflow: React.FC<BeforeAfterWorkflowProps> = ({ theme 
                       setInspectorPair(pair);
                     }}
                     onMouseEnter={() => !isSimulating && setActivePairId(pair.id)}
-                    className={`p-3.5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-3 group cursor-pointer ${
+                    className={`py-3.5 px-1 border-b transition-all duration-300 flex items-center justify-between gap-3 group cursor-pointer ${
                       isFocused
                         ? isLight
-                          ? 'bg-red-50 border-[#E63946] shadow-lg translate-x-1.5 ring-2 ring-[#E63946]/50'
-                          : 'bg-red-950/70 border-[#E63946] shadow-xl shadow-red-950/70 translate-x-1.5 ring-2 ring-[#E63946]/50'
+                          ? 'border-[#E63946] bg-red-50/40 translate-x-1.5'
+                          : 'border-[#E63946] bg-red-950/30 translate-x-1.5'
                         : isLight
-                        ? 'bg-[#F2F2F2]/80 border-slate-200 text-[#070A40] hover:bg-red-50/50'
-                        : 'bg-white/[0.03] border-white/10 text-white hover:bg-white/[0.06]'
+                        ? 'border-slate-200 text-[#070A40] hover:bg-red-50/40'
+                        : 'border-white/10 text-white hover:bg-white/[0.04]'
                     }`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       {/* 3D Red Badge */}
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-300 ${
+                      <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 ${
                         isFocused
-                          ? 'scale-110 bg-[#E63946] border-[#E63946] text-white shadow-md'
+                          ? 'scale-110 bg-[#E63946] text-white'
                           : isLight
-                          ? 'bg-red-100 border-[#E63946]/30 text-[#E63946]'
-                          : 'bg-red-950/40 border-[#E63946]/30 text-[#E63946]'
+                          ? 'bg-[#E63946]/10 text-[#E63946]'
+                          : 'bg-[#E63946]/15 text-[#E63946]'
                       }`}>
-                        <IconComp className="w-5 h-5" />
+                        <IconComp className="w-4 h-4" />
                       </div>
 
                       <div className="text-left min-w-0">
@@ -494,16 +487,12 @@ export const BeforeAfterWorkflow: React.FC<BeforeAfterWorkflowProps> = ({ theme 
             </div>
 
             {/* Bottom Warning Banner */}
-            <div className="mt-6 pt-4 border-t border-[#E63946]/20">
-              <div className={`py-2.5 px-4 rounded-xl border flex items-center justify-between gap-2 text-xs font-mono font-bold text-[#E63946] ${
-                isLight ? 'bg-red-50 border-[#E63946]/30' : 'bg-red-950/40 border-[#E63946]/30'
-              }`}>
-                <div className="flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 shrink-0 animate-pulse text-[#E63946]" />
-                  <span>Higher Risk. Greater Friction.</span>
-                </div>
-                <span className="text-[10px] opacity-75">Siloed Bottlenecks</span>
+            <div className="mt-8 pt-5 border-t border-[#E63946]/20 flex items-center justify-between gap-2 text-xs font-mono font-bold text-[#E63946]">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 shrink-0 text-[#E63946]" />
+                <span>Higher Risk. Greater Friction.</span>
               </div>
+              <span className="text-[10px] opacity-75">Siloed Bottlenecks</span>
             </div>
           </div>
 
@@ -622,32 +611,24 @@ export const BeforeAfterWorkflow: React.FC<BeforeAfterWorkflowProps> = ({ theme 
           {/* ─────────────────────────────────────────────────────────────
               RIGHT PANEL: LIGHTSPEED AI-NATIVE FLOW (Cyan #00BFFF Theme)
               ───────────────────────────────────────────────────────────── */}
-          <div className={`lg:col-span-5 rounded-3xl p-6 sm:p-8 relative overflow-hidden transition-all duration-300 backdrop-blur-2xl border shadow-2xl ${
-            isLight
-              ? 'bg-white/95 border-[#00BFFF]/30 shadow-cyan-500/10'
-              : 'bg-[#070A40]/90 border-[#00BFFF]/40 shadow-[0_0_50px_rgba(0,191,255,0.25)]'
-          }`}>
+          <div className="lg:col-span-5 relative border-t-2 border-t-[#00BFFF] pt-6">
             {/* Corner Ambient Cyan Glow Accent */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[#00BFFF]/20 rounded-bl-full blur-2xl pointer-events-none" />
+            <div className="absolute -top-6 right-0 w-24 h-24 bg-[#00BFFF]/10 rounded-bl-full blur-3xl pointer-events-none" />
 
             {/* Header Lockup */}
-            <div className="flex items-center justify-between pb-5 border-b border-[#00BFFF]/20">
+            <div className="pb-6 border-b border-[#00BFFF]/20">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#00BFFF] to-blue-900 p-0.5 shadow-lg shadow-[#00BFFF]/30 flex items-center justify-center shrink-0">
-                  <div className={`w-full h-full rounded-[14px] flex items-center justify-center ${
-                    isLight ? 'bg-cyan-50 text-[#00BFFF]' : 'bg-[#030d1a] text-[#00BFFF]'
-                  }`}>
-                    <ShieldCheck className="w-6 h-6 text-[#00BFFF]" />
-                  </div>
+                <div className="w-11 h-11 rounded-lg flex items-center justify-center shrink-0 bg-[#00BFFF]/10 text-[#00BFFF]">
+                  <ShieldCheck className="w-5 h-5 text-[#00BFFF]" />
                 </div>
 
                 <div>
-                  <h3 className={`text-xl sm:text-2xl font-black font-display ${
+                  <h3 className={`text-2xl sm:text-3xl font-black font-display tracking-tight ${
                     isLight ? 'text-[#070A40]' : 'text-white'
                   }`}>
                     LightSpeed AI-Native Flow
                   </h3>
-                  <p className="text-[11px] font-mono font-bold text-[#00BFFF] tracking-widest uppercase mt-0.5">
+                  <p className="text-[11px] font-mono font-bold text-[#00BFFF] tracking-widest uppercase mt-1">
                     CONNECTED · INTELLIGENT · GOVERNED
                   </p>
                 </div>
@@ -655,7 +636,7 @@ export const BeforeAfterWorkflow: React.FC<BeforeAfterWorkflowProps> = ({ theme 
             </div>
 
             {/* Kicker Subhead */}
-            <p className={`text-xs font-mono mt-4 mb-5 ${
+            <p className={`text-xs font-mono mt-6 mb-6 ${
               isLight ? 'text-[#6B7280]' : 'text-[#9CA3AF]'
             }`}>
               Unified, governed, and observable execution.
@@ -676,26 +657,26 @@ export const BeforeAfterWorkflow: React.FC<BeforeAfterWorkflowProps> = ({ theme 
                       setInspectorPair(pair);
                     }}
                     onMouseEnter={() => !isSimulating && setActivePairId(pair.id)}
-                    className={`p-3.5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-3 group cursor-pointer ${
+                    className={`py-3.5 px-1 border-b transition-all duration-300 flex items-center justify-between gap-3 group cursor-pointer ${
                       isFocused
                         ? isLight
-                          ? 'bg-cyan-50 border-[#00BFFF] shadow-lg -translate-x-1.5 ring-2 ring-[#00BFFF]/50'
-                          : 'bg-cyan-950/70 border-[#00BFFF] shadow-xl shadow-cyan-950/70 -translate-x-1.5 ring-2 ring-[#00BFFF]/50'
+                          ? 'border-[#00BFFF] bg-cyan-50/60 -translate-x-1.5'
+                          : 'border-[#00BFFF] bg-cyan-950/30 -translate-x-1.5'
                         : isLight
-                        ? 'bg-[#F2F2F2]/80 border-slate-200 text-[#070A40] hover:bg-cyan-50/50'
-                        : 'bg-white/[0.03] border-white/10 text-white hover:bg-white/[0.06]'
+                        ? 'border-slate-200 text-[#070A40] hover:bg-cyan-50/40'
+                        : 'border-white/10 text-white hover:bg-white/[0.04]'
                     }`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       {/* 3D Cyan Badge */}
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-300 ${
+                      <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 ${
                         isFocused
-                          ? 'scale-110 bg-[#00BFFF] border-[#00BFFF] text-[#070A40] shadow-md'
+                          ? 'scale-110 bg-[#00BFFF] text-[#070A40]'
                           : isLight
-                          ? 'bg-cyan-100 border-[#00BFFF]/30 text-[#00BFFF]'
-                          : 'bg-cyan-950/40 border-[#00BFFF]/30 text-[#00BFFF]'
+                          ? 'bg-[#00BFFF]/10 text-[#00BFFF]'
+                          : 'bg-[#00BFFF]/15 text-[#00BFFF]'
                       }`}>
-                        <IconComp className="w-5 h-5" />
+                        <IconComp className="w-4 h-4" />
                       </div>
 
                       <div className="text-left min-w-0">
@@ -731,16 +712,12 @@ export const BeforeAfterWorkflow: React.FC<BeforeAfterWorkflowProps> = ({ theme 
             </div>
 
             {/* Bottom Statement Banner */}
-            <div className="mt-6 pt-4 border-t border-[#00BFFF]/20">
-              <div className={`py-2.5 px-4 rounded-xl border flex items-center justify-between gap-2 text-xs font-mono font-bold text-[#00BFFF] ${
-                isLight ? 'bg-cyan-50 border-[#00BFFF]/30' : 'bg-cyan-950/40 border-[#00BFFF]/30'
-              }`}>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 shrink-0 text-[#00BFFF]" />
-                  <span>Greater Control. Higher Productivity.</span>
-                </div>
-                <span className="text-[10px] opacity-75">Governed</span>
+            <div className="mt-8 pt-5 border-t border-[#00BFFF]/20 flex items-center justify-between gap-2 text-xs font-mono font-bold text-[#00BFFF]">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#00BFFF]" />
+                <span>Greater Control. Higher Productivity.</span>
               </div>
+              <span className="text-[10px] opacity-75">Governed</span>
             </div>
           </div>
 
@@ -749,7 +726,7 @@ export const BeforeAfterWorkflow: React.FC<BeforeAfterWorkflowProps> = ({ theme 
         {/* =========================================================================
             BOTTOM ENTERPRISE FOOTER TAGLINE
             ========================================================================= */}
-        <div className="mt-16 text-center space-y-2">
+        <div className="mt-20 text-center space-y-2">
           <div className="flex items-center justify-center gap-4 text-xs font-mono tracking-widest text-[#00BFFF] font-bold">
             <div className="h-px w-20 sm:w-36 bg-gradient-to-r from-transparent via-[#00BFFF]/60 to-[#00BFFF]" />
             <span className="text-[#00BFFF] uppercase tracking-widest text-xs font-extrabold drop-shadow-[0_0_8px_rgba(0,191,255,0.4)]">

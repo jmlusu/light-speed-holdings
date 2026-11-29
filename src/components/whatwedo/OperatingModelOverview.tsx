@@ -125,122 +125,139 @@ export const OperatingModelOverview: React.FC<OperatingModelOverviewProps> = ({ 
         />
 
         {/* Interactive Architecture Visual Overview */}
-        <div className="mt-12 p-6 rounded-2xl border backdrop-blur-md transition-all ${
-          isLight ? 'bg-slate-50/80 border-slate-200' : 'bg-black/30 border-white/10'
-        }">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200/20">
-            <div className={`flex items-center gap-2 text-xs font-mono font-bold tracking-wider ${isLight ? 'text-ls-cyan-ink' : 'text-ls-cyan'}`}>
-              <Layers className="w-4 h-4" />
-              <span>INTERACTIVE SEVEN-PILLAR STACK</span>
+        <figure className="relative mt-2 mb-12 h-64 sm:h-80 lg:h-96 overflow-hidden">
+          <img
+            src="/assets/images/modular_agent_architecture_1793818142394.avif"
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
+          <figcaption className={`absolute inset-0 flex flex-col justify-end p-6 lg:p-8 ${
+            isLight
+              ? 'bg-gradient-to-t from-white via-white/60 to-transparent'
+              : 'bg-gradient-to-t from-[#070A40] via-[#070A40]/50 to-transparent'
+          }`}>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className={`flex items-center gap-2 text-xs font-mono font-bold tracking-wider ${isLight ? 'text-ls-cyan-ink' : 'text-ls-cyan'}`}>
+                <Layers className="w-4 h-4" />
+                <span>INTERACTIVE SEVEN-PILLAR STACK</span>
+              </div>
+              <span className={`text-[11px] font-mono ${isLight ? 'text-slate-600' : 'text-slate-300'}`}>
+                Hover or select a pillar to inspect its operating boundaries.
+              </span>
             </div>
-            <span className="text-[11px] font-mono text-slate-400">
-              Hover or select a pillar to inspect its operating boundaries.
-            </span>
-          </div>
+          </figcaption>
+        </figure>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
-            {pillars.map((p) => {
-              const Icon = p.icon;
-              const isActive = activePillar === p.letter;
+        <div className="grid grid-cols-7 border-y border-slate-200/20">
+          {pillars.map((p) => {
+            const isActive = activePillar === p.letter;
+            return (
+              <button
+                key={p.letter}
+                type="button"
+                onMouseEnter={() => setActivePillar(p.letter)}
+                onClick={() => setActivePillar(isActive ? null : p.letter)}
+                aria-pressed={isActive}
+                className={`group relative py-4 px-1 sm:px-3 text-center border-r border-slate-200/20 last:border-r-0 transition-colors cursor-pointer ${
+                  isActive
+                    ? isLight ? 'bg-ls-red/5' : 'bg-white/5'
+                    : isLight ? 'hover:bg-ls-grey-light' : 'hover:bg-white/5'
+                }`}
+              >
+                <span className={`block text-2xl sm:text-4xl font-black font-display leading-none transition-colors ${
+                  isActive
+                    ? isLight ? 'text-ls-red-ink' : 'text-ls-red-bright'
+                    : isLight ? 'text-ls-navy/25' : 'text-white/25'
+                }`}>
+                  {p.letter}
+                </span>
+                <h4 className={`hidden sm:block text-[10px] font-bold font-display mt-2 leading-tight ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+                  {p.name}
+                </h4>
+                <span className={`hidden lg:block text-[9px] font-mono mt-0.5 truncate ${isLight ? 'text-slate-500' : 'text-ls-cyan'}`}>
+                  {p.role}
+                </span>
+                <span className={`absolute inset-x-0 -bottom-px h-0.5 transition-colors ${
+                  isActive ? 'bg-ls-red' : 'bg-transparent'
+                }`} />
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Pillar Inspector Box */}
+        {activePillar && (
+          <div className="mt-12 animate-fadeIn text-left">
+            {(() => {
+              const selected = pillars.find((p) => p.letter === activePillar);
+              if (!selected) return null;
               return (
-                <button
-                  key={p.letter}
-                  type="button"
-                  onMouseEnter={() => setActivePillar(p.letter)}
-                  onClick={() => setActivePillar(isActive ? null : p.letter)}
-                  className={`p-4 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
-                    isActive
-                      ? p.activeRing + (isLight ? ' bg-white' : ' bg-white/15')
-                      : isLight
-                        ? 'bg-white/70 border-slate-200 hover:border-slate-300'
-                        : 'bg-white/5 border-white/10 hover:border-white/20'
-                  }`}
-                  aria-pressed={isActive}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <span className={`w-8 h-8 rounded-lg font-display font-black text-sm flex items-center justify-center border ${p.color}`}>
-                      {p.letter}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 pt-8 border-t border-slate-200/20">
+                  <div className="md:col-span-3 flex items-start gap-4">
+                    <span className={`text-7xl font-black font-display leading-none ${
+                      isLight ? 'text-ls-red/20' : 'text-ls-red-bright/20'
+                    }`}>
+                      {selected.letter}
                     </span>
-                    <Icon3D name={p.icon3d} size="xs" />
+                    <Icon3D name={selected.icon3d} size="sm" />
                   </div>
-                  <div>
-                    <h4 className={`text-xs font-bold font-display leading-snug ${isLight ? 'text-ls-navy' : 'text-white'}`}>
-                      {p.name}
-                    </h4>
-                    <span className={`text-[9px] font-mono block mt-1 ${isLight ? 'text-slate-500' : 'text-ls-cyan'}`}>
-                      {p.role}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Pillar Inspector Box */}
-          {activePillar && (
-            <div className={`mt-6 p-4 rounded-xl border animate-fadeIn text-left ${
-              isLight ? 'bg-white border-slate-200' : 'bg-black/50 border-white/15'
-            }`}>
-              {(() => {
-                const selected = pillars.find((p) => p.letter === activePillar);
-                if (!selected) return null;
-                return (
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <Icon3D name={selected.icon3d} size="sm" />
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className={`font-mono text-xs font-bold px-2 py-0.5 rounded bg-ls-cyan/10 ${isLight ? 'text-ls-cyan-ink' : 'text-ls-cyan'}`}>
-                            PILLAR {selected.letter}
-                          </span>
-                          <h4 className={`text-sm font-bold font-display ${isLight ? 'text-ls-navy' : 'text-white'}`}>
-                            {selected.name} - {selected.role}
-                          </h4>
-                        </div>
-                        <p className={`text-xs mt-1.5 ${isLight ? 'text-slate-600' : 'text-slate-300'}`}>
-                          {selected.desc}
-                        </p>
-                      </div>
+                  <div className="md:col-span-9">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className={`font-mono text-xs font-bold px-2 py-0.5 rounded bg-ls-cyan/10 ${isLight ? 'text-ls-cyan-ink' : 'text-ls-cyan'}`}>
+                        PILLAR {selected.letter}
+                      </span>
+                      <h4 className={`text-2xl sm:text-3xl font-black font-display ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+                        {selected.name} - {selected.role}
+                      </h4>
                     </div>
-                    <div className="shrink-0 text-right">
+                    <p className={`text-base leading-relaxed mt-3 max-w-3xl ${isLight ? 'text-slate-600' : 'text-slate-300'}`}>
+                      {selected.desc}
+                    </p>
+                    <div className="mt-6">
                       <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded bg-ls-red/10 text-ls-red-ink border border-ls-red/20 font-bold">
                         {selected.tier}
                       </span>
                     </div>
                   </div>
-                );
-              })()}
-            </div>
-          )}
-        </div>
+                </div>
+              );
+            })()}
+          </div>
+        )}
 
         {/* Detailed 7 Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-          {pillars.map((p) => {
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-12 mt-20 pt-10 border-t border-slate-200/20">
+          {pillars.map((p, idx) => {
             const isHighlighted = activePillar === p.letter;
+            const span = ['md:col-span-5', 'md:col-span-7', 'md:col-span-4', 'md:col-span-4', 'md:col-span-4', 'md:col-span-6', 'md:col-span-6'][idx];
+            const accent = p.letter === 'H' || p.letter === 'G'
+              ? isLight ? 'text-ls-red-ink' : 'text-ls-red-bright'
+              : isLight ? 'text-ls-cyan-ink' : 'text-ls-cyan';
             return (
               <div
                 key={p.letter}
                 onMouseEnter={() => setActivePillar(p.letter)}
-                className={`p-6 rounded-2xl border transition-all text-left flex flex-col justify-between ${
+                className={`pt-6 border-t-2 transition-colors text-left flex flex-col justify-between cursor-pointer ${span} ${
                   isHighlighted
-                    ? isLight
-                      ? 'bg-white border-ls-cyan shadow-xl ring-1 ring-ls-cyan'
-                      : 'bg-white/10 border-ls-cyan shadow-2xl ring-1 ring-ls-cyan'
+                    ? 'border-t-ls-cyan'
                     : isLight
-                      ? 'bg-ls-grey-light/40 border-slate-200 hover:shadow-md'
-                      : 'bg-white/5 border-white/10 hover:border-ls-cyan/30 hover:shadow-xl'
+                      ? 'border-t-slate-200 hover:border-t-ls-cyan/50'
+                      : 'border-t-white/10 hover:border-t-ls-cyan/50'
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className={`w-10 h-10 rounded-xl font-display font-black text-lg flex items-center justify-center border ${p.color}`}>
+                  <div className="flex items-start justify-between mb-5">
+                    <span className={`text-5xl sm:text-6xl font-black font-display leading-none transition-colors ${
+                      isHighlighted ? accent : isLight ? 'text-ls-navy/15' : 'text-white/15'
+                    }`}>
                       {p.letter}
                     </span>
                     <Icon3D name={p.icon3d} size="sm" />
                   </div>
 
-                  <h3 className={`text-base font-bold font-display mb-1 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+                  <h3 className={`text-xl sm:text-2xl font-bold font-display mb-1 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
                     {p.name}
                   </h3>
 
@@ -248,12 +265,12 @@ export const OperatingModelOverview: React.FC<OperatingModelOverviewProps> = ({ 
                     {p.role}
                   </span>
 
-                  <p className={`text-xs leading-relaxed ${isLight ? 'text-slate-600' : 'text-slate-300'}`}>
+                  <p className={`text-sm leading-relaxed max-w-md ${isLight ? 'text-slate-600' : 'text-slate-300'}`}>
                     {p.desc}
                   </p>
                 </div>
 
-                <div className={`mt-6 pt-3 border-t text-[10px] font-mono flex items-center justify-between ${
+                <div className={`mt-8 pt-3 border-t text-[10px] font-mono flex items-center justify-between ${
                   isLight ? 'border-slate-200 text-slate-400' : 'border-white/10 text-slate-500'
                 }`}>
                   <span>{p.tier}</span>

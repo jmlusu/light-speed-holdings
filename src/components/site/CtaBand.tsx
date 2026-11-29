@@ -35,11 +35,12 @@ export const CtaBand: React.FC<CtaBandProps> = ({
   const isLight = theme === 'light';
   const ctaClasses = {
     primary:
-      'btn-milled btn-milled-primary inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full font-bold text-xs tracking-widest uppercase text-ls-white cursor-pointer',
-    secondary:
-      'btn-milled btn-milled-secondary inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full font-bold text-xs tracking-widest uppercase cursor-pointer',
+      'btn-milled btn-milled-primary inline-flex items-center justify-center gap-2 rounded-lg bg-ls-red px-6 py-2.5 text-[11px] font-bold uppercase tracking-wider text-ls-white transition-colors hover:bg-ls-red/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ls-cyan focus-visible:outline-offset-2 cursor-pointer',
+    secondary: `btn-milled btn-milled-secondary inline-flex items-center justify-center gap-2 rounded-lg border px-6 py-2.5 text-[11px] font-bold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ls-cyan focus-visible:outline-offset-2 cursor-pointer ${
+      isLight ? 'border-ls-navy/20 text-ls-navy hover:bg-ls-navy/5' : 'border-ls-white/25 text-ls-white hover:bg-ls-white/10'
+    }`,
     lowFriction:
-      'btn-milled inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-full font-bold text-xs tracking-wider text-ls-cyan bg-ls-cyan/10 hover:bg-ls-cyan/20 cursor-pointer',
+      'btn-milled inline-flex items-center justify-center gap-2 rounded-lg bg-ls-cyan/10 px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-ls-cyan transition-colors hover:bg-ls-cyan/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ls-cyan focus-visible:outline-offset-2 cursor-pointer',
   }[ctaLevel];
 
   const trackCta = (): void => {
@@ -55,14 +56,14 @@ export const CtaBand: React.FC<CtaBandProps> = ({
     <section
       id={id}
       aria-label="Call to action"
-      className={`px-6 lg:px-12 pt-16 sm:pt-20 pb-24 sm:pb-28 max-w-7xl mx-auto w-full`}
+      className="px-6 lg:px-12 pt-20 sm:pt-24 pb-24 sm:pb-32 max-w-7xl mx-auto w-full"
     >
       <Reveal>
         <div
-          className={`relative overflow-hidden rounded-3xl p-8 sm:p-14 text-center shadow-2xl ${
+          className={`relative overflow-hidden rounded-3xl px-8 sm:px-16 py-14 sm:py-20 text-center ring-1 ${
             isLight
-              ? 'bg-ls-white text-ls-navy'
-              : 'bg-ls-navy text-ls-white'
+              ? 'bg-ls-white text-ls-navy ring-ls-navy/5'
+              : 'bg-ls-navy text-ls-white ring-ls-white/10'
           }`}
         >
           {/* Subtle Architectural Visual Overlay */}
@@ -80,17 +81,19 @@ export const CtaBand: React.FC<CtaBandProps> = ({
             }`} />
           </div>
 
-          <div className="max-w-2xl mx-auto space-y-5 relative z-10">
-            <span className="text-xs font-body font-bold tracking-widest text-ls-red uppercase">
+          <div className="relative z-10 mx-auto max-w-2xl">
+            <span className={`block font-body text-[11px] font-bold uppercase tracking-widest ${
+              isLight ? 'text-ls-red-ink' : 'text-ls-red-bright'
+            }`}>
               THE NEXT STEP
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight font-display">{title}</h2>
-            <p className={`text-sm sm:text-base leading-relaxed ${
-              isLight ? 'text-ls-grey-dark font-medium' : 'text-ls-grey-light-text'
+            <h2 className="mt-5 font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight">{title}</h2>
+            <p className={`mt-5 text-base sm:text-lg leading-relaxed ${
+              isLight ? 'text-ls-grey-ink' : 'text-ls-grey-light-text'
             }`}>
               {text}
             </p>
-            <div className="pt-2">
+            <div className="mt-9">
               {onRequestBriefing ? (
                 <button
                   type="button"
@@ -113,7 +116,7 @@ export const CtaBand: React.FC<CtaBandProps> = ({
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               )}
-              <p className={`text-[11px] font-body mt-3 font-medium ${
+              <p className={`mt-4 font-body text-xs ${
                 isLight ? 'text-ls-grey-dark' : 'text-ls-grey-light-text'
               }`}>
                 {ENQUIRY_RESPONSE_COPY}

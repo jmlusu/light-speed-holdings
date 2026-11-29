@@ -8,6 +8,7 @@ import { AboutSection } from '../components/AboutSection';
 import { FeatureRows } from '../components/FeatureRows';
 import { FaqSection } from '../components/site/FaqSection';
 import { DistinctCTA } from '../components/DistinctCTA';
+import { HAOMTGVArchitectureSection } from '../components/home/HAOMTGVArchitectureSection';
 
 interface HomePageProps {
   theme: 'light' | 'dark';
@@ -35,6 +36,7 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) 
           src="/assets/images/identity_triptych_foundations_1793818127924.avif"
           alt="LightSpeed mission, vision and values"
           caption="ASPIRE. ACT. ACHIEVE. - building AI-native companies from Malawi to Africa."
+          cinematic
         />
 
         {/* Sequence 3 - HONEST POSTURE (Standalone surface — unchanged) */}
@@ -65,6 +67,9 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) 
           layout="stacked"
         />
 
+        {/* Sequence 4b - HAOMTGV ARCHITECTURE (editorial expansion) */}
+        <HAOMTGVArchitectureSection theme={theme} />
+
         {/* Sequence 5 - ABOUT US (About section — unchanged) */}
         <AboutSection theme={theme} onOpenContactModal={() => onRequestBriefing?.('briefing')} />
 
@@ -72,7 +77,7 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) 
         <FaqSection theme={theme} id="faq" />
 
         {/* Final CTA */}
-        <DistinctCTA theme={theme} />
+        <DistinctCTA theme={theme} editorial />
       </main>
     </div>
   );

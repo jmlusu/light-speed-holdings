@@ -159,6 +159,8 @@ export const SiteLayout: React.FC = () => {
         />
 
         <BackToTop theme={theme} />
+
+        <SiteFooter theme={theme} />
       </div>
     </div>
   );
