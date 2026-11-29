@@ -7,7 +7,7 @@ interface MissionVisionValuesSectionProps {
 
 export const MissionVisionValuesSection: React.FC<MissionVisionValuesSectionProps> = ({ theme }) => {
   const isLight = theme === 'light';
-  const cardBg = 'bg-white border border-slate-200 rounded-lg p-8 shadow-sm hover:shadow-md transition-all duration-300';
+  const cardBg = 'bg-white rounded-lg p-8 shadow-md';
 
   return (
     <section className="bg-white py-16 max-w-6xl mx-auto w-full" aria-label="Mission, Vision & Values">
@@ -21,7 +21,7 @@ export const MissionVisionValuesSection: React.FC<MissionVisionValuesSectionProp
         <div className={cardBg} aria-label="Our Mission">
           <div className="flex items-center justify-center mb-4">
             <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center">
-              <Target className="w-6 h-6 text-red-600" />
+              <Target className="w-6 h-6 text-ls-red" />
             </div>
           </div>
           <h3 className="text-xl font-bold text-ls-navy mb-3">Our Mission</h3>
@@ -34,7 +34,7 @@ export const MissionVisionValuesSection: React.FC<MissionVisionValuesSectionProp
         <div className={cardBg} aria-label="Our Vision">
           <div className="flex items-center justify-center mb-4">
             <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center">
-              <Globe className="w-6 h-6 text-red-600" />
+              <Globe className="w-6 h-6 text-ls-red" />
             </div>
           </div>
           <h3 className="text-xl font-bold text-ls-navy mb-3">Our Vision</h3>
@@ -47,7 +47,7 @@ export const MissionVisionValuesSection: React.FC<MissionVisionValuesSectionProp
         <div className={cardBg} aria-label="Our Values">
           <div className="flex items-center justify-center mb-4">
             <div className="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center">
-              <Compass className="w-6 h-6 text-red-600" />
+              <Compass className="w-6 h-6 text-ls-red" />
             </div>
           </div>
           <h3 className="text-xl font-bold text-ls-navy mb-3">Our Values</h3>

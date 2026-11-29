@@ -18,7 +18,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   const isLight = theme === 'light';
 
   const containerBg = isLight ? 'bg-ls-grey-light text-ls-navy' : 'bg-ls-navy-dark text-white';
-  const cardBg = isLight ? 'bg-ls-white text-ls-navy shadow-sm border border-slate-200/80' : 'bg-ls-navy/80 text-white shadow-xl border border-slate-800/80';
+  const cardBg = isLight ? 'bg-ls-white text-ls-navy shadow-md' : 'bg-ls-navy/80 text-white shadow-xl';
   const secondaryText = isLight ? 'text-ls-grey-dark' : 'text-slate-300';
   const mutedText = isLight ? 'text-ls-grey-dark/80' : 'text-slate-400';
   const accentRed = 'text-ls-red';
@@ -62,7 +62,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-8 max-w-5xl mx-auto text-left">
             {aboutMetrics.map((metric) => (
-              <div key={metric.id} className={`p-8 rounded-2xl ${isLight ? 'bg-ls-white border border-slate-200' : 'bg-white/5 border border-white/10'}`}>
+              <div key={metric.id} className={`p-8 rounded-2xl ${isLight ? 'bg-ls-white' : 'bg-white/5'}`}>
                 <div className={`text-2xl sm:text-3xl font-extrabold font-display ${isLight ? 'text-ls-navy' : 'text-white'}`}>{metric.value}</div>
                 <div className="text-sm font-medium uppercase tracking-wider mt-1 ${mutedText}">{metric.label}</div>
               </div>
@@ -73,7 +73,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
       {/* 2. INTRODUCTION */}
       <section className="px-6 lg:px-12 max-w-7xl mx-auto my-10" aria-label="Company Introduction">
-        <div className={`p-8 sm:p-12 rounded-3xl transition-all ${cardBg}`}>
+        <div className={`p-8 sm:p-12 rounded-3xl ${cardBg}`}>
           <div className="flex items-center gap-2 mb-4">
             <span className="w-2.5 h-2.5 rounded-full bg-ls-red" />
             <span className="text-xs font-semibold uppercase tracking-widest text-ls-red">
@@ -100,7 +100,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
       {/* 3. OUR STORY */}
       <section className="px-6 lg:px-12 max-w-7xl mx-auto my-10" aria-label="Our Story">
-        <div className={`p-8 sm:p-12 rounded-3xl transition-all ${cardBg}`}>
+        <div className={`p-8 sm:p-12 rounded-3xl ${cardBg}`}>
           <div className="flex items-center gap-2 mb-4">
             <span className="w-2.5 h-2.5 rounded-full bg-ls-cyan" />
             <span className="font-body text-xs font-bold tracking-widest text-ls-cyan uppercase">
@@ -182,7 +182,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             { title: 'Security & Trust', body: 'We use enterprise security controls, data residency options, and tenant isolation by default.', Icon: Lock, color: 'text-ls-cyan bg-ls-cyan/10' },
             { title: 'Continuous Learning', body: 'We design systems and agents to improve from operational feedback.', Icon: Sparkles, color: isLight ? 'text-ls-cyan-ink bg-ls-cyan/10' : 'text-ls-cyan bg-ls-cyan/10' },
           ].map((value) => (
-            <div key={value.title} className={`p-8 sm:p-8 rounded-2xl space-y-3 ${cardBg} border border-slate-200 hover:shadow-md hover:-translate-y-1 transition-all duration-300 ease-in-out`}>
+            <div key={value.title} className={`p-8 sm:p-8 rounded-2xl space-y-3 ${cardBg}`}>
               <div className={`p-4 rounded-xl w-fit ${value.color}`}>
                 <value.Icon className="w-5 h-5" />
               </div>
@@ -254,7 +254,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
       {/* 6. LEADERSHIP */}
       <section className="px-6 lg:px-12 max-w-7xl mx-auto my-12" aria-label="Executive Leadership">
-        <div className={`p-8 sm:p-10 rounded-3xl transition-all ${cardBg}`}>
+        <div className={`p-8 sm:p-10 rounded-3xl ${cardBg}`}>
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-slate-200 dark:border-slate-800">
             <div>
               <div className="flex items-center gap-2">
@@ -273,8 +273,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             {leadership.map((leader) => (
               <div
                 key={leader.id}
-                className={`p-6 sm:p-8 rounded-2xl flex flex-col sm:flex-row items-start gap-6 transition-all ${
-                  isLight ? 'bg-ls-grey-light/50 border border-slate-200' : 'bg-slate-900/90 border border-slate-800'
+                className={`p-6 sm:p-8 rounded-2xl flex flex-col sm:flex-row items-start gap-6 ${
+                  isLight ? 'bg-ls-grey-light/50' : 'bg-slate-900/90'
                 }`}
               >
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-ls-red to-ls-red/80 text-white font-extrabold text-2xl font-display flex items-center justify-center shrink-0 shadow-lg shadow-ls-red/20 border border-ls-red/40">
@@ -341,7 +341,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
       {/* 8. GOVERNANCE, TRUST & SECURITY */}
       <section className="px-6 lg:px-12 max-w-7xl mx-auto my-12" aria-label="Governance, Trust and Security">
-        <div className={`p-8 sm:p-10 rounded-3xl transition-all ${cardBg}`}>
+        <div className={`p-8 sm:p-10 rounded-3xl ${cardBg}`}>
           <div className="flex items-center gap-2 mb-2">
             <span className="w-2.5 h-2.5 rounded-full bg-ls-cyan" />
             <span className="font-body text-xs font-bold tracking-widest text-ls-cyan uppercase">
@@ -411,7 +411,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
       {/* 9. FUTURE-FACING APPROACH */}
       <section className="px-6 lg:px-12 max-w-7xl mx-auto my-12" aria-label="Future-Facing Approach">
         <div className={`p-8 sm:p-10 rounded-3xl ${
-          isLight ? 'bg-ls-navy text-white shadow-lg' : 'bg-[#03061C] text-white border border-slate-800'
+          isLight ? 'bg-ls-navy text-white shadow-lg' : 'bg-[#03061C] text-white'
         }`}>
           <div className="flex items-center gap-2 mb-3">
             <span className="w-2 h-2 rounded-full bg-cyan-400" />
@@ -447,8 +447,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
       {/* 10. ENGAGEMENT CTA */}
       <section className="px-6 lg:px-12 max-w-7xl mx-auto pt-8 text-center" aria-label="Engage LightSpeed CTA">
-        <div className={`rounded-3xl p-10 sm:p-14 space-y-6 transition-all ${
-          isLight ? 'bg-ls-white text-ls-navy shadow-md border border-slate-200' : 'bg-ls-navy/90 text-white shadow-2xl border border-slate-800'
+        <div className={`rounded-3xl p-10 sm:p-14 space-y-6 ${
+          isLight ? 'bg-ls-white text-ls-navy shadow-md' : 'bg-ls-navy/90 text-white shadow-2xl'
         }`}>
           <span className="text-xs font-body font-bold tracking-widest text-ls-red uppercase">
             PARTNER WITH LIGHTSPEED

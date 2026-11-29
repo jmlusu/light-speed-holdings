@@ -51,14 +51,14 @@ export const PharosHeroSection: React.FC<PharosHeroSectionProps> = ({
 
           {/* H1 Headline — Large, bold, white */}
           <h1
-            className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] xl:text-[4.65rem] font-black tracking-tight font-display leading-[1.08] text-ls-white mb-6 animate-fade-in-up delay-100"
+            className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] xl:text-[4.65rem] font-black tracking-tight font-display leading-[1.08] text-ls-white mb-6"
           >
             Pharos: Illuminating Governed Agentic AI in Africa.
           </h1>
 
           {/* Subheadline — Medium, light gray (slate) */}
           <p
-            className={`text-base sm:text-lg md:text-xl font-normal leading-relaxed text-slate-300 mb-8 animate-fade-in-up delay-200`}
+            className={`text-base sm:text-lg md:text-xl font-normal leading-relaxed text-slate-300 mb-8`}
           >
             The thought-leadership practice and policy engine of Lightspeed Holdings.
             Defining the standards for autonomous operations, human accountability,
@@ -66,7 +66,7 @@ export const PharosHeroSection: React.FC<PharosHeroSectionProps> = ({
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-3.5 pt-4 animate-fade-in-up delay-500">
+          <div className="flex flex-wrap items-center gap-3.5 pt-4">
             {/* Primary CTA — Red background, white text */}
             <Link
               to="/pharos/framework"
