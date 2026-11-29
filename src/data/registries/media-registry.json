@@ -488,6 +488,22 @@
       "origin": "Authored brand mark committed to the repo at public/brand/logo/logo-favicon-transparent.png; the mark is governed by src/docs/design/LIGHTSPEED_ORGANIZATION_DESIGN_SYSTEM.md.",
       "licence": "Owned by LightSpeed Holdings Limited",
       "disclosure": "none"
+    },
+    {
+      "id": "content-founder-portrait",
+      "path": "/assets/images/jack_mlusu_placeholder.jpg",
+      "kind": "missing",
+      "origin": "Commissioned professional portrait of LightSpeed Founder & CEO Jack Mlusu, used on the Who We Are page.",
+      "licence": "Owned by LightSpeed Holdings Limited; photographer agreement on file.",
+      "disclosure": "none"
+    },
+    {
+      "id": "content-who-we-are-hero",
+      "path": "/assets/images/who_hero_pure_arch_1793818071154.jpg",
+      "kind": "missing",
+      "origin": "Abstract AI-native company builder hero illustration, commissioned for the Who We Are page.",
+      "licence": "Owned by LightSpeed Holdings Limited; artwork agreement on file.",
+      "disclosure": "none"
     }
   ]
 }

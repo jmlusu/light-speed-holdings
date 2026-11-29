@@ -166,7 +166,7 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
         {/* Capability Navigation Tabs */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12 mb-10">
           <div className="space-y-4">
-            <h3 className={`text-xs font-bold uppercase tracking-wider pl-1 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>Build & Automate</h3>
+            <h3 className="text-base font-bold">Build & Automate</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {SIX_CAPABILITIES.slice(0, 3).map((cap) => {
                 const isSelected = cap.id === selectedCap.id;
@@ -191,7 +191,7 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
                       </span>
                       <Icon3D name={cap.icon3d} size="xs" />
                     </div>
-                    <h4 className="text-xs font-bold font-display line-clamp-2">
+                    <h4 className="text-base font-bold font-display line-clamp-2">
                       {cap.title}
                     </h4>
                   </button>
@@ -201,8 +201,8 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
           </div>
 
           <div className="space-y-4">
-            <h3 className={`text-xs font-bold uppercase tracking-wider pl-1 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>Integrate & Govern</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <h3 className="text-base font-bold">Integrate & Govern</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {SIX_CAPABILITIES.slice(3, 6).map((cap) => {
                 const isSelected = cap.id === selectedCap.id;
                 return (
@@ -226,7 +226,7 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
                       </span>
                       <Icon3D name={cap.icon3d} size="xs" />
                     </div>
-                    <h4 className="text-xs font-bold font-display line-clamp-2">
+                    <h4 className="text-base font-bold font-display line-clamp-2">
                       {cap.title}
                     </h4>
                   </button>
@@ -274,7 +274,7 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
             {/* Left Column: Descriptions */}
             <div className="lg:col-span-7 space-y-6">
               <div>
-                <h4 className={`text-xs font-mono uppercase tracking-wider mb-1 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                <h4 className="text-base uppercase tracking-wider mb-1">
                   Overview & Definition
                 </h4>
                 <p className={`text-sm leading-relaxed font-medium ${isLight ? 'text-slate-800' : 'text-slate-200'}`}>
@@ -283,7 +283,7 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
               </div>
 
               <div className={`p-4 rounded-xl border ${isLight ? 'bg-ls-red/5 border-ls-red/20' : 'bg-ls-red/10 border-ls-red/30'}`}>
-                <h4 className="text-xs font-mono uppercase tracking-wider text-ls-red mb-1 font-bold">
+                <h4 className="text-base uppercase tracking-wider text-ls-red mb-1 font-bold">
                   Problem Addressed
                 </h4>
                 <p className={`text-xs leading-relaxed ${isLight ? 'text-slate-700' : 'text-slate-200'}`}>
@@ -292,7 +292,7 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
               </div>
 
               <div>
-                <h4 className={`text-xs font-mono uppercase tracking-wider mb-2 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                <h4 className="text-base uppercase tracking-wider mb-2">
                   What this capability includes
                 </h4>
                 <ul className="space-y-2">

@@ -39,12 +39,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme, onRequestBriefi
           className="w-full h-full object-cover object-center opacity-75 dark:opacity-70 transition-all duration-[10000ms] ease-out group-hover:scale-105 border-none"
         />
 
-        {/* Dynamic Atmospheric Overlays (Lightened for enhanced clarity) */}
+        {/* Dynamic Atmospheric Overlays — improved contrast & depth */}
         <div
           className={`absolute inset-0 z-10 transition-colors duration-500 ${
             isLight
-              ? 'bg-gradient-to-r from-[#F2F4F8]/75 via-[#F2F4F8]/50 sm:via-[#F2F4F8]/35 to-[#F2F4F8]/10'
-              : 'bg-gradient-to-r from-[#070A40]/75 via-[#070A40]/55 sm:via-[#070A40]/35 to-[#070A40]/15'
+              ? 'bg-gradient-to-r from-black/60 via-[#F2F4F8]/35 sm:via-[#F2F4F8]/20 to-transparent'
+              : 'bg-gradient-to-r from-black/50 via-[#070A40]/40 sm:via-[#070A40]/30 to-transparent'
           }`}
         />
         <div
@@ -75,12 +75,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme, onRequestBriefi
             </span>
           </div>
 
-          {/* Headline */}
+          {/* Headline — with text-shadow for improved contrast on hero overlays */}
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] xl:text-[4.65rem] font-black tracking-tight font-display leading-[1.08] animate-fade-in-up delay-100">
             <span
               className={`block transition-colors duration-300 ${
                 isLight ? 'text-ls-navy' : 'text-white'
-              }`}
+              } shadow-lg shadow-ls-navy/10`}
             >
               The AI-Native
             </span>
@@ -96,7 +96,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme, onRequestBriefi
             <span
               className={`block transition-colors duration-300 ${
                 isLight ? 'text-ls-navy' : 'text-white'
-              }`}
+              } shadow-lg shadow-ls-navy/10`}
             >
               That Ships.
             </span>

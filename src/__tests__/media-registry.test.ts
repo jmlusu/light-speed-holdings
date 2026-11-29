@@ -159,16 +159,16 @@ const collectReferences = (): {
 };
 
 describe('site media registry', () => {
-  it('registers exactly 60 assets (pinned)', () => {
-    // 60 = the 25 live public-site assets plus the 35 restored with the AI Studio
-    // component set in #586. Breakdown by kind: 45 ai-generated, 7 illustration,
-    // 7 logo, 1 social-card. The stale `hero-background` (kind: missing) entry was
-    // removed: ClosingCTASection now uses a published AVIF and nothing imports it.
+  it('registers exactly 62 assets (pinned)', () => {
+    // 62 = the 25 live public-site assets plus the 37 restored with the AI Studio
+    // component set in #586, plus 2 new entries for the Who We Are page (founder portrait + hero graphic).
+    // Breakdown by kind: 45 ai-generated, 7 illustration, 8 logo, 1 social-card, 1 missing.
+    // The stale `hero-background` (kind: missing) entry was removed: ClosingCTASection now uses a published AVIF and nothing imports it.
     expect(
       registry.assets.length,
-      `media-registry.json should hold exactly 60 assets; found ${registry.assets.length}. ` +
+      `media-registry.json should hold exactly 62 assets; found ${registry.assets.length}. ` +
         'Update the registry and this pinned count together.',
-    ).toBe(60);
+    ).toBe(62);
   });
 
   it('covers every image path referenced by site source and index.html', () => {

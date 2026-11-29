@@ -8,6 +8,7 @@ import { CtaBand } from '../components/site/CtaBand';
 import { SectionHeading } from '../components/site/SectionHeading';
 import { Reveal } from '../components/Reveal';
 import { PharosReaderModal } from '../components/PharosReaderModal';
+import { PharosHeroSection } from '../components/pharos/PharosHeroSection';
 import { Icon3D } from '../components/common';
 import { insightCategories } from '../data/siteContent';
 import { insightArticles, formatInsightDate } from '../data/insights';
@@ -82,6 +83,12 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ theme, onRequestBrie
         alt="Pharos thought leadership and research"
         caption="Pharos — thought leadership for agentic AI."
       />
+
+      {/* Pharos Hero Section — Full-width, high-impact hero with dark navy background,
+          white text and red accent buttons, mirroring the design language of the Home
+          and What We Do pages. */}
+      <PharosHeroSection theme={theme} onRequestBriefing={onRequestBriefing} />
+
       {/* Hero Section with Editorial Visualization */}
       <section className={`relative overflow-hidden px-6 lg:px-12 pt-28 sm:pt-32 pb-14 ${isLight ? 'bg-ls-white' : 'bg-[#03061C]'}`}>
         {/* Background Atmosphere */}

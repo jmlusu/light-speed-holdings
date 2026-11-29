@@ -43,7 +43,7 @@ export const FaqCardList: React.FC<FaqCardListProps> = ({ theme }) => {
       </div>
 
       {/* FAQ Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {filteredFaqs.map((faq) => {
           const isOpen = openIds[faq.id] ?? false;
           return (

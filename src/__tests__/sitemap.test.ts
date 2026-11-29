@@ -27,10 +27,11 @@ const STATIC_ROUTES = [
   '/contact',
   '/legal/privacy',
   '/legal/terms',
+  '/pharos',
 ];
 
 /** Paths that exist in App.tsx only as <Navigate> redirects, or not at all. */
-const RETIRED_PREFIXES = ['/pharos', '/venture-studio', '/ai-company-builder', '/solutions', '/sectors', '/use-cases'];
+const RETIRED_PREFIXES = ['/venture-studio', '/ai-company-builder', '/solutions', '/sectors', '/use-cases'];
 
 describe('sitemap coverage', () => {
   it('lists every insight article', () => {
@@ -78,7 +79,7 @@ describe('sitemap coverage', () => {
     expect(new Set(locs).size).toBe(locs.length);
   });
 
-  it('lists exactly 20 URLs (10 static + 10 insight articles)', () => {
-    expect(locs).toHaveLength(20);
+  it('lists exactly 21 URLs (11 static + 10 insight articles)', () => {
+    expect(locs).toHaveLength(21);
   });
 });

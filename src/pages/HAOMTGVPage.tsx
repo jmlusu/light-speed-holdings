@@ -18,8 +18,6 @@ import { Link } from 'react-router-dom';
 import { SectionHeading } from '../components/site/SectionHeading';
 import { useSectionReveal } from '../hooks/useSectionReveal';
 import { RelatedLinks } from '../components/site/RelatedLinks';
-import { HaomtgvInfographic } from '../components/haomtgv/HaomtgvInfographic';
-import { HaomtgvGlyphGallery } from '../components/haomtgv/HaomtgvGlyphGallery';
 import { HaomtgvUnifiedArchitecture } from '../components/haomtgv/HaomtgvUnifiedArchitecture';
 import { HaomtgvPipelineDiagram } from '../components/haomtgv/HaomtgvPipelineDiagram';
 import { ApprovalMatrixWalkthrough } from '../components/haomtgv/ApprovalMatrixWalkthrough';
@@ -661,16 +659,6 @@ export const HaomtgvPage: React.FC<HaomtgvPageProps> = ({ theme, onRequestBriefi
           </div>
         </div>
       </section>
-
-      {/* 6. CANONICAL MEDIA VISUALS: GLYPHS & INFOGRAPHIC */}
-      <div ref={visualsReveal.ref} className="space-y-0">
-        <div className={visualsReveal.getRevealClass('fade', 1)}>
-          <HaomtgvGlyphGallery theme={theme} />
-        </div>
-        <div className={visualsReveal.getRevealClass('up', 2)}>
-          <HaomtgvInfographic theme={theme} />
-        </div>
-      </div>
 
       {/* 7. STRATEGIC CTA BAND */}
       <section

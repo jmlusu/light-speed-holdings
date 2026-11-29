@@ -18,6 +18,7 @@ import { ContactPage } from './pages/ContactPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
 import { HaomtgvPage } from './pages/HAOMTGVPage';
+import { PharosPage } from './pages/PharosPage';
 
 const HomePageRoute = withSite(HomePage);
 const WhatWeDoPageRoute = withSite(WhatWeDoPage);
@@ -107,6 +108,7 @@ export const App: React.FC = () => {
           { path: 'contact', element: <ContactPageRoute /> },
           { path: 'legal/privacy', element: <PrivacyPageRoute /> },
           { path: 'legal/terms', element: <TermsPageRoute /> },
+          { path: 'pharos', element: <PharosPageRoute /> },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

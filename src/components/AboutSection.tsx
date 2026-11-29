@@ -25,8 +25,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   const accentCyan = 'text-ls-cyan';
 
   return (
-    <div className={`w-full font-sans pb-16 ${containerBg}`}>
-      <section className="relative overflow-hidden pt-28 sm:pt-36 pb-16 px-6 lg:px-12 text-center">
+    <div className={`w-full font-sans pb-24 ${containerBg}`}>
+      <section className="relative overflow-hidden pt-32 sm:pt-40 pb-24 px-6 lg:px-12 text-center">
         {/* Background Atmosphere */}
         <div className="absolute inset-0 pointer-events-none select-none z-0">
           <div className={`absolute inset-0 ${
@@ -37,16 +37,16 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
         </div>
 
         <div className="max-w-7xl mx-auto space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cyan-950/40 text-cyan-400 font-body text-xs tracking-widest uppercase border border-cyan-800/40">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cyan-950/40 text-cyan-400 text-xs font-semibold uppercase tracking-widest border border-cyan-800/40">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
             <span>WHO WE ARE // LIGHTSPEED HOLDINGS LIMITED™</span>
           </div>
 
-          <h1 className={`text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight font-display max-w-4xl mx-auto leading-tight ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight font-display max-w-4xl mx-auto leading-tight">
             ASPIRE. <span className="font-black text-ls-red">ACT.</span> ACHIEVE.
           </h1>
 
-          <p className={`text-base sm:text-xl max-w-3xl mx-auto leading-relaxed font-sans ${secondaryText}`}>
+          <p className="text-base sm:text-xl max-w-3xl mx-auto leading-relaxed font-sans ${secondaryText}">
             LightSpeed Holdings Limited™ builds AI-native companies. We help you design, launch, and scale operations where AI agents execute work under explicit human authority and approval rules.
           </p>
 
@@ -62,9 +62,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-8 max-w-5xl mx-auto text-left">
             {aboutMetrics.map((metric) => (
-              <div key={metric.id} className={`p-4 rounded-2xl ${isLight ? 'bg-ls-white border border-slate-200/80' : 'bg-white/5 border border-white/10'}`}>
+              <div key={metric.id} className={`p-8 rounded-2xl ${isLight ? 'bg-ls-white border border-slate-200' : 'bg-white/5 border border-white/10'}`}>
                 <div className={`text-2xl sm:text-3xl font-extrabold font-display ${isLight ? 'text-ls-navy' : 'text-white'}`}>{metric.value}</div>
-                <div className={`text-[11px] sm:text-xs font-body uppercase tracking-wider mt-1 ${mutedText}`}>{metric.label}</div>
+                <div className="text-sm font-medium uppercase tracking-wider mt-1 ${mutedText}">{metric.label}</div>
               </div>
             ))}
           </div>
@@ -76,27 +76,27 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
         <div className={`p-8 sm:p-12 rounded-3xl transition-all ${cardBg}`}>
           <div className="flex items-center gap-2 mb-4">
             <span className="w-2.5 h-2.5 rounded-full bg-ls-red" />
-            <span className="font-body text-xs font-bold tracking-widest text-ls-red uppercase">
+            <span className="text-xs font-semibold uppercase tracking-widest text-ls-red">
               COMPANY INTRODUCTION
             </span>
           </div>
 
-          <h2 className={`text-2xl sm:text-3xl font-bold font-display tracking-tight mb-4 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-display">
             Governed AI-Native Operations
           </h2>
 
-          <p className={`text-sm sm:text-base leading-relaxed max-w-4xl ${secondaryText}`}>
+          <p className="text-sm sm:text-base leading-relaxed max-w-4xl ${secondaryText}">
             LightSpeed Holdings Limited™ is an African-headquartered AI venture studio and strategic partner. We combine AI-native company building, workflow automation, and governance controls in one operating model. From Lilongwe, Malawi, we design, launch, and scale enterprises where configurable AI agent teams execute work and human leaders retain final decision authority.
           </p>
 
           {/* Human authority — canonical statement */}
-          <p className={`mt-4 font-body text-sm sm:text-base font-bold tracking-wide border-l-4 pl-4 py-1 ${
-            isLight ? 'border-ls-cyan-ink text-ls-navy' : 'border-ls-cyan text-white'
-          }`}>
+          <p className="mt-4 border-l-4 pl-4 py-1">
             {humanAuthorityStatement}
           </p>
         </div>
       </section>
+
+      <div className="border-t border-slate-200 my-16"></div>
 
       {/* 3. OUR STORY */}
       <section className="px-6 lg:px-12 max-w-7xl mx-auto my-10" aria-label="Our Story">
@@ -122,6 +122,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           </div>
         </div>
       </section>
+
+      <div className="border-t border-slate-200 my-16"></div>
 
       {/* 4. MISSION & VISION */}
       <section className="px-6 lg:px-12 max-w-7xl mx-auto my-10" aria-label="Mission and Vision">
@@ -158,6 +160,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
         </div>
       </section>
 
+      <div className="border-t border-slate-200 my-16"></div>
+
       {/* 5. CORE VALUES */}
       <section className="px-6 lg:px-12 max-w-7xl mx-auto my-12" aria-label="Core Values">
         <div className="mb-6">
@@ -169,7 +173,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {[
             { title: 'AI-Native First', body: 'We design AI into the execution model from the start.', Icon: Cpu, color: 'text-ls-red bg-ls-red/10' },
             { title: 'Human Authority & Accountability', body: 'Agents execute; people decide. Human accountability remains explicit.', Icon: UserCheck, color: 'text-ls-cyan bg-ls-cyan/10' },
@@ -178,14 +182,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             { title: 'Security & Trust', body: 'We use enterprise security controls, data residency options, and tenant isolation by default.', Icon: Lock, color: 'text-ls-cyan bg-ls-cyan/10' },
             { title: 'Continuous Learning', body: 'We design systems and agents to improve from operational feedback.', Icon: Sparkles, color: isLight ? 'text-ls-cyan-ink bg-ls-cyan/10' : 'text-ls-cyan bg-ls-cyan/10' },
           ].map((value) => (
-            <div key={value.title} className={`p-6 sm:p-8 rounded-2xl space-y-3 ${cardBg}`}>
-              <div className={`p-3 rounded-xl w-fit ${value.color}`}>
+            <div key={value.title} className={`p-8 sm:p-8 rounded-2xl space-y-3 ${cardBg} border border-slate-200 hover:shadow-md hover:-translate-y-1 transition-all duration-300 ease-in-out`}>
+              <div className={`p-4 rounded-xl w-fit ${value.color}`}>
                 <value.Icon className="w-5 h-5" />
               </div>
               <h3 className={`text-lg font-bold font-display ${isLight ? 'text-ls-navy' : 'text-white'}`}>
                 {value.title}
               </h3>
-              <p className={`text-xs sm:text-sm leading-relaxed ${secondaryText}`}>
+              <p className={`text-sm sm:text-sm leading-relaxed ${secondaryText}`}>
                 {value.body}
               </p>
             </div>
@@ -226,6 +230,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             </p>
           </div>
         </div>
+
+      <div className="border-t border-slate-200 my-16"></div>
 
         {/* Founding Thesis Banner */}
         <div className={`mt-8 p-8 rounded-3xl ${
@@ -296,6 +302,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           </div>
         </div>
       </section>
+
+      <div className="border-t border-slate-200 my-16"></div>
 
       {/* 7. DIFFERENTIATION */}
       <section className="px-6 lg:px-12 max-w-7xl mx-auto my-12" aria-label="What Makes LightSpeed Different">
