@@ -6,6 +6,11 @@ interface BigImageSectionProps {
   caption?: string;
   theme: 'light' | 'dark';
   height?: string;
+  /**
+   * How the image fills its box. `cover` crops to fill (default);
+   * `contain` shows the whole image and letterboxes the remainder.
+   */
+  objectFit?: 'cover' | 'contain';
 }
 
 export const BigImageSection: React.FC<BigImageSectionProps> = ({
@@ -14,18 +19,23 @@ export const BigImageSection: React.FC<BigImageSectionProps> = ({
   caption,
   theme,
   height = 'h-[48vh] sm:h-[56vh] lg:h-[64vh]',
+  objectFit = 'cover',
 }) => {
   const isLight = theme === 'light';
   return (
     <section
-      className={`relative w-full overflow-hidden ${height}`}
+      className={`relative w-full overflow-hidden ${
+        objectFit === 'contain' ? (isLight ? 'bg-ls-grey-light' : 'bg-ls-navy-dark') : ''
+      } ${height}`}
       aria-label={alt}
     >
       <img
         src={src}
         alt={alt}
         loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover object-center"
+        className={`absolute inset-0 w-full h-full ${
+          objectFit === 'contain' ? 'object-contain' : 'object-cover object-center'
+        }`}
       />
       <div
         className={`absolute inset-0 ${

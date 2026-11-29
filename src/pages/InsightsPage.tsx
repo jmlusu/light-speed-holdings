@@ -82,6 +82,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ theme, onRequestBrie
         src="/assets/aistudio/Pharos2_85555724.jpg"
         alt="Pharos thought leadership and research"
         caption="Pharos — thought leadership for agentic AI."
+        objectFit="contain"
       />
 
       {/* Pharos Hero Section — Full-width, high-impact hero with dark navy background,

@@ -39,8 +39,8 @@ export const FeatureRows: React.FC<FeatureRowsProps> = ({
 
       {title && (
         <h2
-          className="px-6 lg:px-12 text-2xl sm:text-4xl font-black tracking-tight font-display">
-          {isLight ? 'text-ls-navy' : 'text-ls-white'}{title}</h2>
+          className={`px-6 lg:px-12 text-2xl sm:text-4xl font-black tracking-tight font-display ${isLight ? 'text-ls-navy' : 'text-ls-white'}`}>
+          {title}</h2>
       )}
 
       <div className="flex flex-col gap-4">
@@ -90,12 +90,12 @@ export const FeatureRows: React.FC<FeatureRowsProps> = ({
 
             {row.divider && (
               <div
-                className="w-1 h-px">
-                {row.divider === 'navy'
-                  ? isLight ? 'bg-ls-navy' : 'bg-ls-navy/80'
-                  : row.divider === 'cyan'
-                  ? isLight ? 'bg-ls-cyan' : 'bg-ls-cyan/80'
-                  : ''}{layout === 'horizontal' ? 'mt-2' : 'margin-y-2'}</div>
+                className={`w-full h-px ${row.divider === 'navy'
+                  ? isLight ? 'bg-ls-navy/20' : 'bg-ls-navy/40'
+                  : isLight ? 'bg-ls-cyan/40' : 'bg-ls-cyan/30'
+                } ${layout === 'horizontal' ? 'mt-2' : 'my-2'}`}
+                aria-hidden="true"
+              />
             )}
           </div>
         ))}
