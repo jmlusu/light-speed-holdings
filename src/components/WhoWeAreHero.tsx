@@ -22,6 +22,7 @@ export const WhoWeAreHero: React.FC<WhoWeAreHeroProps> = ({ theme }) => {
       className={`relative min-h-screen flex flex-col pt-32 pb-32 px-6 lg:px-12 w-full overflow-hidden bg-white ${
         isLight ? 'text-ls-navy' : 'text-white'
       }`}
+    >
       {/* Subtle dark overlay to make white text pop */}
       <div className="absolute inset-0 bg-black/30"/>
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start relative z-30 w-full">
