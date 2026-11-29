@@ -11,6 +11,7 @@ interface DistinctCTAProps {
   primaryActionHref?: string;
   secondaryActionText?: string;
   secondaryActionHref?: string;
+  editorial?: boolean;
 }
 
 export const DistinctCTA: React.FC<DistinctCTAProps> = ({
@@ -20,9 +21,10 @@ export const DistinctCTA: React.FC<DistinctCTAProps> = ({
   primaryActionHref = "/contact",
   secondaryActionText = "EXPLORE WHAT WE DO",
   secondaryActionHref = "/what-we-do",
+  editorial = false,
 }) => {
   return (
-    <section id="final-cta" className="relative py-28 px-6 lg:px-12 min-h-[520px] flex items-center overflow-hidden bg-[#070A40] border-t-2 border-b-2 border-ls-cyan">
+    <section id="final-cta" className={`relative px-6 lg:px-12 flex items-center overflow-hidden bg-[#070A40] ${editorial ? 'py-36 sm:py-44 min-h-[720px] border-t border-ls-cyan/40' : 'py-28 min-h-[520px] border-t-2 border-b-2 border-ls-cyan'}`}>
       {/* Background Earth Horizon Sunrise Space Visual */}
       <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
         <img
@@ -35,51 +37,67 @@ export const DistinctCTA: React.FC<DistinctCTAProps> = ({
         <div className="absolute inset-0 bg-gradient-to-b from-[#070A40]/85 via-[#070A40]/70 to-[#070A40]/90" />
       </div>
 
-      <div className="max-w-7xl mx-auto text-center relative z-20 space-y-8 sm:space-y-10 w-full">
-        {/* Sharp Tag Badge */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 bg-[#070A40] border-2 border-ls-red text-[11px] font-black text-ls-white uppercase tracking-[0.2em] font-sans shadow-[2px_2px_0px_#E63946]">
-          <Icon3D name="lightning" size="xs" /> ASPIRE. ACT. ACHIEVE.
+      <div className={`max-w-7xl mx-auto relative z-20 w-full ${editorial ? 'grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-end' : 'text-center space-y-8 sm:space-y-10'}`}>
+        <div className={editorial ? 'lg:col-span-8' : ''}>
+          {/* Tag Badge */}
+          <div className={`inline-flex items-center gap-2.5 text-[11px] font-black text-ls-white uppercase tracking-[0.24em] font-sans ${
+            editorial ? 'border-l-2 border-ls-red pl-4' : 'px-4 py-1.5 bg-[#070A40] border-2 border-ls-red shadow-[2px_2px_0px_#E63946]'
+          }`}>
+            <Icon3D name="lightning" size="xs" /> ASPIRE. ACT. ACHIEVE.
+          </div>
+
+          <h2 className={`font-black tracking-[-0.03em] text-white leading-[1.02] font-sans drop-shadow-[0_4px_16px_rgba(7,10,64,0.95)] ${
+            editorial ? 'mt-8 text-4xl sm:text-6xl lg:text-7xl max-w-4xl' : 'text-4xl lg:text-6xl max-w-5xl mx-auto'
+          }`}>
+            {title}
+          </h2>
+
+          <p className={`text-slate-100 font-sans font-medium drop-shadow-[0_2px_8px_rgba(7,10,64,0.95)] ${
+            editorial ? 'mt-8 text-base sm:text-xl max-w-2xl leading-relaxed' : 'text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed'
+          }`}>
+            {subtitle}
+          </p>
+
+          {/* Action Buttons */}
+          <div className={`flex flex-wrap items-center gap-4 ${editorial ? 'pt-10' : 'justify-center pt-4'}`}>
+            <Link
+              to={primaryActionHref}
+              className={`inline-flex items-center gap-3 font-black text-xs tracking-widest bg-ls-red hover:bg-white hover:text-ls-navy text-white transition-all cursor-pointer uppercase font-sans ${
+                editorial ? 'px-9 py-4 rounded-full shadow-lg shadow-ls-red/25' : 'px-10 py-4 border-2 border-ls-red-cta shadow-[4px_4px_0px_#070A40]'
+              }`}
+            >
+              <span>{primaryActionText}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+
+            <Link
+              to={secondaryActionHref}
+              className={`inline-flex items-center gap-3 font-black text-xs tracking-widest transition-all cursor-pointer uppercase font-sans ${
+                editorial
+                  ? 'px-9 py-4 rounded-full border border-ls-cyan/60 text-white hover:bg-ls-cyan hover:text-ls-navy'
+                  : 'px-10 py-4 bg-[#0A0E2A] hover:bg-ls-cyan text-white hover:text-ls-navy border-2 border-ls-cyan shadow-[0_0_15px_rgba(0,191,255,0.4),4px_4px_0px_#00BFFF] backdrop-blur-md'
+              }`}
+            >
+              <span className="tracking-widest font-black">
+                {secondaryActionText}
+              </span>
+            </Link>
+          </div>
         </div>
 
-        <h2 className="text-4xl lg:text-6xl font-black tracking-tight text-white leading-tight font-sans max-w-5xl mx-auto drop-shadow-[0_4px_16px_rgba(7,10,64,0.95)]">
-          {title}
-        </h2>
-
-        <p className="text-slate-100 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed font-sans font-medium drop-shadow-[0_2px_8px_rgba(7,10,64,0.95)]">
-          {subtitle}
-        </p>
-
-        {/* High-Contrast Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-5 pt-4">
-          <Link
-            to={primaryActionHref}
-            className="inline-flex items-center gap-3 px-10 py-4 font-black text-xs tracking-widest bg-ls-red-cta hover:bg-white hover:text-ls-navy text-white border-2 border-ls-red-cta hover:border-white shadow-[4px_4px_0px_#070A40] transition-all cursor-pointer active:translate-x-[1px] active:translate-y-[1px] uppercase font-sans"
-          >
-            <span>{primaryActionText}</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-
-          <Link
-            to={secondaryActionHref}
-            className="inline-flex items-center gap-3 px-10 py-4 font-black text-xs tracking-widest bg-[#0A0E2A] hover:bg-ls-cyan text-white hover:text-ls-navy border-2 border-ls-cyan shadow-[0_0_15px_rgba(0,191,255,0.4),4px_4px_0px_#00BFFF] transition-all cursor-pointer active:translate-x-[1px] active:translate-y-[1px] uppercase font-sans backdrop-blur-md"
-          >
-            <span className="text-white group-hover:text-ls-navy tracking-widest drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] font-black">
-              {secondaryActionText}
-            </span>
-          </Link>
-        </div>
-
-        {/* Sharp High-Legibility Telemetry Badges */}
-        <div className="pt-10 flex flex-wrap items-center justify-center gap-8 text-[11px] font-bold text-white uppercase tracking-widest border-t border-white/20 font-mono">
-          <span className="flex items-center gap-2.5 px-3.5 py-2 bg-[#070A40]/90 border border-white/20 shadow-md backdrop-blur-md">
+        {/* Telemetry */}
+        <div className={`flex flex-wrap items-center gap-x-8 gap-y-4 text-[11px] font-bold text-white uppercase tracking-widest border-t border-white/20 font-mono ${
+          editorial ? 'lg:col-span-4 pt-8' : 'justify-center pt-10'
+        }`}>
+          <span className={`flex items-center gap-2.5 ${editorial ? '' : 'px-3.5 py-2 bg-[#070A40]/90 border border-white/20 shadow-md backdrop-blur-md'}`}>
             <Icon3D name="governance" size="xs" />
             Governed Autonomous Agents
           </span>
-          <span className="flex items-center gap-2.5 px-3.5 py-2 bg-[#070A40]/90 border border-white/20 shadow-md backdrop-blur-md">
+          <span className={`flex items-center gap-2.5 ${editorial ? '' : 'px-3.5 py-2 bg-[#070A40]/90 border border-white/20 shadow-md backdrop-blur-md'}`}>
             <Icon3D name="compass" size="xs" />
             SADC & Global Reach
           </span>
-          <span className="flex items-center gap-2.5 px-3.5 py-2 bg-[#070A40]/90 border border-white/20 shadow-md backdrop-blur-md">
+          <span className={`flex items-center gap-2.5 ${editorial ? '' : 'px-3.5 py-2 bg-[#070A40]/90 border border-white/20 shadow-md backdrop-blur-md'}`}>
             <Icon3D name="lightning" size="xs" />
             Intelligence Architecture
           </span>

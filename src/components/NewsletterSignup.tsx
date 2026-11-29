@@ -76,28 +76,24 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({ theme, id })
       <section
         id={id}
         aria-labelledby={id ? `${id}-heading` : undefined}
-        className={`px-6 lg:px-12 max-w-7xl mx-auto w-full py-10 ${
+        className={`px-6 lg:px-12 max-w-7xl mx-auto w-full py-12 sm:py-16 ${
           isLight ? 'text-ls-navy' : 'text-ls-white'
         }`}
       >
-        <div
-          className={`rounded-3xl p-6 sm:p-8 flex items-start gap-4 ${
-            isLight ? 'bg-ls-cyan/10' : 'bg-ls-cyan/10'
-          }`}
-        >
-          <CheckCircle2 className="w-6 h-6 text-ls-cyan shrink-0" aria-hidden="true" />
+        <div className="flex items-start gap-5 rounded-3xl border-l-2 border-ls-cyan bg-ls-cyan/10 p-8 sm:p-10">
+          <CheckCircle2 className="mt-0.5 w-6 h-6 shrink-0 text-ls-cyan" aria-hidden="true" />
           <div>
             <h2
               id={id ? `${id}-heading` : undefined}
-              className="font-display font-bold text-lg sm:text-xl"
+              className="font-display text-xl sm:text-2xl font-bold tracking-tight"
             >
               You are on the list
             </h2>
-            <p className={`mt-1 text-sm ${isLight ? 'text-ls-grey-dark' : 'text-ls-grey-light-text'}`}>
+            <p className={`mt-2 text-sm sm:text-base leading-relaxed ${isLight ? 'text-ls-grey-dark' : 'text-ls-grey-light-text'}`}>
               We will send evidence-led updates on agentic AI governance and AI-native transformation.
               No noise.
             </p>
-            <p className={`mt-2 text-xs font-medium ${isLight ? 'text-ls-grey-dark' : 'text-ls-grey-light-text'}`}>
+            <p className={`mt-3 text-xs leading-relaxed ${isLight ? 'text-ls-grey-dark' : 'text-ls-grey-light-text'}`}>
               One confirmation step remains: we verify your email address before the first issue goes
               out. Double opt-in, nothing arrives unconfirmed. Unsubscribe anytime.
             </p>
@@ -111,24 +107,24 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({ theme, id })
     <section
       id={id}
       aria-labelledby={id ? `${id}-heading` : undefined}
-      className={`px-6 lg:px-12 max-w-7xl mx-auto w-full py-10 ${
+      className={`px-6 lg:px-12 max-w-7xl mx-auto w-full py-12 sm:py-16 ${
         isLight ? 'text-ls-navy' : 'text-ls-white'
       }`}
     >
-      <div className="rounded-3xl p-6 sm:p-10 bg-ls-navy text-ls-white shadow-xl">
-        <div className="max-w-2xl mx-auto text-center space-y-5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ls-red/10 text-ls-red font-body text-[11px] tracking-widest font-bold">
+      <div className="rounded-3xl bg-ls-navy px-8 sm:px-14 py-12 sm:py-16 text-ls-white">
+        <div className="max-w-2xl mx-auto text-center">
+          <div className="flex items-center justify-center gap-2 font-body text-[11px] font-bold uppercase tracking-widest text-ls-red-bright">
             <Mail className="w-3.5 h-3.5" aria-hidden="true" />
             <span>NEWSLETTER</span>
           </div>
-          <h2 id={id ? `${id}-heading` : undefined} className="text-2xl sm:text-3xl font-black tracking-tight font-display">
+          <h2 id={id ? `${id}-heading` : undefined} className="mt-5 font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
             Stay Ahead of the Canon
           </h2>
-          <p className="text-sm sm:text-base leading-relaxed text-ls-grey-light-text">
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-ls-grey-light-text">
             Research notes, governance frameworks, and operating updates, written for boards, not engineers.
           </p>
 
-          <form onSubmit={handleSubmit} className="space-y-4 text-left max-w-lg mx-auto">
+          <form onSubmit={handleSubmit} className="mt-9 space-y-4 text-left max-w-lg mx-auto">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="block">
                 <span className="block text-[11px] font-bold tracking-widest text-ls-grey-light-text mb-1.5">
@@ -140,7 +136,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({ theme, id })
                   autoComplete="name"
                   value={formData.name}
                   onChange={(e) => setFormData((f) => ({ ...f, name: e.target.value }))}
-                  className="w-full rounded-xl bg-ls-white/5 px-4 py-3 text-sm text-ls-white placeholder:text-ls-grey-light-text/70 focus:outline-none focus:ring-1 focus:ring-ls-cyan"
+                  className="w-full rounded-lg border border-ls-white/10 bg-ls-white/5 px-4 py-3 text-sm text-ls-white placeholder:text-ls-grey-light-text/70 focus:outline-none focus:ring-1 focus:ring-ls-cyan"
                   placeholder="Your name"
                 />
               </label>
@@ -154,7 +150,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({ theme, id })
                   autoComplete="email"
                   value={formData.email}
                   onChange={(e) => setFormData((f) => ({ ...f, email: e.target.value }))}
-                  className="w-full rounded-xl bg-ls-white/5 px-4 py-3 text-sm text-ls-white placeholder:text-ls-grey-light-text/70 focus:outline-none focus:ring-1 focus:ring-ls-cyan"
+                  className="w-full rounded-lg border border-ls-white/10 bg-ls-white/5 px-4 py-3 text-sm text-ls-white placeholder:text-ls-grey-light-text/70 focus:outline-none focus:ring-1 focus:ring-ls-cyan"
                   placeholder="you@company.com"
                 />
               </label>
@@ -183,7 +179,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({ theme, id })
             <button
               type="submit"
               disabled={submitting || Boolean(siteKey && !turnstileToken)}
-              className="btn-milled btn-milled-primary inline-flex w-full items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-bold text-xs tracking-widest uppercase bg-ls-red text-ls-white shadow-lg shadow-ls-red/30 transition-all cursor-pointer hover:bg-ls-red/90 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-milled btn-milled-primary inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ls-red px-6 py-2.5 text-[11px] font-bold uppercase tracking-wider text-ls-white transition-colors hover:bg-ls-red/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ls-cyan focus-visible:outline-offset-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {submitting ? 'Subscribing…' : 'Subscribe'}
               <Send className="w-3.5 h-3.5" aria-hidden="true" />

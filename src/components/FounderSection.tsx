@@ -22,50 +22,61 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ theme }) => {
   };
 
   return (
-    <section className="px-6 lg:px-12 max-w-7xl mx-auto my-16" aria-label="The Founder">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <section className="px-6 lg:px-12 max-w-7xl mx-auto py-20 lg:py-28" aria-label="The Founder">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-        {/* Left Column — Founder Image */}
-        <div className="relative flex justify-center lg:justify-end">
+        {/* Left Column — Founder portrait feature */}
+        <div className="lg:col-span-6 relative">
           <div
-            className={`w-full w-64 h-64 rounded-2xl overflow-hidden lg:w-auto lg:h-auto ${
-              isLight ? 'bg-ls-red/10 border border-ls-red/20' : 'bg-white/10 border-white/20'
+            className={`relative aspect-[4/5] w-full rounded-lg overflow-hidden ${
+              isLight ? 'bg-ls-grey-light' : 'bg-ls-navy-secondary'
             }`}
           >
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              <span className={`text-[8rem] sm:text-[12rem] font-black font-display leading-none tracking-tighter ${isLight ? 'text-ls-navy/10' : 'text-white/10'}`}>
+                {founder.initials}
+              </span>
+            </div>
             <img
               src="/assets/images/jack_mlusu_placeholder.jpg"
               alt="Jack Mlusu, Founder & CEO of LightSpeed Holdings"
-              className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
               loading="lazy"
+              onError={(event) => { event.currentTarget.style.display = 'none'; }}
             />
             {/* Subtle overlay for dark mode */}
             {isLight ? null : (
               <div
-                className={`absolute inset-0 bg-black/30 opacity-50 rounded-2xl transition-opacity`}
+                className="absolute inset-0 bg-black/30 opacity-50 transition-opacity"
               />
             )}
+            {/* Restrained accent rail */}
+            <div className="absolute bottom-0 left-0 h-1 w-24 bg-ls-red" aria-hidden="true" />
           </div>
         </div>
 
         {/* Right Column — Founder Bio */}
-        <div>
+        <div className="lg:col-span-6 space-y-6">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-ls-red">
             <span className="w-2 h-2 rounded-full bg-ls-red" />
             FOUNDER
           </span>
 
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-display">
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight font-display leading-[1.02]">
             {founder.name}
           </h2>
-          <p className="text-base sm:text-lg">
+          <p className={`text-lg md:text-xl ${secondaryText}`}>
             {founder.title}
           </p>
 
-          <p className="leading-relaxed">
+          <p className="text-base md:text-lg leading-relaxed max-w-xl">
             {founder.bio}
           </p>
 
-          <div className="mt-6 pt-6 border-t border-ls-red/20">
+          <div className="mt-8 pt-6 border-t border-ls-red/30">
             <ArrowRight className="w-4 h-4 text-ls-red mr-2" />
             <span className="text-xs font-semibold uppercase tracking-widest text-ls-red">
               Learn More

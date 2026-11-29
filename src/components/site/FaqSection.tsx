@@ -55,26 +55,24 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ theme, id }) => {
             lead="Straight answers grounded in how the platform actually works, including what we have not proven yet."
             leadClassName={isLight ? 'text-[#070A40] font-medium' : 'text-[#9CA3AF]'}
           />
-          <div className="max-w-3xl mx-auto space-y-3.5 mt-8">
+          <div className="max-w-4xl mt-12">
             {faqs.map((faq) => (
               <details
                 key={faq.id}
-                className={`group rounded-2xl overflow-hidden border backdrop-blur-xl transition-all duration-300 ${
-                  isLight
-                    ? 'bg-white/85 border-slate-200/90 shadow-md hover:border-slate-300 hover:shadow-lg'
-                    : 'bg-[#070A40]/75 border-white/10 shadow-xl hover:border-white/20'
+                className={`group border-t last:border-b transition-colors ${
+                  isLight ? 'border-ls-navy/15' : 'border-white/15'
                 }`}
               >
-                <summary className={`flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none text-sm font-bold font-display transition-colors ${
-                  isLight ? 'text-ls-navy hover:text-[#E63946]' : 'text-white hover:text-[#00BFFF]'
+                <summary className={`flex items-center justify-between gap-6 py-6 cursor-pointer list-none text-base sm:text-lg font-semibold font-display leading-snug transition-colors ${
+                  isLight ? 'text-ls-navy hover:text-ls-red' : 'text-white hover:text-ls-cyan'
                 }`}>
                   {faq.question}
                   <Plus
-                    className="w-4 h-4 shrink-0 text-[#E63946] transition-transform group-open:rotate-45"
+                    className={`w-4 h-4 shrink-0 transition-transform group-open:rotate-45 ${isLight ? 'text-ls-red' : 'text-ls-cyan'}`}
                     aria-hidden="true"
                   />
                 </summary>
-                <p className={`px-6 pb-5 text-sm leading-relaxed ${isLight ? 'text-slate-700' : 'text-slate-300'}`}>
+                <p className={`pb-7 pr-10 text-sm sm:text-base leading-relaxed max-w-3xl ${isLight ? 'text-ls-grey-ink' : 'text-slate-300'}`}>
                   {faq.answer}
                 </p>
               </details>

@@ -6,6 +6,7 @@ interface BigImageSectionProps {
   caption?: string;
   theme: 'light' | 'dark';
   height?: string;
+  cinematic?: boolean;
 }
 
 export const BigImageSection: React.FC<BigImageSectionProps> = ({
@@ -14,32 +15,39 @@ export const BigImageSection: React.FC<BigImageSectionProps> = ({
   caption,
   theme,
   height = 'h-[48vh] sm:h-[56vh] lg:h-[64vh]',
+  cinematic = false,
 }) => {
   const isLight = theme === 'light';
   return (
     <section
-      className={`relative w-full overflow-hidden ${height}`}
+      className={`relative w-full overflow-hidden ${cinematic ? 'h-[68vh] sm:h-[78vh] lg:h-[88vh]' : height}`}
       aria-label={alt}
     >
       <img
         src={src}
         alt={alt}
         loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover object-center"
+        className={`absolute inset-0 w-full h-full object-cover ${cinematic ? 'object-[center_45%]' : 'object-center'}`}
       />
       <div
         className={`absolute inset-0 ${
-          isLight
+          cinematic
+            ? isLight
+              ? 'bg-gradient-to-b from-[#F2F2F2]/45 via-transparent to-[#F2F2F2]/85'
+              : 'bg-gradient-to-b from-[#070A40]/45 via-transparent to-[#0A0D14]/90'
+            : isLight
             ? 'bg-gradient-to-t from-[#F7F8F9]/70 via-transparent to-transparent'
             : 'bg-gradient-to-t from-[#0A0D14]/75 via-transparent to-transparent'
         }`}
         aria-hidden="true"
       />
       {caption && (
-        <div className="absolute bottom-6 left-6 right-6 z-10 max-w-3xl">
+        <div className={`absolute z-10 right-6 left-6 ${cinematic ? 'bottom-10 lg:bottom-14 lg:left-12 lg:right-12 max-w-3xl' : 'bottom-6 max-w-3xl'}`}>
           <p
-            className={`text-sm sm:text-base font-medium ${
-              isLight ? 'text-ls-navy' : 'text-white'
+            className={`${cinematic ? 'border-l-2 pl-5 sm:pl-6 text-lg sm:text-2xl font-semibold tracking-tight leading-snug' : 'text-sm sm:text-base font-medium'} ${
+              cinematic
+                ? isLight ? 'border-ls-red text-ls-navy' : 'border-ls-red text-white'
+                : isLight ? 'text-ls-navy' : 'text-white'
             }`}
           >
             {caption}
