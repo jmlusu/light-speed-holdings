@@ -164,10 +164,12 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
         />
 
         {/* Capability Navigation Tabs */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12 mb-10">
-          <div className="space-y-4">
-            <h3 className="text-base font-bold">Build & Automate</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-12 mt-14 mb-16">
+          <div className="lg:col-span-5">
+            <h3 className={`text-base font-bold font-display uppercase tracking-wider pb-4 border-b ${isLight ? 'border-slate-200 text-ls-navy' : 'border-white/10 text-white'}`}>
+              Build & Automate
+            </h3>
+            <div>
               {SIX_CAPABILITIES.slice(0, 3).map((cap) => {
                 const isSelected = cap.id === selectedCap.id;
                 return (
@@ -175,34 +177,36 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
                     key={cap.id}
                     onClick={() => setSelectedCap(cap)}
                     aria-pressed={isSelected}
-                    className={`p-4 rounded-xl border transition-all text-left flex flex-col justify-between cursor-pointer ${
-                      isSelected
-                        ? isLight
-                          ? 'bg-ls-navy text-white border-ls-navy shadow-md'
-                          : 'bg-ls-cyan/20 text-white border-ls-cyan shadow-lg'
-                        : isLight
-                          ? 'bg-white text-ls-navy border-slate-200 hover:border-slate-300'
-                          : 'bg-white/5 text-slate-300 border-white/5 hover:border-white/20'
+                    className={`group w-full py-5 border-b text-left flex items-center gap-5 transition-colors cursor-pointer ${
+                      isLight ? 'border-slate-200' : 'border-white/10'
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className={`text-[10px] font-mono font-bold ${isSelected ? 'text-ls-cyan' : 'text-slate-400'}`}>
-                        {cap.num}
-                      </span>
-                      <Icon3D name={cap.icon3d} size="xs" />
-                    </div>
-                    <h4 className="text-base font-bold font-display line-clamp-2">
+                    <span className={`text-3xl sm:text-4xl font-black font-display leading-none w-12 shrink-0 transition-colors ${
+                      isSelected
+                        ? isLight ? 'text-ls-red-ink' : 'text-ls-red-bright'
+                        : isLight ? 'text-ls-navy/20' : 'text-white/20'
+                    }`}>
+                      {cap.num}
+                    </span>
+                    <h4 className={`flex-1 text-lg font-bold font-display leading-tight transition-colors ${
+                      isSelected
+                        ? isLight ? 'text-ls-navy' : 'text-white'
+                        : isLight ? 'text-slate-500 group-hover:text-ls-navy' : 'text-slate-400 group-hover:text-white'
+                    }`}>
                       {cap.title}
                     </h4>
+                    <Icon3D name={cap.icon3d} size="xs" className={isSelected ? '' : 'opacity-60'} />
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="space-y-4">
-            <h3 className="text-base font-bold">Integrate & Govern</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="lg:col-span-7">
+            <h3 className={`text-base font-bold font-display uppercase tracking-wider pb-4 border-b ${isLight ? 'border-slate-200 text-ls-navy' : 'border-white/10 text-white'}`}>
+              Integrate & Govern
+            </h3>
+            <div>
               {SIX_CAPABILITIES.slice(3, 6).map((cap) => {
                 const isSelected = cap.id === selectedCap.id;
                 return (
@@ -210,25 +214,25 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
                     key={cap.id}
                     onClick={() => setSelectedCap(cap)}
                     aria-pressed={isSelected}
-                    className={`p-4 rounded-xl border transition-all text-left flex flex-col justify-between cursor-pointer ${
-                      isSelected
-                        ? isLight
-                          ? 'bg-ls-navy text-white border-ls-navy shadow-md'
-                          : 'bg-ls-cyan/20 text-white border-ls-cyan shadow-lg'
-                        : isLight
-                          ? 'bg-white text-ls-navy border-slate-200 hover:border-slate-300'
-                          : 'bg-white/5 text-slate-300 border-white/5 hover:border-white/20'
+                    className={`group w-full py-5 border-b text-left flex items-center gap-5 transition-colors cursor-pointer ${
+                      isLight ? 'border-slate-200' : 'border-white/10'
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className={`text-[10px] font-mono font-bold ${isSelected ? 'text-ls-cyan' : 'text-slate-400'}`}>
-                        {cap.num}
-                      </span>
-                      <Icon3D name={cap.icon3d} size="xs" />
-                    </div>
-                    <h4 className="text-base font-bold font-display line-clamp-2">
+                    <span className={`text-3xl sm:text-4xl font-black font-display leading-none w-12 shrink-0 transition-colors ${
+                      isSelected
+                        ? isLight ? 'text-ls-red-ink' : 'text-ls-red-bright'
+                        : isLight ? 'text-ls-navy/20' : 'text-white/20'
+                    }`}>
+                      {cap.num}
+                    </span>
+                    <h4 className={`flex-1 text-lg font-bold font-display leading-tight transition-colors ${
+                      isSelected
+                        ? isLight ? 'text-ls-navy' : 'text-white'
+                        : isLight ? 'text-slate-500 group-hover:text-ls-navy' : 'text-slate-400 group-hover:text-white'
+                    }`}>
                       {cap.title}
                     </h4>
+                    <Icon3D name={cap.icon3d} size="xs" className={isSelected ? '' : 'opacity-60'} />
                   </button>
                 );
               })}
@@ -237,20 +241,15 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
         </div>
 
         {/* Selected Capability Inspector Detail */}
-        <div
-          aria-live="polite"
-          className={`p-8 rounded-2xl border transition-all ${
-            isLight ? 'bg-white border-slate-200 shadow-xl' : 'bg-[#070A40]/90 border-white/10 shadow-2xl'
-          }`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200/20">
-            <div className="flex items-center gap-3.5">
+        <div aria-live="polite" className="text-left">
+          <div className="flex flex-wrap items-end justify-between gap-6 pb-6 border-b border-slate-200/20">
+            <div className="flex items-start gap-4 sm:gap-6">
               <Icon3D name={selectedCap.icon3d} size="md" />
               <div>
-                <span className="text-[11px] font-mono font-bold text-ls-cyan px-2 py-0.5 rounded bg-ls-cyan/10 inline-block mb-1">
+                <span className="text-[11px] font-mono font-bold text-ls-cyan px-2 py-0.5 rounded bg-ls-cyan/10 inline-block mb-2">
                   CAPABILITY {selectedCap.num}
                 </span>
-                <h3 className={`text-2xl font-black font-display ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+                <h3 className={`text-3xl sm:text-5xl font-black font-display tracking-tight ${isLight ? 'text-ls-navy' : 'text-white'}`}>
                   {selectedCap.title}
                 </h3>
               </div>
@@ -270,34 +269,36 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 text-left">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-12 mt-10">
             {/* Left Column: Descriptions */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-9">
               <div>
-                <h4 className="text-base uppercase tracking-wider mb-1">
+                <h4 className={`text-xs font-mono font-bold uppercase tracking-widest mb-3 ${isLight ? 'text-ls-red-ink' : 'text-ls-red-bright'}`}>
                   Overview & Definition
                 </h4>
-                <p className={`text-sm leading-relaxed font-medium ${isLight ? 'text-slate-800' : 'text-slate-200'}`}>
+                <p className={`text-lg sm:text-xl leading-relaxed font-medium ${isLight ? 'text-slate-800' : 'text-slate-200'}`}>
                   {selectedCap.whatItIs}
                 </p>
               </div>
 
-              <div className={`p-4 rounded-xl border ${isLight ? 'bg-ls-red/5 border-ls-red/20' : 'bg-ls-red/10 border-ls-red/30'}`}>
-                <h4 className="text-base uppercase tracking-wider text-ls-red mb-1 font-bold">
+              <blockquote className={`pl-5 border-l-2 ${isLight ? 'border-ls-red' : 'border-ls-red-bright'}`}>
+                <h4 className={`text-xs font-mono font-bold uppercase tracking-widest mb-2 ${isLight ? 'text-ls-red-ink' : 'text-ls-red-bright'}`}>
                   Problem Addressed
                 </h4>
-                <p className={`text-xs leading-relaxed ${isLight ? 'text-slate-700' : 'text-slate-200'}`}>
+                <p className={`text-base leading-relaxed ${isLight ? 'text-slate-700' : 'text-slate-200'}`}>
                   {selectedCap.problem}
                 </p>
-              </div>
+              </blockquote>
 
               <div>
-                <h4 className="text-base uppercase tracking-wider mb-2">
+                <h4 className={`text-xs font-mono font-bold uppercase tracking-widest mb-2 ${isLight ? 'text-ls-red-ink' : 'text-ls-red-bright'}`}>
                   What this capability includes
                 </h4>
-                <ul className="space-y-2">
+                <ul>
                   {selectedCap.whatWeBuild.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-xs leading-relaxed">
+                    <li key={idx} className={`flex items-start gap-3 py-3 border-b text-sm leading-relaxed ${
+                      isLight ? 'border-slate-200' : 'border-white/10'
+                    }`}>
                       <CheckCircle2 className="w-4 h-4 text-ls-cyan shrink-0 mt-0.5" />
                       <span className={isLight ? 'text-slate-700' : 'text-slate-300'}>{item}</span>
                     </li>
@@ -305,10 +306,10 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
                 </ul>
               </div>
 
-              <div className={`p-4 rounded-xl border text-xs ${isLight ? 'bg-slate-50 border-slate-200 text-slate-600' : 'bg-white/5 border-white/10 text-slate-300'}`}>
+              <div className={`pt-5 border-t text-xs ${isLight ? 'border-slate-200 text-slate-600' : 'border-white/10 text-slate-300'}`}>
                 <strong className={isLight ? 'text-ls-cyan-ink' : 'text-ls-cyan'}>Architecture Link:</strong> {selectedCap.architectureConnection}
                 {selectedCap.relatedResearch && (
-                  <div className="mt-2 pt-2 border-t border-slate-200/20">
+                  <div className="mt-3 pt-3 border-t border-slate-200/20">
                     <strong className={isLight ? 'text-ls-cyan-ink' : 'text-ls-cyan'}>Related Research:</strong>
                     {selectedCap.relatedResearch.map(link => (
                       <Link key={link.slug} to={`/insights/${link.slug}`} className="block mt-1 hover:text-white transition-colors underline">
@@ -321,12 +322,10 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
             </div>
 
             {/* Right Column: Architectural Visual & Flow Diagram */}
-            <div className={`lg:col-span-5 p-6 rounded-2xl border flex flex-col justify-between overflow-hidden relative ${
-              isLight ? 'bg-slate-50 border-slate-200' : 'bg-black/40 border-white/10'
-            }`}>
+            <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
                 {/* Architectural Visualization Preview */}
-                <div className="relative w-full aspect-video rounded-xl overflow-hidden mb-6 border border-white/10 shadow-lg group">
+                <div className="relative w-full aspect-video overflow-hidden mb-8 group">
                   <img
                     key={selectedCap.id}
                     src={selectedCap.image}
@@ -334,7 +333,7 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-3">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-4">
                     <span className="text-[10px] font-mono font-bold text-white tracking-widest uppercase bg-black/60 px-2.5 py-1 rounded backdrop-blur-sm border border-white/20">
                       Capability {selectedCap.num} Architecture
                     </span>
@@ -344,17 +343,17 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
                 <span className="text-[10px] font-mono font-bold text-ls-cyan uppercase tracking-widest block mb-1">
                   Execution Flow Diagram
                 </span>
-                <h4 className={`text-base font-bold font-display mb-4 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+                <h4 className={`text-xl font-bold font-display mb-5 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
                   {selectedCap.diagramTitle}
                 </h4>
 
-                <div className="space-y-2.5 relative">
+                <div className="relative">
                   {selectedCap.diagramSteps.map((step, idx) => (
-                    <div key={idx} className={`p-3 rounded-xl border flex items-center justify-between text-xs font-mono transition-all hover:translate-x-1 ${
-                      isLight ? 'bg-white border-slate-200 text-ls-navy hover:border-ls-cyan' : 'bg-white/5 border-white/10 text-white hover:border-ls-cyan/50'
+                    <div key={idx} className={`py-3 border-b flex items-center justify-between text-xs font-mono transition-all hover:translate-x-1 ${
+                      isLight ? 'border-slate-200 text-ls-navy' : 'border-white/10 text-white'
                     }`}>
                       <div className="flex items-center gap-3">
-                        <span className="w-5 h-5 rounded bg-ls-cyan/20 text-ls-cyan text-[10px] font-bold flex items-center justify-center">
+                        <span className="w-6 h-6 rounded bg-ls-cyan/20 text-ls-cyan text-[10px] font-bold flex items-center justify-center">
                           0{idx + 1}
                         </span>
                         <span>{step}</span>
@@ -365,7 +364,7 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
                 </div>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-slate-200/20 text-[10px] font-mono text-slate-400 flex items-center justify-between">
+              <div className="mt-10 pt-4 border-t border-slate-200/20 text-[10px] font-mono text-slate-400 flex items-center justify-between">
                 <span>HAOMTGV-aligned</span>
                 <span className="text-ls-cyan font-bold">Reference architecture</span>
               </div>

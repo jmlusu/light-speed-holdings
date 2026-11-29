@@ -90,38 +90,48 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ theme, onRequestBrie
           and What We Do pages. */}
       <PharosHeroSection theme={theme} onRequestBriefing={onRequestBriefing} />
 
-      {/* Hero Section with Editorial Visualization */}
-      <section className={`relative overflow-hidden px-6 lg:px-12 pt-28 sm:pt-32 pb-14 ${isLight ? 'bg-ls-white' : 'bg-[#03061C]'}`}>
-        {/* Background Atmosphere */}
-        <div className="absolute inset-0 pointer-events-none select-none z-0">
-          <div className={`absolute inset-0 ${isLight ? 'bg-ls-white' : 'bg-[#03061C]'}`} />
-        </div>
+      {/* Editorial masthead — cinematic, image-led, oversized headline */}
+      <section className="relative overflow-hidden bg-ls-navy">
+        <img
+          src="/assets/images/pharos_editorial_hero_1793817662034.avif"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center rounded-none"
+        />
+        <div className={`absolute inset-0 ${isLight ? 'bg-gradient-to-r from-[#070A40] via-[#070A40]/85 to-[#070A40]/35' : 'bg-gradient-to-r from-[#070A40] via-[#070A40]/90 to-[#070A40]/50'}`} aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070A40]/90 via-transparent to-transparent" aria-hidden="true" />
 
-        <div className="max-w-7xl mx-auto w-full space-y-4 relative z-10">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-950/40 text-cyan-400 font-mono text-xs tracking-widest border border-cyan-800/30">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            <span>PHAROS // RESEARCH HUB</span>
+        <div className="max-w-7xl mx-auto w-full px-6 lg:px-12 pt-24 sm:pt-32 pb-20 sm:pb-28 relative z-10">
+          <div className="max-w-4xl space-y-6">
+            <div className="flex items-center gap-3">
+              <span className="w-8 h-px bg-ls-red" aria-hidden="true" />
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-ls-red">
+                PHAROS // RESEARCH HUB
+              </span>
+            </div>
+            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-[-0.035em] leading-[0.98] text-balance text-ls-white">
+              Evidence and Research for Governed AI
+            </h1>
+            <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-slate-300">
+              Read original research, cited sources, and executive briefings on AI strategy, data residency, and governance. We write for boards and base our analysis on operating systems.
+            </p>
           </div>
-          <h1 className={`text-3xl lg:text-5xl font-bold tracking-tight font-display ${isLight ? 'text-ls-navy' : 'text-white'}`}>
-            Evidence and Research for Governed AI
-          </h1>
-          <p className={`max-w-2xl text-base leading-relaxed ${secondaryText}`}>
-            Read original research, cited sources, and executive briefings on AI strategy, data residency, and governance. We write for boards and base our analysis on operating systems.
-          </p>
         </div>
       </section>
 
-      {/* Featured Whitepaper Spotlight */}
-      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full py-10">
-        <div className="mb-6">
-          <span className="text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">FOUNDATIONAL RESEARCH</span>
-          <h2 className={`text-2xl font-bold mt-1 ${isLight ? 'text-ls-navy' : 'text-white'}`}>Featured Whitepapers</h2>
+      {/* Featured Whitepaper Spotlight — asymmetric editorial pairing */}
+      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full py-16 sm:py-20">
+        <div className={`mb-10 flex items-end justify-between gap-6 border-b pb-5 ${isLight ? 'border-ls-navy/10' : 'border-white/10'}`}>
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ls-red">FOUNDATIONAL RESEARCH</span>
+            <h2 className={`font-display text-3xl sm:text-4xl font-bold tracking-tight mt-2 ${isLight ? 'text-ls-navy' : 'text-white'}`}>Featured Whitepapers</h2>
+          </div>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {FEATURED_WHITEPAPERS.map((wp) => (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 items-start">
+          {FEATURED_WHITEPAPERS.map((wp, index) => (
             <div
               key={wp.id}
-              className={`rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 border ${isLight ? 'border-slate-200 hover:shadow-xl' : 'border-white/10 hover:border-cyan-500/40 hover:shadow-2xl'} ${cardBg}`}
+              className={`rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 border ${index === 0 ? 'lg:col-span-2' : 'lg:col-span-1'} ${isLight ? 'border-slate-200 hover:shadow-xl' : 'border-white/10 hover:border-cyan-500/40 hover:shadow-2xl'} ${cardBg}`}
             >
               <div>
                 {/* 3D Academic Research Cover Artwork */}
@@ -146,7 +156,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ theme, onRequestBrie
                     <span>{wp.readTime}</span>
                   </div>
 
-                  <h3 className={`text-2xl font-bold group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+                  <h3 className={`font-display text-2xl font-bold leading-tight tracking-tight group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors ${index === 0 ? 'lg:text-3xl' : ''} ${isLight ? 'text-ls-navy' : 'text-white'}`}>
                     {wp.title}
                   </h3>
 
@@ -174,20 +184,28 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ theme, onRequestBrie
         </div>
       </section>
 
-      {/* Topics / Interactive Pillar Filter */}
-      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full py-8" aria-label="Pharos categories">
-        <div className="mb-6">
-          <span className="text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">RESEARCH PILLARS</span>
-          <h2 className={`text-2xl font-bold mt-1 ${isLight ? 'text-ls-navy' : 'text-white'}`}>What We Write About</h2>
+      {/* Topics / Interactive Pillar Filter — restrained hairline pills */}
+      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full py-12" aria-label="Pharos categories">
+        <div className="mb-8">
+          <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ls-red">RESEARCH PILLARS</span>
+          <h2 className={`font-display text-3xl sm:text-4xl font-bold tracking-tight mt-2 ${isLight ? 'text-ls-navy' : 'text-white'}`}>What We Write About</h2>
         </div>
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-2">
           {['All', ...insightCategories].map((cat) => {
             const isSelected = selectedCategory === cat;
             return (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`btn-milled ${isSelected ? 'btn-milled-primary' : 'btn-milled-secondary'} px-4 py-2 rounded-full text-xs font-medium tracking-wider transition-all cursor-pointer ${isSelected ? 'bg-ls-red text-white shadow-md font-bold' : isLight ? 'bg-ls-white text-ls-navy hover:bg-ls-grey-light shadow-sm' : 'bg-slate-900 text-slate-200 hover:bg-slate-800'}`}
+                className={`inline-flex items-center rounded-full border px-4 py-1.5 font-body text-[11px] font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer ${
+                  isSelected
+                    ? isLight
+                      ? 'border-ls-navy bg-ls-navy text-ls-white'
+                      : 'border-ls-white bg-ls-white text-ls-navy'
+                    : isLight
+                      ? 'border-ls-navy/15 text-ls-grey-dark hover:border-ls-red hover:text-ls-red'
+                      : 'border-white/20 text-slate-300 hover:border-ls-red hover:text-ls-red'
+                }`}
               >
                 {cat === 'All' ? 'All Topics' : cat}
               </button>
@@ -196,12 +214,12 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ theme, onRequestBrie
         </div>
       </section>
 
-      {/* Latest Articles */}
-      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full py-12">
-        <div className="mb-8 flex items-center justify-between flex-wrap gap-4">
+      {/* Latest Articles — spacious editorial index */}
+      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full py-16 sm:py-20">
+        <div className={`mb-12 flex items-end justify-between flex-wrap gap-4 border-b pb-5 ${isLight ? 'border-ls-navy/10' : 'border-white/10'}`}>
           <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">CANONICAL ESSAYS</span>
-            <h2 className={`text-2xl font-bold mt-1 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-ls-red">CANONICAL ESSAYS</span>
+            <h2 className={`font-display text-3xl sm:text-4xl font-bold tracking-tight mt-2 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
               Featured Articles & Briefings {selectedCategory !== 'All' && `· ${selectedCategory}`}
             </h2>
           </div>
@@ -221,7 +239,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ theme, onRequestBrie
             </button>
           </div>
         ) : (
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
             {filteredArticles.map((article) => {
               // Contextual editorial thumbnail mapping based on topic/slug
               let thumbImage: string | null = null;
@@ -239,11 +257,11 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ theme, onRequestBrie
                 <Link
                   key={article.slug}
                   to={`/insights/${article.slug}`}
-                  className={`group rounded-2xl overflow-hidden h-full flex flex-col justify-between transition-all border ${isLight ? 'border-slate-200 hover:shadow-lg' : 'border-white/10 hover:border-cyan-500/30 hover:shadow-xl'} ${cardBg}`}
+                  className={`group flex h-full flex-col justify-between transition-all duration-300 ${isLight ? 'text-ls-navy' : 'text-white'}`}
                 >
                   <div>
                     {thumbImage && (
-                      <div className="relative w-full aspect-[16/9] overflow-hidden bg-slate-950 border-b border-white/10">
+                      <div className="relative w-full aspect-[16/9] overflow-hidden rounded-lg bg-slate-950">
                         <img
                           src={thumbImage}
                           alt={`${article.title} visual preview`}
@@ -258,13 +276,13 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ theme, onRequestBrie
                       </div>
                     )}
 
-                    <div className="p-6 space-y-3">
+                    <div className="pt-5 space-y-3">
                       <div className="flex flex-wrap gap-2">
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider ${isLight ? 'bg-cyan-500/10 text-cyan-600 border border-cyan-500/20' : 'bg-cyan-950/50 text-cyan-400 border border-cyan-800'}`}>
                           {article.topic}
                         </span>
                       </div>
-                      <h3 className={`text-lg font-bold leading-snug group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+                      <h3 className={`font-display text-xl font-bold leading-snug tracking-tight group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors ${isLight ? 'text-ls-navy' : 'text-white'}`}>
                         {article.title}
                       </h3>
                       <p className={`text-sm leading-relaxed ${secondaryText} line-clamp-3`}>
@@ -273,7 +291,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ theme, onRequestBrie
                     </div>
                   </div>
 
-                  <div className={`px-6 py-4 border-t flex items-center justify-between text-xs font-mono ${mutedText} ${isLight ? 'bg-slate-50/50 border-slate-200' : 'bg-slate-950/40 border-white/5'}`}>
+                  <div className={`mt-6 pt-4 border-t flex items-center justify-between text-xs font-mono ${mutedText} ${isLight ? 'border-ls-navy/10' : 'border-white/10'}`}>
                     <span>{formatInsightDate(article.publishedAt)} · {article.readMins} MIN</span>
                     <span className="inline-flex items-center gap-1 text-cyan-600 dark:text-cyan-400 font-semibold group-hover:translate-x-1 transition-transform">
                       Read Briefing →

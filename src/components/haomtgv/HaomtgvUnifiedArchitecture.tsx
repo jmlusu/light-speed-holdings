@@ -362,36 +362,36 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
   };
 
   return (
-    <div className="w-full space-y-10">
-      {/* Visual Architectural Diagram Canvas */}
+    <div className="w-full space-y-16 sm:space-y-24">
+      {/* Visual Architectural Diagram Canvas — a feature plate, not a dashboard card */}
       <div
-        className={`relative rounded-3xl overflow-hidden p-6 sm:p-10 transition-all ${
+        className={`relative overflow-hidden border p-8 sm:p-12 lg:p-16 transition-all ${
           isLight
-            ? 'bg-gradient-to-b from-white via-slate-50 to-slate-100 shadow-xl'
-            : 'bg-gradient-to-b from-[#0A1330] via-ls-navy to-[#050B1A] shadow-2xl'
+            ? 'border-ls-navy/10 bg-gradient-to-b from-white via-slate-50 to-slate-100 shadow-xl'
+            : 'border-white/10 bg-gradient-to-b from-[#0A1330] via-ls-navy to-[#050B1A] shadow-2xl'
         }`}
       >
         {/* Subtle architectural schematic grid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-15"
+          className="pointer-events-none absolute inset-0 opacity-10"
           style={{
             backgroundImage:
               'radial-gradient(circle at 1px 1px, rgba(0,191,255,0.35) 1px, transparent 0)',
-            backgroundSize: '32px 32px',
+            backgroundSize: '40px 40px',
           }}
         />
 
         {/* Outer Transverse Governance Boundary Indicator */}
         <div
-          className={`relative rounded-2xl p-4 sm:p-6 transition-all duration-300 ${
+          className={`relative border-t border-ls-red/20 pt-6 transition-all duration-300 ${
             activeId === 'governance'
-              ? 'shadow-2xl shadow-ls-red/25 bg-ls-red/5'
-              : 'bg-ls-red/[0.02]'
+              ? 'bg-ls-red/5 shadow-lg shadow-ls-red/10'
+              : 'bg-transparent'
           }`}
         >
           {/* Top Banner: Transverse Governance Shield Label */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-8 pb-3">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-ls-red/20 pb-6">
             <button
               type="button"
               onClick={() => setSelectedId('governance')}
@@ -400,71 +400,71 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
               className="inline-flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none"
             >
               <span
-                className={`w-7 h-7 rounded-lg flex items-center justify-center font-display font-black text-sm transition-transform group-hover:scale-105 ${
+                className={`w-10 h-10 border flex items-center justify-center font-display font-black text-base transition-transform group-hover:scale-105 ${
                   activeId === 'governance'
-                    ? 'bg-ls-red text-white shadow-md shadow-ls-red/40'
-                    : 'bg-ls-red/20 text-ls-red'
+                    ? 'border-ls-red bg-ls-red text-white'
+                    : 'border-ls-red/40 text-ls-red'
                 }`}
               >
                 G
               </span>
               <div>
-                <span className="text-xs font-body font-bold tracking-widest text-ls-red uppercase block">
+                <span className="text-xs sm:text-sm font-body font-bold tracking-[0.2em] text-ls-red uppercase block">
                   TRANSVERSE GOVERNANCE LAYER (SPANS & CONSTRAINS ALL DIMENSIONS)
                 </span>
-                <span className="text-[11px] text-slate-400 group-hover:text-ls-white transition-colors">
+                <span className="text-xs text-slate-400 group-hover:text-ls-white transition-colors">
                   5-Tier Approval Matrix • SHA-256 State Receipts • Real-Time Execution Guardrails
                 </span>
               </div>
             </button>
 
-            <span className="text-[10px] font-body px-3 py-1 rounded bg-ls-red/10 text-ls-red font-bold uppercase tracking-wider">
+            <span className="text-[11px] font-body px-4 py-1.5 border border-ls-red/30 text-ls-red font-bold uppercase tracking-[0.18em]">
               CONTINUOUS SECURITY PERIMETER
             </span>
           </div>
 
           {/* TOP PINNACLE: HUMAN AUTHORITY (H) */}
-          <div className="flex justify-center mb-10">
-            <div className="w-full max-w-2xl">
+          <div className="mb-16 flex justify-center">
+            <div className="w-full max-w-3xl">
               <button
                 type="button"
                 onClick={() => setSelectedId('human')}
                 onMouseEnter={() => setHoveredId('human')}
                 onMouseLeave={() => setHoveredId(null)}
-                className={`w-full p-6 sm:p-7 rounded-2xl text-left transition-all cursor-pointer relative overflow-hidden group focus:outline-none ${
+                className={`w-full p-8 sm:p-10 text-left transition-all cursor-pointer relative overflow-hidden group focus:outline-none ${
                   activeId === 'human'
-                    ? 'bg-ls-navy shadow-xl shadow-ls-cyan/30 scale-[1.01]'
+                    ? 'bg-ls-navy ring-1 ring-ls-cyan/40 scale-[1.01]'
                     : isConnected('human')
-                    ? 'bg-ls-navy/90 text-white'
+                    ? 'border border-ls-cyan/20 bg-ls-navy/90 text-white'
                     : isLight
-                    ? 'bg-white text-ls-navy hover:bg-ls-grey-light/50'
-                    : 'bg-[#050B1A]/90 text-white hover:bg-ls-white/5'
+                    ? 'border border-ls-navy/10 bg-white text-ls-navy hover:bg-ls-grey-light/50'
+                    : 'border border-white/10 bg-[#050B1A]/90 text-white hover:bg-ls-white/5'
                 }`}
               >
-                {/* Visual Crown Accent */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-ls-cyan via-white to-ls-cyan" />
+                {/* Visual Crown Accent — a restrained hairline */}
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ls-cyan to-transparent" />
 
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-6">
+                  <div className="flex items-start gap-5">
                     <span
-                      className={`w-12 h-12 rounded-xl flex items-center justify-center font-display font-black text-2xl transition-transform group-hover:scale-105 ${
+                      className={`w-16 h-16 border flex items-center justify-center font-display font-black text-4xl transition-transform group-hover:scale-105 ${
                         activeId === 'human'
-                          ? 'bg-ls-cyan text-ls-navy shadow-lg shadow-ls-cyan/40'
-                          : 'bg-ls-cyan/20 text-ls-cyan'
+                          ? 'border-ls-cyan bg-ls-cyan text-ls-navy'
+                          : 'border-ls-cyan/30 text-ls-cyan'
                       }`}
                     >
                       H
                     </span>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-body font-bold tracking-widest text-ls-cyan uppercase">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="text-xs font-body font-bold tracking-[0.2em] text-ls-cyan uppercase">
                           ARCHITECTURAL PINNACLE
                         </span>
-                        <span className="text-[10px] font-body px-2 py-0.5 rounded bg-ls-cyan/15 text-ls-cyan font-bold uppercase">
+                        <span className="text-[11px] font-body px-3 py-1 border border-ls-cyan/30 text-ls-cyan font-bold uppercase tracking-wider">
                           Sovereign Apex
                         </span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-black font-display tracking-tight text-white mt-0.5">
+                      <h3 className="mt-2 text-2xl sm:text-4xl font-black font-display tracking-tight text-white">
                         Human Authority & Strategic Intent
                       </h3>
                     </div>
@@ -473,12 +473,12 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
                   <Icon3D name="users" size="sm" />
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-300 mt-3 font-medium leading-relaxed">
+                <p className="mt-6 max-w-2xl text-sm sm:text-base text-slate-300 font-medium leading-relaxed">
                   Machines execute, humans approve. Operational boundaries, capital allocations, and
                   ethical guardrails are established here.
                 </p>
 
-                <div className="mt-4 pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-body text-slate-400">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs font-body text-slate-400">
                   <span>Downlink: Strategic Intent to Orchestration</span>
                   <span className="text-ls-cyan font-bold">Uplink: Empirical Value & Approval Requests</span>
                 </div>
@@ -487,7 +487,7 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
           </div>
 
           {/* CONDUIT: Human to Operational Core */}
-          <div className="flex justify-center -my-6 relative z-10">
+          <div className="relative z-10 flex justify-center">
             <div className="flex flex-col items-center">
               <div
                 className={`w-0.5 h-10 transition-colors duration-300 ${
@@ -507,50 +507,51 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
           </div>
 
           {/* THE OPERATIONAL ENGINE: [AGENTS] <-> [ORCHESTRATION] <-> [MEMORY] */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6 mt-6 items-stretch">
+          {/* Unequal flanks frame a wider orchestration hub */}
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12 lg:gap-8">
             {/* LEFT FLANK: CONFIGURABLE AGENTS (A) */}
-            <div className="md:col-span-4 flex flex-col">
+            <div className="flex flex-col lg:col-span-3">
               <button
                 type="button"
                 onClick={() => setSelectedId('agents')}
                 onMouseEnter={() => setHoveredId('agents')}
                 onMouseLeave={() => setHoveredId(null)}
-                className={`w-full p-5 rounded-2xl text-left transition-all h-full flex flex-col justify-between cursor-pointer group focus:outline-none ${
+                className={`w-full p-7 text-left transition-all h-full flex flex-col justify-between cursor-pointer group focus:outline-none ${
                   activeId === 'agents'
-                    ? 'bg-ls-navy shadow-xl shadow-ls-cyan/20 scale-[1.01]'
+                    ? 'bg-ls-navy ring-1 ring-ls-cyan/40 scale-[1.01]'
                     : isConnected('agents')
-                    ? 'bg-ls-navy/80 text-white'
+                    ? 'border border-ls-cyan/20 bg-ls-navy/80 text-white'
                     : isLight
-                    ? 'bg-white text-ls-navy hover:bg-ls-grey-light/70'
-                    : 'bg-[#050B1A]/80 text-white hover:bg-ls-white/50'
+                    ? 'border border-ls-navy/10 bg-white text-ls-navy hover:bg-ls-grey-light/70'
+                    : 'border border-white/10 bg-[#050B1A]/80 text-white hover:bg-ls-white/5'
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="mb-5 flex items-center justify-between">
                     <span
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-display font-black text-lg ${
+                      className={`w-12 h-12 border flex items-center justify-center font-display font-black text-2xl ${
                         activeId === 'agents'
-                          ? 'bg-ls-cyan text-ls-navy shadow-md shadow-ls-cyan/30'
-                          : 'bg-ls-cyan/20 text-ls-cyan'
+                          ? 'border-ls-cyan bg-ls-cyan text-ls-navy'
+                          : 'border-ls-cyan/30 text-ls-cyan'
                       }`}
                     >
                       A
                     </span>
                     <Icon3D name="intelligence" size="xs" />
                   </div>
-                  <span className="text-[10px] font-body font-bold tracking-widest text-ls-cyan uppercase block">
+                  <span className="text-[11px] font-body font-bold tracking-[0.2em] text-ls-cyan uppercase block">
                     COGNITIVE EXECUTION
                   </span>
-                  <h4 className="text-base sm:text-lg font-bold font-display tracking-tight text-white mt-1">
+                  <h4 className="mt-2 text-lg sm:text-2xl font-bold font-display tracking-tight text-white">
                     Configurable Agents
                   </h4>
-                  <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                  <p className="mt-4 text-sm text-slate-300 leading-relaxed">
                     Scalable agent teams (1 to N+ specialized roles). Strictly bounded contracts;
                     no unconstrained bots.
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 flex items-center justify-between text-[11px] font-body text-slate-400">
+                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-body text-slate-400">
                   <span>Scope: Role Bounded</span>
                   <span className="text-ls-cyan">Zero Self-Elevation</span>
                 </div>
@@ -558,48 +559,48 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
             </div>
 
             {/* CENTER SWITCHBOARD: ORCHESTRATION (O) */}
-            <div className="md:col-span-4 flex flex-col">
+            <div className="flex flex-col lg:col-span-6">
               <button
                 type="button"
                 onClick={() => setSelectedId('orchestration')}
                 onMouseEnter={() => setHoveredId('orchestration')}
                 onMouseLeave={() => setHoveredId(null)}
-                className={`w-full p-5 sm:p-6 rounded-2xl text-left transition-all h-full flex flex-col justify-between cursor-pointer group focus:outline-none ${
+                className={`w-full p-8 sm:p-9 text-left transition-all h-full flex flex-col justify-between cursor-pointer group focus:outline-none ${
                   activeId === 'orchestration'
-                    ? 'bg-ls-navy shadow-xl shadow-ls-cyan/30 scale-[1.01]'
+                    ? 'bg-ls-navy ring-1 ring-ls-cyan/40 scale-[1.01]'
                     : isConnected('orchestration')
-                    ? 'bg-ls-navy/90 text-white'
+                    ? 'border border-ls-cyan/20 bg-ls-navy/90 text-white'
                     : isLight
-                    ? 'bg-white text-ls-navy hover:bg-ls-grey-light/50'
-                    : 'bg-[#050B1A] text-white hover:bg-ls-white/50'
+                    ? 'border border-ls-navy/10 bg-white text-ls-navy hover:bg-ls-grey-light/50'
+                    : 'border border-white/10 bg-[#050B1A] text-white hover:bg-ls-white/5'
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="mb-5 flex items-center justify-between">
                     <span
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-display font-black text-lg ${
+                      className={`w-14 h-14 border flex items-center justify-center font-display font-black text-3xl ${
                         activeId === 'orchestration'
-                          ? 'bg-ls-cyan text-ls-navy shadow-md shadow-ls-cyan/40'
-                          : 'bg-ls-cyan/20 text-ls-cyan'
+                          ? 'border-ls-cyan bg-ls-cyan text-ls-navy'
+                          : 'border-ls-cyan/30 text-ls-cyan'
                       }`}
                     >
                       O
                     </span>
                     <Icon3D name="orchestration" size="xs" />
                   </div>
-                  <span className="text-[10px] font-body font-bold tracking-widest text-ls-cyan uppercase block">
+                  <span className="text-[11px] font-body font-bold tracking-[0.2em] text-ls-cyan uppercase block">
                     CENTRAL NERVOUS SYSTEM
                   </span>
-                  <h4 className="text-base sm:text-lg font-bold font-display tracking-tight text-white mt-1">
+                  <h4 className="mt-2 text-xl sm:text-3xl font-bold font-display tracking-tight text-white">
                     Deterministic Orchestration
                   </h4>
-                  <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                  <p className="mt-4 text-sm text-slate-300 leading-relaxed">
                     Directed Acyclic Graph (DAG) state machines. Coordinates Agents, Memory, and
                     Tools with complete audit trace logs.
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 flex items-center justify-between text-[11px] font-body text-slate-400">
+                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-body text-slate-400">
                   <span>Routing: In-House Bus / Target DAG</span>
                   <span className="text-ls-cyan">Traceable</span>
                 </div>
@@ -607,48 +608,48 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
             </div>
 
             {/* RIGHT FLANK: PERSISTENT MEMORY (M) */}
-            <div className="md:col-span-4 flex flex-col">
+            <div className="flex flex-col lg:col-span-3">
               <button
                 type="button"
                 onClick={() => setSelectedId('memory')}
                 onMouseEnter={() => setHoveredId('memory')}
                 onMouseLeave={() => setHoveredId(null)}
-                className={`w-full p-5 rounded-2xl text-left transition-all h-full flex flex-col justify-between cursor-pointer group focus:outline-none ${
+                className={`w-full p-7 text-left transition-all h-full flex flex-col justify-between cursor-pointer group focus:outline-none ${
                   activeId === 'memory'
-                    ? 'bg-ls-navy shadow-xl shadow-ls-cyan/20 scale-[1.01]'
+                    ? 'bg-ls-navy ring-1 ring-ls-cyan/40 scale-[1.01]'
                     : isConnected('memory')
-                    ? 'bg-ls-navy/80 text-white'
+                    ? 'border border-ls-cyan/20 bg-ls-navy/80 text-white'
                     : isLight
-                    ? 'bg-white text-ls-navy hover:bg-ls-grey-light/70'
-                    : 'bg-[#050B1A]/80 text-white hover:bg-ls-white/50'
+                    ? 'border border-ls-navy/10 bg-white text-ls-navy hover:bg-ls-grey-light/70'
+                    : 'border border-white/10 bg-[#050B1A]/80 text-white hover:bg-ls-white/5'
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="mb-5 flex items-center justify-between">
                     <span
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-display font-black text-lg ${
+                      className={`w-12 h-12 border flex items-center justify-center font-display font-black text-2xl ${
                         activeId === 'memory'
-                          ? 'bg-ls-cyan text-ls-navy shadow-md shadow-ls-cyan/30'
-                          : 'bg-ls-cyan/20 text-ls-cyan'
+                          ? 'border-ls-cyan bg-ls-cyan text-ls-navy'
+                          : 'border-ls-cyan/30 text-ls-cyan'
                       }`}
                     >
                       M
                     </span>
                     <Icon3D name="memory" size="xs" />
                   </div>
-                  <span className="text-[10px] font-body font-bold tracking-widest text-ls-cyan uppercase block">
+                  <span className="text-[11px] font-body font-bold tracking-[0.2em] text-ls-cyan uppercase block">
                     CONTEXTUAL CONTINUITY
                   </span>
-                  <h4 className="text-base sm:text-lg font-bold font-display tracking-tight text-white mt-1">
+                  <h4 className="mt-2 text-lg sm:text-2xl font-bold font-display tracking-tight text-white">
                     Persistent Memory
                   </h4>
-                  <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                  <p className="mt-4 text-sm text-slate-300 leading-relaxed">
                     Tenant-isolated vector knowledge, organizational entity registers, and episodic
                     audit history.
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 flex items-center justify-between text-[11px] font-body text-slate-400">
+                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs font-body text-slate-400">
                   <span>State: Multi-Tier Memory</span>
                   <span className="text-ls-cyan">Enterprise Isolation</span>
                 </div>
@@ -657,7 +658,7 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
           </div>
 
           {/* CONDUIT: Orchestration to Tools */}
-          <div className="flex justify-center my-3 relative z-10">
+          <div className="relative z-10 my-4 flex justify-center lg:justify-start lg:pl-[10%]">
             <div className="flex flex-col items-center">
               <div
                 className={`w-0.5 h-8 transition-colors duration-300 ${
@@ -677,39 +678,39 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
           </div>
 
           {/* LOWER OPERATIONAL BOUNDARY: SANDBOXED TOOLS (T) */}
-          <div className="flex justify-center mb-10">
-            <div className="w-full max-w-2xl">
+          <div className="mb-16 flex justify-center lg:justify-start lg:pl-[10%]">
+            <div className="w-full max-w-3xl">
               <button
                 type="button"
                 onClick={() => setSelectedId('tools')}
                 onMouseEnter={() => setHoveredId('tools')}
                 onMouseLeave={() => setHoveredId(null)}
-                className={`w-full p-5 sm:p-6 rounded-2xl text-left transition-all cursor-pointer group focus:outline-none ${
+                className={`w-full p-8 sm:p-10 text-left transition-all cursor-pointer group focus:outline-none ${
                   activeId === 'tools'
-                    ? 'bg-ls-navy shadow-xl shadow-ls-cyan/20 scale-[1.01]'
+                    ? 'bg-ls-navy ring-1 ring-ls-cyan/40 scale-[1.01]'
                     : isConnected('tools')
-                    ? 'bg-ls-navy/90 text-white'
+                    ? 'border border-ls-cyan/20 bg-ls-navy/90 text-white'
                     : isLight
-                    ? 'bg-white text-ls-navy hover:bg-ls-grey-light/80'
-                    : 'bg-[#050B1A]/90 text-white hover:bg-ls-white/60'
+                    ? 'border border-ls-navy/10 bg-white text-ls-navy hover:bg-ls-grey-light/80'
+                    : 'border border-white/10 bg-[#050B1A]/90 text-white hover:bg-ls-white/5'
                 }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-6">
+                  <div className="flex items-start gap-5">
                     <span
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-display font-black text-lg ${
+                      className={`w-14 h-14 border flex items-center justify-center font-display font-black text-2xl ${
                         activeId === 'tools'
-                          ? 'bg-ls-cyan text-ls-navy shadow-md shadow-ls-cyan/30'
-                          : 'bg-ls-cyan/20 text-ls-cyan'
+                          ? 'border-ls-cyan bg-ls-cyan text-ls-navy'
+                          : 'border-ls-cyan/30 text-ls-cyan'
                       }`}
                     >
                       T
                     </span>
                     <div>
-                      <span className="text-[10px] font-body font-bold tracking-widest text-ls-cyan uppercase block">
+                      <span className="text-[11px] font-body font-bold tracking-[0.2em] text-ls-cyan uppercase block">
                         EXTERNAL EXECUTION INTERFACE
                       </span>
-                      <h4 className="text-base sm:text-lg font-bold font-display tracking-tight text-white">
+                      <h4 className="mt-2 text-2xl sm:text-3xl font-bold font-display tracking-tight text-white">
                         Sandboxed Tools & Secure APIs
                       </h4>
                     </div>
@@ -717,12 +718,12 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
                   <Icon3D name="tools" size="xs" />
                 </div>
 
-                <p className="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                <p className="mt-6 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
                   The only safe bridge between neural tokens and the physical world. Sandboxed
                   containers, payment rails, and least-privilege APIs.
                 </p>
 
-                <div className="mt-3 pt-3 flex flex-wrap items-center justify-between text-[11px] font-body text-slate-400">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs font-body text-slate-400">
                   <span>Enclosure: Isolated Boundaries & Scoped APIs</span>
                   <span className="text-ls-cyan font-semibold">Zero Raw Secrets Exposure</span>
                 </div>
@@ -731,7 +732,7 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
           </div>
 
           {/* CONDUIT: Tools to Measured Value */}
-          <div className="flex justify-center -my-6 relative z-10">
+          <div className="relative z-10 my-4 flex justify-center lg:justify-end lg:pr-[10%]">
             <div className="flex flex-col items-center">
               <div
                 className={`w-0.5 h-10 transition-colors duration-300 ${
@@ -751,47 +752,47 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
           </div>
 
           {/* BASE & CLOSED LOOP: MEASURED VALUE (V) */}
-          <div className="flex justify-center mt-6">
-            <div className="w-full max-w-2xl">
+          <div className="mt-10 flex justify-center lg:justify-end lg:pr-[10%]">
+            <div className="w-full max-w-3xl">
               <button
                 type="button"
                 onClick={() => setSelectedId('value')}
                 onMouseEnter={() => setHoveredId('value')}
                 onMouseLeave={() => setHoveredId(null)}
-                className={`w-full p-6 sm:p-7 rounded-2xl text-left transition-all cursor-pointer relative overflow-hidden group focus:outline-none ${
+                className={`w-full p-8 sm:p-10 text-left transition-all cursor-pointer relative overflow-hidden group focus:outline-none ${
                   activeId === 'value'
-                    ? 'bg-ls-navy shadow-xl shadow-ls-cyan/30 scale-[1.01]'
+                    ? 'bg-ls-navy ring-1 ring-ls-cyan/40 scale-[1.01]'
                     : isConnected('value')
-                    ? 'bg-ls-navy/90 text-white'
+                    ? 'border border-ls-cyan/20 bg-ls-navy/90 text-white'
                     : isLight
-                    ? 'bg-white text-ls-navy hover:bg-ls-grey-light/80'
-                    : 'bg-[#050B1A]/90 text-white hover:bg-ls-white/60'
+                    ? 'border border-ls-navy/10 bg-white text-ls-navy hover:bg-ls-grey-light/80'
+                    : 'border border-white/10 bg-[#050B1A]/90 text-white hover:bg-ls-white/5'
                 }`}
               >
-                {/* Visual Base Accent */}
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-ls-cyan via-ls-red to-ls-cyan" />
+                {/* Visual Base Accent — restrained hairline */}
+                <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ls-cyan to-ls-red" />
 
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-6">
+                  <div className="flex items-start gap-5">
                     <span
-                      className={`w-12 h-12 rounded-xl flex items-center justify-center font-display font-black text-2xl transition-transform group-hover:scale-105 ${
+                      className={`w-16 h-16 border flex items-center justify-center font-display font-black text-4xl transition-transform group-hover:scale-105 ${
                         activeId === 'value'
-                          ? 'bg-ls-cyan text-ls-navy shadow-lg shadow-ls-cyan/40'
-                          : 'bg-ls-cyan/20 text-ls-cyan'
+                          ? 'border-ls-cyan bg-ls-cyan text-ls-navy'
+                          : 'border-ls-cyan/30 text-ls-cyan'
                       }`}
                     >
                       V
                     </span>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-body font-bold tracking-widest text-ls-cyan uppercase">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="text-xs font-body font-bold tracking-[0.2em] text-ls-cyan uppercase">
                           ARCHITECTURAL OUTCOME & AUDIT
                         </span>
-                        <span className="text-[10px] font-body px-2 py-0.5 rounded bg-ls-cyan/10 text-ls-cyan font-bold uppercase">
+                        <span className="text-[11px] font-body px-3 py-1 border border-ls-cyan/30 text-ls-cyan font-bold uppercase tracking-wider">
                           Empirical Criteria
                         </span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-black font-display tracking-tight text-white mt-0.5">
+                      <h3 className="mt-2 text-2xl sm:text-4xl font-black font-display tracking-tight text-white">
                         Measured Value & Strategic Feedback Loop
                       </h3>
                     </div>
@@ -800,12 +801,12 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
                   <Icon3D name="chart" size="sm" />
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-300 mt-3 font-medium leading-relaxed">
+                <p className="mt-6 max-w-2xl text-sm sm:text-base text-slate-300 font-medium leading-relaxed">
                   Value is the only score that counts. Measurable criteria for cost compression, cycle
                   time, and defect avoidance loop directly back to Human Authority.
                 </p>
 
-                <div className="mt-4 pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-body text-slate-400">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs font-body text-slate-400">
                   <span className="text-ls-cyan font-bold">Feedback Loop: Feeds empirical outcome data back to Human Authority</span>
                   <span>Evaluation: Cycle Time • Cost • Quality</span>
                 </div>
@@ -815,7 +816,7 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
         </div>
 
         {/* Legend / Quick Instruction */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs font-body text-slate-400 px-2">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs sm:text-sm font-body text-slate-400">
           <div className="flex items-center gap-3">
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-ls-cyan animate-pulse" />
             <span>Click or hover any dimension to inspect data flows and governance rules</span>
@@ -826,89 +827,93 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
 
       {/* DETAILED SPECIFICATION INSPECTOR FOR THE SELECTED DIMENSION */}
       <div
-        className={`rounded-3xl p-6 sm:p-10 transition-all duration-300 ${
+        className={`border p-8 sm:p-12 lg:p-16 transition-all duration-300 ${
           isLight
-            ? 'bg-white shadow-xl text-ls-navy'
-            : 'bg-ls-navy/90 shadow-2xl text-white'
+            ? 'border-ls-navy/10 bg-white shadow-xl text-ls-navy'
+            : 'border-white/10 bg-ls-navy/90 shadow-2xl text-white'
         }`}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Dimension Profile */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="flex items-center gap-4">
+          <div className="space-y-8 lg:col-span-4">
+            <div className="flex items-start gap-5">
               <Icon3D name={activeDim.icon3d} size="md" />
               <span
-                className={`w-14 h-14 rounded-2xl flex items-center justify-center font-display font-black text-3xl shadow-lg ${
+                className={`w-20 h-20 border flex items-center justify-center font-display font-black text-5xl ${
                   activeDim.letter === 'G'
-                    ? 'bg-ls-red text-white shadow-ls-red/30'
-                    : 'bg-ls-cyan text-ls-navy shadow-ls-cyan/30'
+                    ? 'border-ls-red bg-ls-red text-white'
+                    : 'border-ls-cyan bg-ls-cyan text-ls-navy'
                 }`}
               >
                 {activeDim.letter}
               </span>
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-body font-bold tracking-widest text-ls-cyan uppercase">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="text-xs font-body font-bold tracking-[0.2em] text-ls-cyan uppercase">
                     DIMENSION SPECIFICATION
                   </span>
                   {activeDim.letter === 'G' && (
-                    <span className="text-[10px] font-body px-2 py-0.5 rounded bg-ls-red/20 text-ls-red font-bold uppercase">
+                    <span className="text-[11px] font-body px-3 py-1 border border-ls-red/30 text-ls-red font-bold uppercase tracking-wider">
                       Transverse Fabric
                     </span>
                   )}
                   {activeDim.letter === 'H' && (
-                    <span className="text-[10px] font-body px-2 py-0.5 rounded bg-ls-cyan/20 text-ls-cyan font-bold uppercase">
+                    <span className="text-[11px] font-body px-3 py-1 border border-ls-cyan/30 text-ls-cyan font-bold uppercase tracking-wider">
                       Pinnacle Anchor
                     </span>
                   )}
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-black font-display tracking-tight mt-0.5">
+                <h3 className="mt-3 text-3xl sm:text-5xl font-black font-display tracking-tight">
                   {activeDim.title}
                 </h3>
-                <p className="text-xs font-body text-slate-400">{activeDim.role}</p>
+                <p className="mt-1 text-xs font-body text-slate-400">{activeDim.role}</p>
               </div>
             </div>
 
-            <p className="text-sm font-semibold text-ls-cyan leading-relaxed">
+            <p className="border-l-2 border-ls-cyan pl-5 text-base sm:text-lg font-semibold text-ls-cyan leading-relaxed">
               {activeDim.tagline}
             </p>
 
             <div
-              className={`p-4 rounded-xl text-xs leading-relaxed ${
-                isLight
-                  ? 'bg-slate-50 text-slate-700'
-                  : 'bg-[#050B1A]/80 text-slate-300'
+              className={`border-l-2 border-ls-red pl-5 text-sm leading-relaxed ${
+                isLight ? 'text-slate-700' : 'text-slate-300'
               }`}
             >
-              <strong className="block font-bold text-ls-red mb-1 font-body uppercase tracking-wider text-[11px]">
+              <strong className="block font-bold text-ls-red mb-2 font-body uppercase tracking-wider text-xs">
                 Architectural Principle
               </strong>
               {activeDim.corePrinciple}
             </div>
 
             <p
-              className={`text-sm leading-relaxed ${
+              className={`text-base leading-relaxed ${
                 isLight ? 'text-slate-600' : 'text-slate-300'
               }`}
             >
               {activeDim.executiveSummary}
             </p>
 
-            {/* Key Metrics */}
-            <div className="grid grid-cols-3 gap-2.5 pt-2">
+            {/* Key Metrics — an editorial row divided by hairlines */}
+            <div
+              className={`grid grid-cols-3 border-t pt-6 ${
+                isLight ? 'border-ls-navy/10' : 'border-white/10'
+              }`}
+            >
               {activeDim.metrics.map((m, idx) => (
                 <div
                   key={idx}
-                  className={`p-3 rounded-xl text-center ${
-                    isLight
-                      ? 'bg-slate-50'
-                      : 'bg-[#050B1A]/50'
+                  className={`px-3 text-center ${
+                    idx > 0
+                      ? isLight
+                        ? 'border-l border-ls-navy/10'
+                        : 'border-l border-white/10'
+                      : ''
                   }`}
                 >
                   <span className="text-[10px] font-body text-slate-400 block uppercase truncate">
                     {m.label}
                   </span>
-                  <span className="text-xs font-bold text-ls-cyan block mt-1">
+                  <span className="mt-2 text-sm sm:text-base font-bold text-ls-cyan block">
                     {m.value}
                   </span>
                 </div>
@@ -917,22 +922,22 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
           </div>
 
           {/* Right Column: Inputs, Outputs, Scope, Governance Interlock, and Real-World Example */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="space-y-10 lg:col-span-8">
             {/* Inputs & Outputs Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
               {/* Inputs */}
               <div
-                className={`p-5 rounded-2xl ${
-                  isLight ? 'bg-slate-50' : 'bg-[#050B1A]/70'
+                className={`border-t pt-6 ${
+                  isLight ? 'border-ls-navy/10' : 'border-white/10'
                 }`}
               >
-                <div className="flex items-center gap-2 mb-3">
-                  <ArrowDown className="w-3.5 h-3.5 text-ls-cyan" />
-                  <span className="text-xs font-body font-bold text-ls-cyan uppercase tracking-wider">
+                <div className="mb-5 flex items-center gap-2">
+                  <ArrowDown className="w-4 h-4 text-ls-cyan" />
+                  <span className="text-sm font-body font-bold text-ls-cyan uppercase tracking-[0.14em]">
                     Inbound Signals & Inputs
                   </span>
                 </div>
-                <ul className="space-y-2 text-xs text-slate-400 font-body">
+                <ul className="space-y-3 text-sm text-slate-400 font-body">
                   {activeDim.inputs.map((inp, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span className="text-ls-cyan font-bold mt-0.5">›</span>
@@ -946,17 +951,17 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
 
               {/* Outputs */}
               <div
-                className={`p-5 rounded-2xl ${
-                  isLight ? 'bg-slate-50' : 'bg-[#050B1A]/70'
+                className={`border-t pt-6 ${
+                  isLight ? 'border-ls-navy/10' : 'border-white/10'
                 }`}
               >
-                <div className="flex items-center gap-2 mb-3">
-                  <ArrowRight className="w-3.5 h-3.5 text-ls-red" />
-                  <span className="text-xs font-body font-bold text-ls-red uppercase tracking-wider">
+                <div className="mb-5 flex items-center gap-2">
+                  <ArrowRight className="w-4 h-4 text-ls-red" />
+                  <span className="text-sm font-body font-bold text-ls-red uppercase tracking-[0.14em]">
                     Outbound Deliverables
                   </span>
                 </div>
-                <ul className="space-y-2 text-xs text-slate-400 font-body">
+                <ul className="space-y-3 text-sm text-slate-400 font-body">
                   {activeDim.outputs.map((out, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span className="text-ls-red font-bold mt-0.5">›</span>
@@ -971,15 +976,15 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
 
             {/* Operational Scope */}
             <div
-              className={`p-5 rounded-2xl ${
-                isLight ? 'bg-slate-50' : 'bg-[#050B1A]/70'
+              className={`border-t pt-6 ${
+                isLight ? 'border-ls-navy/10' : 'border-white/10'
               }`}
             >
-              <h4 className="text-xs font-body font-bold uppercase tracking-wider text-ls-cyan mb-3 flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-ls-cyan" />
+              <h4 className="mb-5 flex items-center gap-2 text-sm font-body font-bold uppercase tracking-[0.14em] text-ls-cyan">
+                <CheckCircle2 className="w-4 h-4 text-ls-cyan" />
                 Operational Scope & Bounded Responsibilities
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 sm:gap-4">
                 {activeDim.operationalScope.map((scope, idx) => (
                   <div key={idx} className="flex items-start gap-2">
                     <span className="text-ls-cyan font-bold mt-0.5">•</span>
@@ -992,23 +997,15 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
             </div>
 
             {/* Governance Interlock */}
-            <div
-              className={`p-5 rounded-2xl ${
-                activeDim.letter === 'G'
-                  ? 'bg-ls-red/10 text-white'
-                  : isLight
-                  ? 'bg-slate-100'
-                  : 'bg-[#050B1A]/90'
-              }`}
-            >
-              <div className="flex items-center gap-2 mb-1.5">
+            <div className="border-l-2 border-ls-red pl-6">
+              <div className="mb-3 flex items-center gap-2">
                 <Shield className="w-4 h-4 text-ls-red" />
-                <span className="text-xs font-body font-bold uppercase tracking-wider text-ls-red">
+                <span className="text-sm font-body font-bold uppercase tracking-[0.14em] text-ls-red">
                   Governance Interlock & Constraint Protocol
                 </span>
               </div>
               <p
-                className={`text-xs leading-relaxed ${
+                className={`text-sm leading-relaxed ${
                   isLight ? 'text-slate-700' : 'text-slate-300'
                 }`}
               >
@@ -1018,18 +1015,16 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
 
             {/* System Example */}
             <div
-              className={`p-4 rounded-xl flex items-start gap-3 ${
-                isLight
-                  ? 'bg-ls-cyan/5 text-ls-navy'
-                  : 'bg-ls-cyan/10 text-white'
+              className={`flex items-start gap-4 border-t border-ls-cyan/20 pt-6 ${
+                isLight ? 'text-ls-navy' : 'text-white'
               }`}
             >
               <Compass className="w-5 h-5 text-ls-cyan shrink-0 mt-0.5" />
               <div>
-                <span className="text-[11px] font-body font-bold uppercase tracking-wider text-ls-cyan block">
+                <span className="text-xs font-body font-bold uppercase tracking-[0.14em] text-ls-cyan block">
                   Governed Implementation Verification
                 </span>
-                <p className="text-xs mt-1 leading-relaxed">
+                <p className="mt-2 text-sm leading-relaxed">
                   {activeDim.systemExample}
                 </p>
               </div>

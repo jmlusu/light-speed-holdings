@@ -53,7 +53,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
   const isLight = theme === 'light';
 
   return (
-    <footer className={`w-full pt-20 pb-12 mt-0 border-t relative overflow-hidden transition-colors duration-300 backdrop-blur-md shadow-2xl ${
+    <footer className={`w-full pt-24 sm:pt-28 pb-10 mt-0 border-t relative overflow-hidden transition-colors duration-300 backdrop-blur-md shadow-2xl ${
       isLight
         ? 'bg-[#F2F2F2] border-slate-300 text-[#070A40]'
         : 'bg-[#070A40] border-ls-cyan/30 text-white shadow-[0_-10px_30px_rgba(0,0,0,0.8)]'
@@ -68,17 +68,17 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
         <div
           className={`absolute inset-0 transition-colors duration-500 ${
             isLight
-              ? 'bg-gradient-to-b from-[#F2F2F2]/70 via-[#F2F2F2]/45 to-[#F2F2F2]/75'
+              ? 'bg-gradient-to-b from-[#F2F2F2]/90 via-[#F2F2F2]/75 to-[#F2F2F2]/90'
               : 'bg-gradient-to-b from-[#070A40]/75 via-[#070A40]/50 to-[#070A40]/80'
           }`}
         />
       </div>
 
       <div className="px-6 lg:px-12 max-w-7xl mx-auto w-full relative z-10">
-        <div className={`flex flex-wrap items-start justify-between gap-x-12 gap-y-10 pb-16 border-b ${
+        <div className={`flex flex-wrap items-start justify-between gap-x-16 gap-y-12 pb-16 border-b ${
           isLight ? 'border-slate-300/60' : 'border-ls-cyan/20'
         }`}>
-          <div className="max-w-sm">
+          <div className="max-w-md">
             <div className="inline-flex items-center gap-3">
               <Link to="/" className="flex items-center gap-3 group cursor-pointer border-none">
                 <Logo size={40} theme={theme} instance="repeat" />
@@ -96,14 +96,14 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                 </span>
               </div>
             </div>
-            <p className={`mt-6 text-sm leading-relaxed font-sans ${
+            <p className={`mt-7 text-sm sm:text-base leading-relaxed font-sans max-w-lg ${
               isLight ? 'text-slate-600' : 'text-[#9CA3AF]'
             }`}>
               LightSpeed Holdings is an AI-native strategy, venture-building, and technology company. We design governed agentic systems for organisations in Malawi and across SADC.
             </p>
           </div>
 
-          <div className={`flex flex-col gap-3 p-5 border rounded-xl backdrop-blur-md transition-colors duration-300 ${
+          <div className={`flex flex-col gap-3 p-6 border rounded-xl backdrop-blur-md transition-colors duration-300 min-w-[260px] ${
             isLight
               ? 'border-slate-300 bg-white/60 shadow-sm'
               : 'border-ls-cyan/30 bg-[#070A40]/80'
@@ -118,7 +118,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                 North Star
               </span>
             </div>
-            <p className={`text-xl font-bold leading-tight font-sans ${
+            <p className={`text-xl sm:text-2xl font-bold leading-tight font-sans ${
               isLight ? 'text-[#070A40]' : 'text-white'
             }`}>
               We build AI-native companies.
@@ -131,7 +131,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
           </div>
         </div>
 
-        <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 py-16 border-b ${
+        <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 py-14 border-b ${
           isLight ? 'border-slate-300/60' : 'border-white/10'
         }`}>
           {COLUMNS.map((col, idx) => (
@@ -144,11 +144,11 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                 idx !== COLUMNS.length - 1 ? `sm:border-r ${isLight ? 'border-slate-200' : 'border-white/10'}` : ''
               }`}
             >
-              <h3 className="text-[11px] font-bold tracking-[0.2em] text-ls-red uppercase mb-6 font-sans flex items-center gap-2">
+              <h3 className="text-[11px] font-bold tracking-[0.2em] text-ls-red uppercase mb-7 font-sans flex items-center gap-2">
                 <span className="w-1 h-3 bg-ls-red inline-block" />
                 {col.heading}
               </h3>
-              <ul className="space-y-3.5">
+              <ul className="space-y-3">
                 {col.links.map((link) => (
                   <li key={link.name}>
                     {link.external ? (
@@ -156,7 +156,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                         href={link.to}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`text-[13px] font-normal transition-colors cursor-pointer border-b border-transparent block py-0.5 ${
+                        className={`text-sm leading-relaxed font-normal transition-colors cursor-pointer border-b border-transparent block py-0.5 ${
                           isLight
                             ? 'text-slate-600 hover:text-ls-red hover:border-ls-red'
                             : 'text-[#9CA3AF] hover:text-ls-cyan hover:border-ls-cyan'
@@ -167,7 +167,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                     ) : (
                       <Link
                         to={link.to}
-                        className={`text-[13px] font-normal transition-colors cursor-pointer border-b border-transparent block py-0.5 ${
+                        className={`text-sm leading-relaxed font-normal transition-colors cursor-pointer border-b border-transparent block py-0.5 ${
                           isLight
                             ? 'text-slate-600 hover:text-ls-red hover:border-ls-red'
                             : 'text-[#9CA3AF] hover:text-ls-cyan hover:border-ls-cyan'
@@ -183,7 +183,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
           ))}
         </div>
 
-        <div className={`pt-10 flex flex-col md:flex-row items-center justify-between gap-6 text-[11px] ${
+        <div className={`pt-9 flex flex-col md:flex-row items-center justify-between gap-6 text-xs ${
           isLight ? 'text-slate-500' : 'text-[#9CA3AF]'
         }`}>
           <div className="flex flex-col gap-1 text-center md:text-left font-sans">

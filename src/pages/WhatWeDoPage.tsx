@@ -31,6 +31,7 @@ export const WhatWeDoPage: React.FC<WhatWeDoPageProps> = ({ theme, onRequestBrie
           src="/assets/aistudio/Modern_Villa_Overlooking_a_Mountain_Valley_68700962.png"
           alt="Integrated capability map and operating model"
           caption="From intent to execution — one governed operating model."
+          cinematic
         />
         <div className="section-divider-navy" />
 
@@ -69,6 +70,7 @@ export const WhatWeDoPage: React.FC<WhatWeDoPageProps> = ({ theme, onRequestBrie
           primaryActionHref="/contact"
           secondaryActionText="EXPLORE PHAROS"
           secondaryActionHref="/insights"
+          editorial
         />
 
 

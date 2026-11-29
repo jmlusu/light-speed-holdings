@@ -21,24 +21,31 @@ export const RelatedLinks: React.FC<RelatedLinksProps> = ({ theme, links }) => {
 
   return (
     <nav
-      className="px-6 lg:px-12 max-w-7xl mx-auto w-full py-8"
+      className="px-6 lg:px-12 max-w-7xl mx-auto w-full py-12 sm:py-14"
       aria-label="Related sections"
     >
-      <p
-        className={`text-xs font-bold tracking-widest uppercase ${
-          isLight ? 'text-ls-grey-dark' : 'text-ls-grey-light-text'
-        }`}
-      >
-        Related:{' '}
-        {links.map((link, index) => (
-          <React.Fragment key={link.to}>
-            {index > 0 && <span aria-hidden="true"> · </span>}
-            <Link to={link.to} className="text-ls-red hover:underline">
-              {link.label}
-            </Link>
-          </React.Fragment>
-        ))}
-      </p>
+      <div className={`border-t pt-6 ${isLight ? 'border-ls-navy/10' : 'border-ls-white/10'}`}>
+        <p className="text-sm sm:text-base leading-relaxed">
+          <span className={`text-[11px] font-bold uppercase tracking-widest ${
+            isLight ? 'text-ls-grey-dark' : 'text-ls-grey-light-text'
+          }`}>
+            Related:{' '}
+          </span>
+          {links.map((link, index) => (
+            <React.Fragment key={link.to}>
+              {index > 0 && <span aria-hidden="true"> · </span>}
+              <Link
+                to={link.to}
+                className={`font-medium hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ls-cyan focus-visible:outline-offset-2 ${
+                  isLight ? 'text-ls-red-ink' : 'text-ls-red-bright'
+                }`}
+              >
+                {link.label}
+              </Link>
+            </React.Fragment>
+          ))}
+        </p>
+      </div>
     </nav>
   );
 };
