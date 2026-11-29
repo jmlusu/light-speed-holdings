@@ -53,7 +53,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
   const isLight = theme === 'light';
 
   return (
-    <footer className={`w-full pt-24 sm:pt-28 pb-10 mt-0 border-t relative overflow-hidden transition-colors duration-300 backdrop-blur-md shadow-2xl ${
+    <footer className={`w-full pt-20 sm:pt-24 pb-8 mt-0 border-t relative overflow-hidden transition-colors duration-300 backdrop-blur-md shadow-2xl ${
       isLight
         ? 'bg-[#F2F2F2] border-slate-300 text-[#070A40]'
         : 'bg-[#070A40] border-ls-cyan/30 text-white shadow-[0_-10px_30px_rgba(0,0,0,0.8)]'
@@ -75,7 +75,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
       </div>
 
       <div className="px-6 lg:px-12 max-w-7xl mx-auto w-full relative z-10">
-        <div className={`flex flex-wrap items-start justify-between gap-x-16 gap-y-12 pb-16 border-b ${
+        <div className={`flex flex-wrap items-start justify-between gap-x-16 gap-y-10 pb-12 border-b ${
           isLight ? 'border-slate-300/60' : 'border-ls-cyan/20'
         }`}>
           <div className="max-w-md">
@@ -183,7 +183,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
           ))}
         </div>
 
-        <div className={`pt-9 flex flex-col md:flex-row items-center justify-between gap-6 text-xs ${
+        <div className={`pt-9 flex flex-col md:flex-row items-center justify-between gap-5 text-xs ${
           isLight ? 'text-slate-500' : 'text-[#9CA3AF]'
         }`}>
           <div className="flex flex-col gap-1 text-center md:text-left font-sans">
