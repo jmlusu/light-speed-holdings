@@ -6,7 +6,7 @@ interface WhyMalawiSadcSectionProps {
 
 export const WhyMalawiSadcSection: React.FC<WhyMalawiSadcSectionProps> = ({ theme }) => {
   const isLight = theme === 'light';
-  const cardBg = isLight ? 'bg-ls-white text-ls-navy shadow-sm border border-slate-200/80' : 'bg-ls-navy/80 text-white shadow-xl border border-slate-800/80';
+  const cardBg = isLight ? 'bg-ls-white text-ls-navy shadow-md' : 'bg-ls-navy/80 text-white shadow-xl';
   const secondaryText = isLight ? 'text-ls-grey-dark' : 'text-slate-300';
 
   return (

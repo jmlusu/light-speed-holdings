@@ -26,7 +26,7 @@ interface PharosPageProps {
 export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing }) => {
   const isLight = theme === 'light';
   const containerBg = isLight ? 'bg-ls-white text-ls-navy' : 'bg-ls-navy-dark text-white';
-  const cardBg = isLight ? 'bg-ls-white text-ls-navy shadow-sm border border-slate-200' : 'bg-ls-navy/80 text-white shadow-xl border border-slate-800';
+  const cardBg = isLight ? 'bg-ls-white text-ls-navy shadow-md' : 'bg-ls-navy/80 text-white shadow-xl';
   const secondaryText = isLight ? 'text-ls-grey-dark' : 'text-slate-300';
   const mutedText = isLight ? 'text-ls-grey-dark/80' : 'text-slate-400';
 
@@ -47,19 +47,19 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
             </div>
 
             {/* H1 Headline */}
-            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] xl:text-[4.65rem] font-black tracking-tight font-display leading-[1.08] text-ls-white mb-6 animate-fade-in-up delay-100">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] xl:text-[4.65rem] font-black tracking-tight font-display leading-[1.08] text-ls-white mb-6">
               Pharos: Illuminating Governed Agentic AI in Africa.
             </h1>
 
             {/* Subheadline */}
-            <p className="text-base sm:text-lg md:text-xl font-normal leading-relaxed text-slate-300 mb-8 animate-fade-in-up delay-200">
+            <p className="text-base sm:text-lg md:text-xl font-normal leading-relaxed text-slate-300 mb-8">
               The thought-leadership practice and policy engine of Lightspeed Holdings.
               Defining the standards for autonomous operations, human accountability,
               and contextual sovereignty in the SADC region.
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-4 animate-fade-in-up delay-500">
+            <div className="flex flex-wrap items-center gap-3.5 pt-4">
               {/* Primary CTA — Red background, white text */}
               <Link
                 to="/pharos/framework"
@@ -148,7 +148,7 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
           {/* Three Pillars */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Pillar 1: Human Accountability by Design */}
-            <div className={`p-6 rounded-2xl ${cardBg} transition-all hover:shadow-md hover:-translate-y-1`}
+            <div className={`p-6 rounded-2xl ${cardBg}`}
               aria-label="Human Accountability by Design"
             >
               <div className="flex items-center gap-3 mb-4">
@@ -163,7 +163,7 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
             </div>
 
             {/* Pillar 2: Cryptographic Evidence & Auditability */}
-            <div className={`p-6 rounded-2xl ${cardBg} transition-all hover:shadow-md hover:-translate-y-1`}
+            <div className={`p-6 rounded-2xl ${cardBg}`}
               aria-label="Cryptographic Evidence & Auditability"
             >
               <div className="flex items-center gap-3 mb-4">
@@ -178,7 +178,7 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
             </div>
 
             {/* Pillar 3: Contextual Sovereignty & Data Residency */}
-            <div className={`p-6 rounded-2xl ${cardBg} transition-all hover:shadow-md hover:-translate-y-1`}
+            <div className={`p-6 rounded-2xl ${cardBg}`}
               aria-label="Contextual Sovereignty & Data Residency"
             >
               <div className="flex items-center gap-3 mb-4">
@@ -204,7 +204,7 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
           </h2>
 
           {/* Featured Article Card */}
-          <div className={`p-8 sm:p-10 rounded-3xl transition-all duration-300 ease-in-out ${cardBg} border border-slate-200 hover:shadow-md hover:-translate-y-1`}
+          <div className={`p-8 sm:p-10 rounded-3xl ${cardBg}`}
             aria-label="Featured Article: What Is an AI-Native Organization?"
           >
             <div className="flex items-start gap-4">
@@ -243,10 +243,6 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
       {/* CTA Section */}
       <section className="py-24 sm:py-32 px-6 lg:px-12 max-w-7xl mx-auto w-full bg-white">
         <div className="relative z-10">
-          {/* Decorative element */}
-          <div className="absolute inset-0 max-w-7xl mx-auto">
-            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/30" />
-          </div>
         </div>
 
         <div className="relative max-w-3xl mx-auto text-center">

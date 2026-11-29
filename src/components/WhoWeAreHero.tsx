@@ -23,8 +23,6 @@ export const WhoWeAreHero: React.FC<WhoWeAreHeroProps> = ({ theme }) => {
         isLight ? 'text-ls-navy' : 'text-white'
       }`}
     >
-      {/* Subtle dark overlay to make white text pop */}
-      <div className="absolute inset-0 bg-black/30"/>
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start relative z-30 w-full">
 
         {/* Left Column — Text Content */}
@@ -37,15 +35,15 @@ export const WhoWeAreHero: React.FC<WhoWeAreHeroProps> = ({ theme }) => {
             </span>
           </div>
 
-          {/* H1 Headline — Navy blue with text-shadow for overlay contrast */}
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight font-display leading-[1.08] animate-fade-in-up delay-100 shadow-lg shadow-ls-navy/10">
+          {/* H1 Headline */}
+          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight font-display leading-[1.08]">
             <span className="block text-ls-navy">Who We Are</span>
           </h1>
 
-          {/* Subheadline — Large, dark-gray with text-shadow for overlay contrast */}
+          {/* Subheadline — Large, dark-gray */}
           <p
-            className={`text-left max-w-2xl text-base sm:text-lg md:text-xl font-normal leading-relaxed transition-colors duration-300 animate-fade-in-up delay-200 ${
-              isLight ? 'text-ls-navy shadow-sm shadow-ls-navy/10' : 'text-slate-300 shadow-sm shadow-slate-800/10'
+            className={`text-left max-w-2xl text-base sm:text-lg md:text-xl font-normal leading-relaxed transition-colors duration-300 ${
+              isLight ? 'text-ls-navy' : 'text-slate-300'
             }`}
           >
             Headquartered in Lilongwe, Malawi. Engineering governed, autonomous operating models for the world.
@@ -53,7 +51,7 @@ export const WhoWeAreHero: React.FC<WhoWeAreHeroProps> = ({ theme }) => {
         </div>
 
         {/* Right Column — Abstract AI/Network Architectural Graphic */}
-        <div className="lg:col-span-5 flex items-center justify-center lg:justify-end relative animate-fade-in-up delay-300">
+        <div className="lg:col-span-5 flex items-center justify-center lg:justify-end relative">
           <div
             className={`relative w-full max-w-lg rounded-2xl overflow-hidden shadow-lg ${
               isLight

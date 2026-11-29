@@ -39,14 +39,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme, onRequestBriefi
           className="w-full h-full object-cover object-center opacity-75 dark:opacity-70 transition-all duration-[10000ms] ease-out group-hover:scale-105 border-none"
         />
 
-        {/* Dynamic Atmospheric Overlays — improved contrast & depth */}
-        <div
-          className={`absolute inset-0 z-10 transition-colors duration-500 ${
-            isLight
-              ? 'bg-gradient-to-r from-black/60 via-[#F2F4F8]/35 sm:via-[#F2F4F8]/20 to-transparent'
-              : 'bg-gradient-to-r from-black/50 via-[#070A40]/40 sm:via-[#070A40]/30 to-transparent'
-          }`}
-        />
         <div
           className={`absolute inset-0 z-20 mix-blend-overlay ${
             isLight ? 'bg-white/5' : 'bg-black/10'
@@ -75,20 +67,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme, onRequestBriefi
             </span>
           </div>
 
-          {/* Headline — with text-shadow for improved contrast on hero overlays */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] xl:text-[4.65rem] font-black tracking-tight font-display leading-[1.08] animate-fade-in-up delay-100">
+          {/* Headline */}
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] xl:text-[4.65rem] font-black tracking-tight font-display leading-[1.08]">
             <span
               className={`block transition-colors duration-300 ${
                 isLight ? 'text-ls-navy' : 'text-white'
-              } shadow-lg shadow-ls-navy/10`}
+              }`}
             >
               The AI-Native
             </span>
             <span
               className={`block ${
                 isLight
-                  ? 'text-[#0088CC] drop-shadow-[0_2px_18px_rgba(0,136,204,0.3)]'
-                  : 'text-ls-cyan drop-shadow-[0_2px_24px_rgba(0,191,255,0.4)]'
+                  ? 'text-[#0088CC]'
+                  : 'text-ls-cyan'
               }`}
             >
               Orchestrator
@@ -96,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme, onRequestBriefi
             <span
               className={`block transition-colors duration-300 ${
                 isLight ? 'text-ls-navy' : 'text-white'
-              } shadow-lg shadow-ls-navy/10`}
+              }`}
             >
               That Ships.
             </span>
@@ -104,7 +96,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme, onRequestBriefi
 
           {/* Subtitle Paragraph */}
           <p
-            className={`text-left max-w-2xl text-base sm:text-lg md:text-xl font-normal leading-relaxed transition-colors duration-300 animate-fade-in-up delay-200 ${
+            className={`text-left max-w-2xl text-base sm:text-lg md:text-xl font-normal leading-relaxed transition-colors duration-300 ${
               isLight ? 'text-[#070A40] font-medium' : 'text-slate-200'
             }`}
           >
@@ -118,7 +110,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme, onRequestBriefi
             {heroCanonicalLine}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3.5 pt-2 animate-fade-in-up delay-500">
+          <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <Link
               to="/contact"
               className="ripple-on group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-xs tracking-widest bg-ls-red-cta hover:bg-ls-red-ink text-ls-white shadow-lg shadow-ls-red/30 hover:shadow-ls-red/50 transition-all cursor-pointer active:scale-[0.98]"
@@ -144,7 +136,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ theme, onRequestBriefi
         </div>
 
         {/* Right Column — Raised Logo aligned with "Intelligent Execution" */}
-        <div className="lg:col-span-5 flex items-start justify-center lg:justify-end animate-fade-in-up delay-300 lg:pt-1 xl:pt-2">
+        <div className="lg:col-span-5 flex items-start justify-center lg:justify-end lg:pt-1 xl:pt-2">
           <div className="relative p-0 flex items-center justify-center">
             {/* Atmospheric ambient glow behind the logo */}
             <div

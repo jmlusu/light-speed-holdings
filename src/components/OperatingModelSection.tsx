@@ -7,7 +7,7 @@ interface OperatingModelSectionProps {
 
 export const OperatingModelSection: React.FC<OperatingModelSectionProps> = ({ theme }) => {
   const isLight = theme === 'light';
-  const cardBg = isLight ? 'bg-ls-white text-ls-navy shadow-sm border border-slate-200' : 'bg-ls-navy/80 text-white shadow-xl border border-slate-800';
+  const cardBg = isLight ? 'bg-ls-white text-ls-navy shadow-md' : 'bg-ls-navy/80 text-white shadow-xl';
   const secondaryText = isLight ? 'text-ls-grey-dark' : 'text-slate-300';
 
   return (
@@ -16,7 +16,7 @@ export const OperatingModelSection: React.FC<OperatingModelSectionProps> = ({ th
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Stat 1: 90+ Operating Roles */}
           <div
-            className={`p-8 rounded-2xl ${cardBg} transition-all hover:shadow-md hover:-translate-y-1`}
+            className={`p-8 rounded-2xl ${cardBg}`}
           >
             <div className={`text-4xl sm:text-5xl font-extrabold font-display ${isLight ? 'text-ls-navy' : 'text-white'}`}>
               {companyIdentity.totalRoles}+
@@ -28,7 +28,7 @@ export const OperatingModelSection: React.FC<OperatingModelSectionProps> = ({ th
 
           {/* Stat 2: 7 HAOMTGV Layers */}
           <div
-            className={`p-8 rounded-2xl ${cardBg} transition-all hover:shadow-md hover:-translate-y-1`}
+            className={`p-8 rounded-2xl ${cardBg}`}
           >
             <div className={`text-4xl sm:text-5xl font-extrabold font-display ${isLight ? 'text-ls-navy' : 'text-white'}`}>
               7
@@ -40,7 +40,7 @@ export const OperatingModelSection: React.FC<OperatingModelSectionProps> = ({ th
 
           {/* Stat 3: 5 Governance Tiers */}
           <div
-            className={`p-8 rounded-2xl ${cardBg} transition-all hover:shadow-md hover:-translate-y-1`}
+            className={`p-8 rounded-2xl ${cardBg}`}
           >
             <div className={`text-4xl sm:text-5xl font-extrabold font-display ${isLight ? 'text-ls-navy' : 'text-white'}`}>
               5
@@ -52,7 +52,7 @@ export const OperatingModelSection: React.FC<OperatingModelSectionProps> = ({ th
 
           {/* Stat 4: 181 */}
           <div
-            className={`p-8 rounded-2xl ${cardBg} transition-all hover:shadow-md hover:-translate-y-1`}
+            className={`p-8 rounded-2xl ${cardBg}`}
           >
             <div className={`text-4xl sm:text-5xl font-extrabold font-display ${isLight ? 'text-ls-navy' : 'text-white'}`}>
               181

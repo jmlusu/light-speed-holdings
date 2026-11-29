@@ -8,12 +8,12 @@ interface WhoWeAreCTASectionProps {
 
 export const WhoWeAreCTASection: React.FC<WhoWeAreCTASectionProps> = ({ theme }) => {
   const isLight = theme === 'light';
-  const cardBg = isLight ? 'bg-ls-white text-ls-navy shadow-md border border-slate-200' : 'bg-ls-navy/90 text-white shadow-2xl border border-slate-800';
+  const cardBg = isLight ? 'bg-ls-white text-ls-navy shadow-md' : 'bg-ls-navy/90 text-white shadow-2xl';
   const secondaryText = isLight ? 'text-ls-grey-dark' : 'text-slate-300';
 
   return (
     <section className="px-6 lg:px-12 max-w-7xl mx-auto my-20 pt-8 border-t" aria-label="Engage LightSpeed CTA">
-      <div className={`rounded-3xl p-8 sm:p-14 space-y-6 transition-all ${cardBg}`}>
+      <div className={`rounded-3xl p-8 sm:p-14 space-y-6 ${cardBg}`}>
         <span className="text-xs font-semibold uppercase tracking-widest text-ls-red">
           PARTNER WITH LIGHTSPEED
         </span>
