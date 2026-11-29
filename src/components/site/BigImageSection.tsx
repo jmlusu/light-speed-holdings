@@ -19,7 +19,7 @@ export const BigImageSection: React.FC<BigImageSectionProps> = ({
   alt,
   caption,
   theme,
-  height = 'h-[48vh] sm:h-[56vh] lg:h-[64vh]',
+  height = 'h-[52vh] sm:h-[60vh] lg:h-[68vh]',
   cinematic = false,
   objectFit = 'cover',
 }) => {

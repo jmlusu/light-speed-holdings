@@ -43,19 +43,18 @@ export const FeatureRows: React.FC<FeatureRowsProps> = ({
           </h2>
         )}
 
-        <div className="mt-10 sm:mt-14 flex flex-col">
+        <div className="mt-8 sm:mt-12 flex flex-col">
           {rows.map((row, i) => (
             <div
               key={i}
-              className={`grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-4 py-8 sm:py-10 border-t first:border-t-0 transition-colors ${
+              className={`grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-2 py-5 sm:py-7 border-t first:border-t-0 transition-colors ${
                 isLight ? 'border-ls-navy/10 text-ls-navy' : 'border-white/10 text-ls-white'
               } ${
                 row.divider === 'navy'
-                  ? isLight ? 'md:border-l-2 md:border-ls-navy md:pl-6' : 'md:border-l-2 md:border-ls-navy/80 md:pl-6'
+                  ? isLight ? 'border-l-2 border-ls-navy pl-4' : 'border-l-2 border-ls-navy/80 pl-4'
                   : row.divider === 'cyan'
-                  ? isLight ? 'md:border-l-2 md:border-ls-cyan md:pl-6' : 'md:border-l-2 md:border-ls-cyan/80 md:pl-6'
-                  : ''
-              } ${layout === 'horizontal' ? 'items-center' : ''}`}>
+                  ? isLight ? 'border-l-2 border-ls-cyan pl-4' : 'border-l-2 border-ls-cyan/80 pl-4'
+                  : ''} ${layout === 'horizontal' ? 'items-center' : ''}`}>
               {row.icon && (
                 <div className="md:col-span-2 w-10 h-10 rounded-lg flex items-center justify-center">
                   {row.icon}
