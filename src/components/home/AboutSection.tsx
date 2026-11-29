@@ -100,6 +100,85 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ theme }) => {
         </div>
       </div>
     </section>
+    {/* The Founder Section */}
+    <section
+      id="the-founder"
+      aria-label="The Founder"
+      className={`relative w-full py-[100px] px-6 lg:px-12 scroll-mt-28 overflow-hidden transition-colors duration-300 ${
+        isLight ? 'bg-[#F7F8F9] text-ls-navy' : 'bg-[#121518] text-white'
+      }`}
+    >
+      <div className="relative z-10 max-w-7xl mx-auto w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 md:gap-12 items-center">
+          {/* Left Column: Headshot Placeholder */}
+          <div
+            className={`rounded-2xl aspect-[4/5] bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm font-medium ${isLight ? 'text-slate-600' : 'text-slate-300'}`}
+          >
+            Jack Mlusu Headshot
+          </div>
+
+          {/* Right Column: Founder Info */}
+          <div>
+            <p
+              className={`text-xs font-bold tracking-widest text-ls-red uppercase mb-4 block ${isLight ? 'text-slate-600' : 'text-slate-400'}`}
+            >
+              ARCHITECTING THE AI-NATIVE SHIFT
+            </p>
+            <h2
+              className={`font-display font-bold text-2xl sm:text-3xl tracking-tight ${isLight ? 'text-ls-navy' : 'text-white'} mb-4 line-height-normal`}
+            >
+              Jacob "Jack" Mlusu
+            </h2>
+            <p
+              className={`text-base sm:text-lg italic ${isLight ? 'text-slate-600' : 'text-slate-400'} mb-6 line-height-relaxed`}
+            >
+              Founder & Chief Executive Officer
+            </p>
+            <p
+              className={`text-sm sm:text-base leading-relaxed ${isLight ? 'text-slate-600' : 'text-slate-400'} mb-6`}
+            >
+              Jack Mlusu is the architect of the HAOMTGV operating model and the Pharos thought-leadership practice. His path to AI-native company building is rooted in rigorous systems engineering and enterprise data architecture.
+            </p>
+            <ul className={`space-y-2 mb-8 ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+              <li className="flex items-start gap-3">
+                <span
+                  className="w-2 h-2 rounded-full bg-ls-red flex-shrink-0 mr-2"
+                ></span>
+                <span>
+                  Academic Foundation: B.S. and M.S. in Chemical Engineering from Howard University, with research focused on redox reaction kinetics and hazardous waste.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span
+                  className="w-2 h-2 rounded-full bg-ls-red flex-shrink-0 mr-2"
+                ></span>
+                <span>
+                  Enterprise Scale: Over a decade of experience in technology transfer
+                  (MedImmune/AstraZeneca), enterprise consulting (Accenture), and global
+                  data architecture (Last Mile Health).
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span
+                  className="w-2 h-2 rounded-full bg-ls-red flex-shrink-0 mr-2"
+                ></span>
+                <span>
+                  AI-Native Execution: Transitioned from traditional enterprise architecture
+                  to design and deploy Lightspeed's 90+ agent registry, enforcing strict
+                  cryptographic audit trails and 5-tier human approval gates.
+                </span>
+              </li>
+            </ul>
+            <blockquote
+              className={`border-l-4 border-ls-red pl-6 italic ${isLight ? 'text-ls-navy' : 'text-white'} mb-0`}
+            >
+              "AI will not replace the CEO; it will replace the CEO who refuses to redesign
+              their organization around autonomous execution."
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
 
