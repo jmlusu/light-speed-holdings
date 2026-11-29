@@ -19,6 +19,7 @@ import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
 import { HaomtgvPage } from './pages/HAOMTGVPage';
 import { PharosPage } from './pages/PharosPage';
+const PharosPageRoute = withSite(PharosPage);
 
 const HomePageRoute = withSite(HomePage);
 const WhatWeDoPageRoute = withSite(WhatWeDoPage);
