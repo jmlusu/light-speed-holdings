@@ -308,5 +308,3 @@ export const HAOMTGVArchitectureSection: React.FC<HAOMTGVArchitectureSectionProp
 };
 
 export default HAOMTGVArchitectureSection;
- 
- 
