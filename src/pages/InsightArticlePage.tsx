@@ -9,6 +9,7 @@ import { getInsightArticle, formatInsightDate, type InsightBlock } from '../data
 import { solutions } from '../data/siteContent';
 import { sectors } from '../data/sector-registry';
 import { trackJourneyEvent } from '../hooks/useJourneyEvents';
+import './insight-article.css';
 
 interface InsightArticlePageProps {
   theme: 'light' | 'dark';
@@ -167,7 +168,7 @@ export const InsightArticlePage: React.FC<InsightArticlePageProps> = ({ theme })
   }
 
   return (
-    <>
+    <div className="insight-article-page">
       {/* Restrained Reading Progress Indicator */}
       <div className="fixed top-0 left-0 right-0 h-1 z-50 bg-transparent pointer-events-none">
         <div
@@ -384,7 +385,7 @@ export const InsightArticlePage: React.FC<InsightArticlePageProps> = ({ theme })
           { to: '/contact', label: 'Contact Us' },
         ]}
       />
-    </>
+    </div>
   );
 };
 

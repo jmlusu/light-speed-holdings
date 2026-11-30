@@ -5,54 +5,68 @@ interface OperatingModelSectionProps {
   theme: 'light' | 'dark';
 }
 
+const STATS = [
+  { value: `${companyIdentity.totalRoles}+`, label: 'Operating Roles' },
+  { value: '7', label: 'HAOMTGV Layers' },
+  { value: '5', label: 'Human Approval Tiers' },
+  { value: '181', label: 'Engagements Delivered' },
+];
+
+/**
+ * The operating model, presented as a stat-led editorial spread: a headline and
+ * positioning statement on the left, four scaled metrics on the right connected
+ * by a vertical red rule. Replaces the previous four identical stat boxes.
+ */
 export const OperatingModelSection: React.FC<OperatingModelSectionProps> = ({ theme }) => {
   const isLight = theme === 'light';
   const statInk = isLight ? 'text-ls-navy' : 'text-white';
-  const secondaryText = isLight ? 'text-ls-grey-ink' : 'text-slate-300';
+  const secondaryText = isLight ? 'text-ls-grey-dark' : 'text-slate-300';
 
   return (
-    <section className="px-6 lg:px-12 max-w-7xl mx-auto py-16 lg:py-24" aria-label="Our Operating Model">
-      <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 lg:gap-x-12">
-        {/* Stat 1: 90+ Operating Roles */}
-        <div className="border-t-2 border-ls-red/40 pt-6 transition-transform hover:-translate-y-1">
-          <div className={`text-6xl md:text-7xl lg:text-8xl font-extrabold font-display tracking-tighter leading-none ${statInk}`}>
-            {companyIdentity.totalRoles}+
-          </div>
-          <div className={`mt-4 text-xs md:text-sm font-semibold uppercase tracking-widest ${secondaryText}`}>
-            Operating Roles
-          </div>
+    <section
+      className={`px-6 lg:px-12 py-20 lg:py-28 w-full overflow-hidden ${
+        isLight ? 'bg-ls-white text-ls-navy' : 'bg-ls-navy text-white'
+      }`}
+      aria-label="Our Operating Model"
+    >
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="lg:col-span-5 space-y-6">
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] text-ls-red">
+            <span className="w-2 h-2 bg-ls-red" aria-hidden="true" />
+            Operating Model
+          </span>
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-[-0.03em] leading-[0.95] font-display">
+            Built to scale.
+          </h2>
+          <p className={`text-base md:text-lg leading-relaxed max-w-md ${secondaryText}`}>
+            A governed, autonomous operating model with measurable roles, layers, tiers and
+            delivered engagements.
+          </p>
         </div>
 
-        {/* Stat 2: 7 HAOMTGV Layers */}
-        <div className="border-t-2 border-ls-red/40 pt-6 transition-transform hover:-translate-y-1">
-          <div className={`text-6xl md:text-7xl lg:text-8xl font-extrabold font-display tracking-tighter leading-none ${statInk}`}>
-            7
-          </div>
-          <div className={`mt-4 text-xs md:text-sm font-semibold uppercase tracking-widest ${secondaryText}`}>
-            HAOMTGV Layers
-          </div>
-        </div>
-
-        {/* Stat 3: 5 Governance Tiers */}
-        <div className="border-t-2 border-ls-red/40 pt-6 transition-transform hover:-translate-y-1">
-          <div className={`text-6xl md:text-7xl lg:text-8xl font-extrabold font-display tracking-tighter leading-none ${statInk}`}>
-            5
-          </div>
-          <div className={`mt-4 text-xs md:text-sm font-semibold uppercase tracking-widest ${secondaryText}`}>
-            Human Approval Tiers
-          </div>
-        </div>
-
-        {/* Stat 4: 181 */}
-        <div className="border-t-2 border-ls-red/40 pt-6 transition-transform hover:-translate-y-1">
-          <div className={`text-6xl md:text-7xl lg:text-8xl font-extrabold font-display tracking-tighter leading-none ${statInk}`}>
-            181
-          </div>
-          <div className={`mt-4 text-xs md:text-sm font-semibold uppercase tracking-widest ${secondaryText}`}>
-            Engagements Delivered
+        <div className="lg:col-span-7 relative">
+          <div className="absolute left-0 top-0 bottom-0 w-px bg-ls-red/40" aria-hidden="true" />
+          <div className="pl-8 space-y-10">
+            {STATS.map((stat, index) => (
+              <div
+                key={stat.label}
+                className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
+              >
+                <div
+                  className={`sm:col-span-4 text-5xl md:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-none font-display ${statInk}`}
+                >
+                  {stat.value}
+                </div>
+                <div className={`sm:col-span-8 text-xs md:text-sm font-bold uppercase tracking-[0.2em] ${secondaryText}`}>
+                  {String(index + 1).padStart(2, '0')} — {stat.label}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
     </section>
   );
 };
+
+export default OperatingModelSection;

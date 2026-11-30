@@ -4,6 +4,7 @@ import { FaqCardList } from '../components/FaqCardList';
 import { CtaBand } from '../components/site/CtaBand';
 import { RelatedLinks } from '../components/site/RelatedLinks';
 import { BigImageSection } from '../components/site/BigImageSection';
+import './faq.css';
 
 interface FaqPageProps {
   theme: 'light' | 'dark';
@@ -16,7 +17,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ theme }) => {
   }, []);
 
   return (
-    <>
+    <div className="faq-page">
       <BigImageSection theme={theme} src="/assets/aistudio/ValuePropositionBackground_beecaad0.jpg" alt="LightSpeed governance and frequently asked questions" caption="Governance you can trust." />
       <PageIntro
         theme={theme}
@@ -40,7 +41,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ theme }) => {
           { to: '/contact', label: 'Contact Us' },
         ]}
       />
-    </>
+    </div>
   );
 };
 

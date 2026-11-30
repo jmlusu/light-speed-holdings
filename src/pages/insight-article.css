@@ -1,0 +1,9 @@
+/* Route-level editorial rescale for /insights/:slug */
+.insight-article-page h1, .insight-article-page h2, .insight-article-page h3 {
+  letter-spacing: -0.03em;
+}
+.insight-article-page section { padding-block: 64px; }
+@media (min-width: 768px) { .insight-article-page section { padding-block: 96px; } }
+@media (min-width: 1280px) { .insight-article-page section { padding-block: 120px; } }
+.insight-article-page img { border-radius: 0; aspect-ratio: auto; }
+.insight-article-page article { max-width: 72ch; }

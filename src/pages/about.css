@@ -1,0 +1,8 @@
+/* Route-level editorial rescale for /about */
+.about-page h1, .about-page h2, .about-page h3 {
+  letter-spacing: -0.03em;
+}
+.about-page section { padding-block: 80px; }
+@media (min-width: 768px) { .about-page section { padding-block: 112px; } }
+@media (min-width: 1280px) { .about-page section { padding-block: 140px; } }
+.about-page img { border-radius: 0; aspect-ratio: auto; }
