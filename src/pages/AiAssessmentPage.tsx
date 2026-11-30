@@ -9,6 +9,8 @@ import React from 'react';
 import { PageIntro } from '../components/site/PageIntro';
 import { CtaBand } from '../components/site/CtaBand';
 import { AssessmentWizard } from '../components/AssessmentWizard';
+import { BigImageSection } from '../components/site/BigImageSection';
+import './ai-assessment.css';
 
 interface AiAssessmentPageProps {
   theme: 'light' | 'dark';
@@ -20,7 +22,14 @@ export const AiAssessmentPage: React.FC<AiAssessmentPageProps> = ({
   onRequestBriefing,
 }) => {
   return (
-    <>
+    <div className="ai-assessment-page">
+      <BigImageSection
+        theme={theme}
+        src="/assets/images/solution_market_intelligence_1793514973546.avif"
+        alt="AI readiness diagnostic"
+        caption="Five domains. One readiness profile."
+        cinematic
+      />
       <PageIntro
         theme={theme}
         eyebrow="AI READINESS DIAGNOSTIC"
@@ -33,7 +42,7 @@ export const AiAssessmentPage: React.FC<AiAssessmentPageProps> = ({
       </section>
 
       <CtaBand theme={theme} />
-    </>
+    </div>
   );
 };
 

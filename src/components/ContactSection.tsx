@@ -126,7 +126,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme }) => {
 
   const activeStep = steps[currentStep - 1];
 
-  const fieldInputClass = `w-full px-3.5 py-2.5 rounded-xl text-xs outline-none focus:ring-1 focus:ring-ls-red transition-all font-medium ${
+  const fieldInputClass = `w-full px-4 py-3.5 rounded-none text-sm outline-none focus:ring-1 focus:ring-ls-red transition-all font-medium border-b border-transparent focus:border-ls-red ${
     isLight
       ? 'bg-ls-grey-light/90 text-ls-navy placeholder:text-ls-navy/50 shadow-inner'
       : 'bg-ls-navy text-ls-white placeholder:text-ls-white/50 shadow-inner'
@@ -140,21 +140,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme }) => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
         <div className="lg:col-span-5 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ls-red/10 text-ls-red font-body text-[11px] tracking-widest font-bold">
-            <span>CONTACT</span>
-          </div>
-          <h1 className={`text-3xl sm:text-5xl font-black tracking-tight font-display ${
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] text-ls-red">
+            <span className="w-2 h-2 bg-ls-red" aria-hidden="true" />
+            Contact
+          </span>
+          <h2 className={`text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[0.95] font-display ${
             isLight ? 'text-ls-navy' : 'text-ls-white'
           }`}>
             Start the Conversation
-          </h1>
-          <p className={`text-left text-sm sm:text-base leading-relaxed ${
-            isLight ? 'text-ls-grey-dark font-medium' : 'text-ls-grey-light-text'
+          </h2>
+          <div className="h-px w-20 bg-ls-red" aria-hidden="true" />
+          <p className={`text-base leading-relaxed max-w-md ${
+            isLight ? 'text-ls-grey-dark' : 'text-ls-grey-light-text'
           }`}>
             Tell us where your organisation stands today. We will tell you whether we can help and what you need to start.
           </p>
 
-          <div className="space-y-4 pt-4">
+          <div className="space-y-3 pt-4">
             <div className={`inline-flex items-center gap-3 text-xs font-medium ${isLight ? 'text-ls-navy' : 'text-ls-grey-light-text'}`}>
               <Clock className="w-4 h-4 text-ls-red shrink-0" />
               <span>{ENQUIRY_RESPONSE_COPY}</span>
@@ -163,23 +165,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme }) => {
         </div>
 
         <div className="lg:col-span-7">
-          <div className={`p-8 sm:p-10 rounded-3xl relative overflow-hidden shadow-2xl ${
-            isLight ? 'hardware-chassis-light text-ls-navy' : 'hardware-chassis-dark text-ls-grey-light-text'
+          <div className={`p-8 sm:p-10 relative overflow-hidden ${
+            isLight ? 'bg-ls-white text-ls-navy border-t-2 border-ls-red' : 'bg-ls-navy-secondary text-ls-white border-t-2 border-ls-red'
           }`}>
-            {/* Hardware Screws */}
-            <div className="absolute top-3 left-3 w-2 h-2 rounded-full hardware-screw" />
-            <div className="absolute top-3 right-3 w-2 h-2 rounded-full hardware-screw" />
-            <div className="absolute bottom-3 left-3 w-2 h-2 rounded-full hardware-screw" />
-            <div className="absolute bottom-3 right-3 w-2 h-2 rounded-full hardware-screw" />
-
             {/* Console Header Bar */}
-            <div className="flex items-center justify-between pb-3.5 mb-6 px-1">
+            <div className="flex items-center justify-between pb-5 mb-6 border-b border-ls-red/20">
               <div className="flex items-center gap-2">
-                <div className="w-2.5 h-2.5 rounded-full bg-ls-red shadow-[0_0_8px_rgba(230,57,70,0.9)]" />
-                <span className="font-body text-xs font-bold tracking-wider">
-                  CONVERSATION CONSOLE
+                <div className="w-2.5 h-2.5 bg-ls-red" />
+                <span className="font-body text-xs font-bold tracking-[0.2em] uppercase">
+                  Conversation Console
                 </span>
               </div>
+              <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-ls-grey-light-text">
+                Step {currentStep} / 5
+              </span>
             </div>
 
             {contactSubmitted ? (
@@ -224,39 +223,43 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ theme }) => {
               </div>
             ) : (
               <>
-                {/* 5-Step Engagement Stepper */}
-                <ol className="flex flex-wrap items-center gap-1.5 mb-6" aria-label="Engagement intake progress">
-                  {steps.map((step) => {
-                    const isActive = step.id === currentStep;
-                    const isDone = step.id < currentStep;
-                    return (
-                      <li key={step.key}>
-                        <button
-                          type="button"
-                          onClick={() => goToStep(step.id)}
-                          aria-current={isActive ? 'step' : undefined}
-                          className={`btn-milled ${isActive ? 'btn-milled-primary' : 'btn-milled-secondary'} px-2.5 py-1.5 rounded-lg text-[10px] font-body font-bold tracking-wider transition-all cursor-pointer ${
+                {/* Editorial progress indicator */}
+                <div className="mb-8" aria-label="Engagement intake progress">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className={`text-[10px] font-bold tracking-[0.24em] uppercase ${
+                      isLight ? 'text-ls-red' : 'text-ls-red'
+                    }`}>
+                      Step {currentStep} of {steps.length}
+                    </span>
+                    <span className={`text-[10px] font-bold tracking-[0.2em] uppercase ${
+                      isLight ? 'text-ls-grey-dark' : 'text-ls-grey-light-text'
+                    }`}>
+                      {activeStep.key}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    {steps.map((step) => {
+                      const isActive = step.id === currentStep;
+                      const isDone = step.id < currentStep;
+                      return (
+                        <div
+                          key={step.key}
+                          className={`h-1 flex-1 transition-all duration-300 ${
                             isActive
-                              ? 'bg-ls-red/15 text-ls-red'
+                              ? 'bg-ls-red'
                               : isDone
-                                ? 'bg-ls-cyan/10 text-ls-cyan'
+                                ? 'bg-ls-cyan'
                                 : isLight
-                                  ? 'bg-ls-grey-light/60 text-ls-grey-dark'
-                                  : 'bg-ls-navy/60 text-ls-grey-light-text'
+                                  ? 'bg-ls-grey-light'
+                                  : 'bg-ls-white/15'
                           }`}
-                        >
-                          {step.id}. {step.key}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ol>
-
-                <div className="mb-5">
-                  <p className={`text-[11px] font-body font-bold tracking-widest uppercase ${isLight ? 'text-ls-red' : 'text-ls-red'}`}>
-                    Step {activeStep.id} of 5: {activeStep.key}
-                  </p>
-                  <p className={`text-sm font-medium mt-1 ${isLight ? 'text-ls-grey-dark' : 'text-ls-grey-light-text'}`}>
+                        />
+                      );
+                    })}
+                  </div>
+                  <p className={`mt-3 text-sm font-medium ${
+                    isLight ? 'text-ls-grey-dark' : 'text-ls-grey-light-text'
+                  }`}>
                     {activeStep.description}
                   </p>
                 </div>
