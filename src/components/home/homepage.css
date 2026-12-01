@@ -349,6 +349,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-page .hp-media img,
+  .home-page .hp-hero-media img,
   .home-page a.hp-link,
   .home-page a.hp-btn {
     transition: none;
@@ -375,10 +376,18 @@
 }
 
 .home-page .hp-hero-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 72% 50%;
+  opacity: 0;
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-page .hp-hero-media img.is-active {
+  opacity: 1;
 }
 
 .home-page .hp-hero-scrim {
