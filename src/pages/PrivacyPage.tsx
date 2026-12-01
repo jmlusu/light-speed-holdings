@@ -3,6 +3,7 @@ import { BigImageSection } from '../components/site/BigImageSection';
 import { ShieldCheck } from 'lucide-react';
 import { PageIntro } from '../components/site/PageIntro';
 import { CtaBand } from '../components/site/CtaBand';
+import { Reveal } from '../motion';
 
 interface PrivacyPageProps {
   theme: 'light' | 'dark';
@@ -61,15 +62,15 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ theme }) => {
      */}
   return (
     <>
-      <BigImageSection theme={theme} src="/assets/aistudio/Futuristic_Villa_Overlooking_Neon_Valley_84caad32.png" alt="LightSpeed data governance and privacy" caption="Your data, governed." />
-      <PageIntro
+      <Reveal variant="fade"><BigImageSection theme={theme} src="/assets/aistudio/Futuristic_Villa_Overlooking_Neon_Valley_84caad32.png" alt="LightSpeed data governance and privacy" caption="Your data, governed." /></Reveal>
+      <Reveal><PageIntro
         theme={theme}
         eyebrow="LEGAL // PRIVACY"
         title="Privacy Policy"
         lead="Last updated: September 2026. This policy explains what we collect, why we collect it, and your rights over your data."
-      />
+      /></Reveal>
 
-      <section className="px-6 lg:px-12 max-w-4xl mx-auto w-full pt-10 pb-16">
+      <Reveal><section className="px-6 lg:px-12 max-w-4xl mx-auto w-full pt-10 pb-16">
         <div className="longform-contrast-layer rounded-3xl p-6 sm:p-10 lg:p-12 space-y-10">
           {/* Legal Counsel Disclaimer Box */}
           <div className={`p-4 sm:p-5 rounded-2xl flex items-start gap-3.5 ${
@@ -113,7 +114,8 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ theme }) => {
         </div>
       </section>
 
-      <CtaBand theme={theme} />
+      </Reveal>
+      <Reveal><CtaBand theme={theme} /></Reveal>
     </>
   );
 };

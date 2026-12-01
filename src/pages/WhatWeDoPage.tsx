@@ -10,6 +10,7 @@ import { IntegratedCapabilityMap } from '../components/whatwedo/IntegratedCapabi
 import { DeliveryLifecycleSection } from '../components/whatwedo/DeliveryLifecycleSection';
 import { BeforeAfterWorkflow } from '../components/BeforeAfterWorkflow';
 import { DistinctCTA } from '../components/DistinctCTA';
+import { Reveal } from '../motion';
 import './whatwedo.css';
 
 
@@ -24,6 +25,7 @@ export const WhatWeDoPage: React.FC<WhatWeDoPageProps> = ({ theme, onRequestBrie
   return (
     <div className={`whatwedo-page min-h-screen ${isLight ? 'bg-[#F7F8F9] text-ls-navy' : 'bg-[#0A0D14] text-white'}`}>
       <main id="main-content" className="relative z-10 w-full">
+        <Reveal variant="fade">
 
         {/* 0. CINEMATIC HERO (operating model) */}
         <BigImageSection
@@ -99,6 +101,7 @@ export const WhatWeDoPage: React.FC<WhatWeDoPageProps> = ({ theme, onRequestBrie
         />
 
 
+        </Reveal>
       </main>
     </div>
   );

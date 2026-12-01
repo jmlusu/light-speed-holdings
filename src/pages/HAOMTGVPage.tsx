@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { ApprovalMatrixWalkthrough } from '../components/haomtgv/ApprovalMatrixWalkthrough';
+import { Reveal } from '../motion';
 
 interface HAOMTGVPageProps {
   theme: 'light' | 'dark';
@@ -51,7 +52,7 @@ export const HaomtgvPage: React.FC<HAOMTGVPageProps> = ({ theme, onRequestBriefi
 
   return (
     <div className={`min-h-screen ${isLight ? 'bg-ls-grey-light text-ls-navy' : 'bg-ls-navy-dark text-ls-white'}`}>
-      <section className={`relative px-6 lg:px-12 py-24 lg:py-32 overflow-hidden bg-gradient-to-b ${isLight ? 'from-ls-navy to-ls-navy-dark text-white' : 'from-ls-navy-dark to-[#050B1A] text-white'}`}>
+      <Reveal variant="fade"><section className={`relative px-6 lg:px-12 py-24 lg:py-32 overflow-hidden bg-gradient-to-b ${isLight ? 'from-ls-navy to-ls-navy-dark text-white' : 'from-ls-navy-dark to-[#050B1A] text-white'}`}>
         <div className="max-w-7xl mx-auto">
           <div className="flex gap-1 mb-8" aria-hidden="true">
             <div style={{ backgroundColor: '#070A40' }} className="h-1 flex-1" />
@@ -168,6 +169,7 @@ export const HaomtgvPage: React.FC<HAOMTGVPageProps> = ({ theme, onRequestBriefi
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   );
 };
