@@ -4,6 +4,7 @@ import { FaqCardList } from '../components/FaqCardList';
 import { CtaBand } from '../components/site/CtaBand';
 import { RelatedLinks } from '../components/site/RelatedLinks';
 import { BigImageSection } from '../components/site/BigImageSection';
+import { Reveal } from '../motion';
 import './faq.css';
 
 interface FaqPageProps {
@@ -18,21 +19,21 @@ export const FaqPage: React.FC<FaqPageProps> = ({ theme }) => {
 
   return (
     <div className="faq-page">
-      <BigImageSection theme={theme} src="/assets/aistudio/ValuePropositionBackground_beecaad0.jpg" alt="LightSpeed governance and frequently asked questions" caption="Governance you can trust." />
-      <PageIntro
+      <Reveal variant="fade"><BigImageSection theme={theme} src="/assets/aistudio/ValuePropositionBackground_beecaad0.jpg" alt="LightSpeed governance and frequently asked questions" caption="Governance you can trust." /></Reveal>
+      <Reveal><PageIntro
         theme={theme}
         eyebrow="HONEST ANSWERS // REGISTRY §15"
         title="Frequently Asked Questions"
         lead="Get direct answers about how the platform works, including what we have not proven yet. Each answer includes its evidence citations."
-      />
+      /></Reveal>
 
-      <section className="px-6 lg:px-12 max-w-7xl mx-auto w-full pt-6 pb-20">
+      <Reveal><section className="px-6 lg:px-12 max-w-7xl mx-auto w-full pt-6 pb-20">
         <FaqCardList theme={theme} />
-      </section>
+      </section></Reveal>
 
-      <CtaBand theme={theme} />
+      <Reveal><CtaBand theme={theme} /></Reveal>
 
-      <RelatedLinks
+      <Reveal><RelatedLinks
         theme={theme}
         links={[
           { to: '/what-we-do', label: 'What We Do' },
@@ -41,6 +42,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ theme }) => {
           { to: '/contact', label: 'Contact Us' },
         ]}
       />
+      </Reveal>
     </div>
   );
 };

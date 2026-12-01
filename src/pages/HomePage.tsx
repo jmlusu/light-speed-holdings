@@ -11,6 +11,7 @@ import { Governance } from '../components/home/sections/Governance';
 import { HumanAuthority } from '../components/home/sections/HumanAuthority';
 import { FutureApproach } from '../components/home/sections/FutureApproach';
 import { ClosingCTA } from '../components/home/sections/ClosingCTA';
+import { Reveal } from '../motion';
 import '../components/home/homepage.css';
 
 interface HomePageProps {
@@ -28,20 +29,18 @@ interface HomePageProps {
 export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) => (
   <div className="home-page">
     <main id="main-content" className="relative z-10 w-full">
-      <Hero theme={theme} onRequestBriefing={onRequestBriefing} />
-      <ThesisBand />
-      <Highlights />
-      <Framework />
-      <WhoWeAre />
-      <Values />
-      <HowWeBuild />
-      <Governance />
-      <HumanAuthority />
-      <FutureApproach />
-      <div className="home-faq">
-        <FaqSection theme={theme} id="faq" />
-      </div>
-      <ClosingCTA />
+      <Reveal variant="fade"><Hero theme={theme} onRequestBriefing={onRequestBriefing} /></Reveal>
+      <Reveal><ThesisBand /></Reveal>
+      <Reveal><Highlights /></Reveal>
+      <Reveal><Framework /></Reveal>
+      <Reveal><WhoWeAre /></Reveal>
+      <Reveal><Values /></Reveal>
+      <Reveal><HowWeBuild /></Reveal>
+      <Reveal><Governance /></Reveal>
+      <Reveal><HumanAuthority /></Reveal>
+      <Reveal><FutureApproach /></Reveal>
+      <div className="home-faq"><Reveal><FaqSection theme={theme} id="faq" /></Reveal></div>
+      <Reveal><ClosingCTA /></Reveal>
     </main>
   </div>
 );

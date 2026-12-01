@@ -3,6 +3,7 @@ import { ShieldCheck } from 'lucide-react';
 import { BigImageSection } from '../components/site/BigImageSection';
 import { PageIntro } from '../components/site/PageIntro';
 import { CtaBand } from '../components/site/CtaBand';
+import { Reveal } from '../motion';
 
 interface TermsPageProps {
   theme: 'light' | 'dark';
@@ -81,15 +82,15 @@ export const TermsPage: React.FC<TermsPageProps> = ({ theme }) => {
      */}
   return (
     <>
-      <BigImageSection theme={theme} src="/assets/aistudio/BeforeAfterSectorBackground_d538f2ff.jpg" alt="LightSpeed terms and delivery" caption="Clear terms. Clear delivery." />
-      <PageIntro
+      <Reveal variant="fade"><BigImageSection theme={theme} src="/assets/aistudio/BeforeAfterSectorBackground_d538f2ff.jpg" alt="LightSpeed terms and delivery" caption="Clear terms. Clear delivery." /></Reveal>
+      <Reveal><PageIntro
         theme={theme}
         eyebrow="LEGAL // TERMS"
         title="Terms of Service"
         lead="Last updated: September 2026. We deliver what we agree, label our claims, and respect your ownership of your data."
-      />
+      /></Reveal>
 
-      <section className="px-6 lg:px-12 max-w-4xl mx-auto w-full pt-10 pb-16">
+      <Reveal><section className="px-6 lg:px-12 max-w-4xl mx-auto w-full pt-10 pb-16">
         <div className="longform-contrast-layer rounded-3xl p-6 sm:p-10 lg:p-12 space-y-10">
           {/* Legal Counsel Disclaimer Box */}
           <div className={`p-4 sm:p-5 rounded-2xl flex items-start gap-3.5 ${
@@ -133,7 +134,8 @@ export const TermsPage: React.FC<TermsPageProps> = ({ theme }) => {
         </div>
       </section>
 
-      <CtaBand theme={theme} />
+      </Reveal>
+      <Reveal><CtaBand theme={theme} /></Reveal>
     </>
   );
 };

@@ -3,6 +3,7 @@ import { ContactSection } from '../components/ContactSection';
 import { FaqSection } from '../components/site/FaqSection';
 import { BigImageSection } from '../components/site/BigImageSection';
 import { ContactOpening } from '../components/ContactOpening';
+import { Reveal } from '../motion';
 import './contact.css';
 
 interface ContactPageProps {
@@ -20,9 +21,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ theme }) => {
      */}
   return (
     <div className="contact-page">
-      <ContactOpening theme={theme} />
-      <ContactSection theme={theme} />
-      <FaqSection theme={theme} />
+      <Reveal variant="fade"><ContactOpening theme={theme} /></Reveal>
+      <Reveal><ContactSection theme={theme} /></Reveal>
+      <Reveal><FaqSection theme={theme} /></Reveal>
     </div>
   );
 };
