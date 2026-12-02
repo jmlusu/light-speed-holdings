@@ -1568,14 +1568,15 @@
   color: var(--hp-navy);
 }
 
-.home-page .home-faq > section {
+/* FaqSection is wrapped in a motion Reveal div on the homepage, so target it
+   as a descendant rather than a direct child. Its own themed background must
+   be transparent so the paper surface above shows through in both themes —
+   otherwise dark mode paints the section navy while every text rule below
+   still forces navy, making the FAQ copy invisible. */
+.home-page .home-faq section {
   background: transparent !important;
   padding-top: 90px !important;
   padding-bottom: 90px !important;
-}
-
-.home-page .home-faq > section > div:first-child {
-  display: none !important;
 }
 
 /* Split the shared FAQ surface into an editorial spread: heading at left,
@@ -1657,8 +1658,14 @@
   border-color: rgba(7, 10, 64, 0.18) !important;
 }
 
+/* The ledger's top rule uses border-white/15 in dark mode, which vanishes on
+   the paper surface — pin it to the navy hairline used everywhere else. */
+.home-page .home-faq .border-t {
+  border-top-color: rgba(7, 10, 64, 0.18) !important;
+}
+
 @media (min-width: 768px) {
-  .home-page .home-faq > section {
+  .home-page .home-faq section {
     padding-top: 130px !important;
     padding-bottom: 130px !important;
   }
