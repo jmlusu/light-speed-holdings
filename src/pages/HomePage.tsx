@@ -7,7 +7,7 @@ import { HowWeBuild } from '../components/home/sections/HowWeBuild';
 import { Framework } from '../components/home/sections/Framework';
 import { Values } from '../components/home/sections/Values';
 import { Governance } from '../components/home/sections/Governance';
-import { Highlights } from '../components/home/sections/Highlights';
+
 import { FutureApproach } from '../components/home/sections/FutureApproach';
 import { HumanAuthority } from '../components/home/sections/HumanAuthority';
 import { PharosInsightsSection } from '../components/home/sections/PharosInsightsSection';
@@ -37,7 +37,6 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) 
       <Reveal><Framework /></Reveal>
       <Reveal><Values /></Reveal>
       <Reveal><Governance /></Reveal>
-      <Reveal><Highlights /></Reveal>
       <Reveal><FutureApproach /></Reveal>
       <Reveal><PharosInsightsSection theme={theme} /></Reveal>
       <Reveal><HumanAuthority /></Reveal>
