@@ -1,4 +1,5 @@
 import React from 'react';
+import Logo from '../../site/Logo';
 
 /** Full-bleed thesis plate: one image, one statement, no interface furniture. */
 export const ThesisBand: React.FC = () => (
@@ -18,6 +19,7 @@ export const ThesisBand: React.FC = () => (
         ASPIRE. <em>ACT.</em> ACHIEVE.
       </h2>
       <p className="hp-thesis-caption">building AI-native companies from Malawi to Africa.</p>
+      <Logo variant="icon" size={24} instance="first" showText />
     </div>
   </section>
 );
