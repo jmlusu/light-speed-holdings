@@ -1,15 +1,16 @@
 import React from 'react';
 import { FaqSection } from '../components/site/FaqSection';
 import { Hero } from '../components/home/sections/Hero';
-import { ThesisBand } from '../components/home/sections/ThesisBand';
-import { Highlights } from '../components/home/sections/Highlights';
-import { Framework } from '../components/home/sections/Framework';
 import { WhoWeAre } from '../components/home/sections/WhoWeAre';
-import { Values } from '../components/home/sections/Values';
+import { ThesisBand } from '../components/home/sections/ThesisBand';
 import { HowWeBuild } from '../components/home/sections/HowWeBuild';
+import { Framework } from '../components/home/sections/Framework';
+import { Values } from '../components/home/sections/Values';
 import { Governance } from '../components/home/sections/Governance';
-import { HumanAuthority } from '../components/home/sections/HumanAuthority';
+import { Highlights } from '../components/home/sections/Highlights';
 import { FutureApproach } from '../components/home/sections/FutureApproach';
+import { HumanAuthority } from '../components/home/sections/HumanAuthority';
+import { PharosInsightsSection } from '../components/home/sections/PharosInsightsSection';
 import { ClosingCTA } from '../components/home/sections/ClosingCTA';
 import { Reveal } from '../motion';
 import '../components/home/homepage.css';
@@ -30,15 +31,16 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) 
   <div className="home-page">
     <main id="main-content" className="relative z-10 w-full">
       <Reveal variant="fade"><Hero theme={theme} onRequestBriefing={onRequestBriefing} /></Reveal>
-      <Reveal><HowWeBuild /></Reveal>
-      <Reveal><ThesisBand /></Reveal>
-      <Reveal><Framework /></Reveal>
       <Reveal><WhoWeAre /></Reveal>
-      <Reveal><Highlights /></Reveal>
+      <Reveal><ThesisBand /></Reveal>
+      <Reveal><HowWeBuild /></Reveal>
+      <Reveal><Framework /></Reveal>
       <Reveal><Values /></Reveal>
       <Reveal><Governance /></Reveal>
-      <Reveal><HumanAuthority /></Reveal>
+      <Reveal><Highlights /></Reveal>
       <Reveal><FutureApproach /></Reveal>
+      <Reveal><PharosInsightsSection theme={theme} /></Reveal>
+      <Reveal><HumanAuthority /></Reveal>
       <div className="home-faq"><Reveal><FaqSection theme={theme} id="faq" /></Reveal></div>
       <Reveal><ClosingCTA /></Reveal>
     </main>
