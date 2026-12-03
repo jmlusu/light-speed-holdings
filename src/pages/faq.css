@@ -1,0 +1,8 @@
+/* Route-level editorial rescale for /faq */
+.faq-page h1, .faq-page h2, .faq-page h3 {
+  letter-spacing: -0.03em;
+}
+.faq-page section { padding-block: 80px; }
+@media (min-width: 768px) { .faq-page section { padding-block: 112px; } }
+@media (min-width: 1280px) { .faq-page section { padding-block: 140px; } }
+.faq-page img { border-radius: 0; aspect-ratio: auto; }

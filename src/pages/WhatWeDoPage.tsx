@@ -11,6 +11,8 @@ import { DeliveryLifecycleSection } from '../components/whatwedo/DeliveryLifecyc
 import { BeforeAfterWorkflow } from '../components/BeforeAfterWorkflow';
 import { DistinctCTA } from '../components/DistinctCTA';
 
+import './whatwedo.css';
+
 
 interface WhatWeDoPageProps {
   theme: 'light' | 'dark';
@@ -21,8 +23,18 @@ export const WhatWeDoPage: React.FC<WhatWeDoPageProps> = ({ theme, onRequestBrie
   const isLight = theme === 'light';
 
   return (
-    <div className={`min-h-screen ${isLight ? 'bg-[#F7F8F9] text-ls-navy' : 'bg-[#0A0D14] text-white'}`}>
+    <div className={`whatwedo-page min-h-screen ${isLight ? 'bg-[#F7F8F9] text-ls-navy' : 'bg-[#0A0D14] text-white'}`}>
       <main id="main-content" className="relative z-10 w-full">
+
+
+        {/* 0. CINEMATIC HERO (operating model) */}
+        <BigImageSection
+          theme={theme}
+          src="/assets/images/whatwedo_hero_operating_model_1793817011694.avif"
+          alt="LightSpeed operating model"
+          caption="From intent to execution — one governed operating model."
+          cinematic
+        />
 
         {/* 2. OPERATING MODEL OVERVIEW (HAOMTGV) */}
         <OperatingModelOverview theme={theme} />
@@ -37,6 +49,13 @@ export const WhatWeDoPage: React.FC<WhatWeDoPageProps> = ({ theme, onRequestBrie
 
         {/* 3. SIX CAPABILITY AREAS */}
         <SixCapabilitiesSection theme={theme} />
+        <BigImageSection
+          theme={theme}
+          src="/assets/images/capability_map_backdrop_1793817166507.avif"
+          alt="Capability map backdrop"
+          caption="Six capabilities, one operating model."
+          cinematic
+        />
         <div className="section-divider-cyan" />
 
         {/* WORKFLOW COLLAPSING ARCHITECTURE (BEFORE / AFTER WORKFLOW) */}
@@ -46,6 +65,14 @@ export const WhatWeDoPage: React.FC<WhatWeDoPageProps> = ({ theme, onRequestBrie
         {/* 4. INTEGRATED CAPABILITY MAP */}
         <IntegratedCapabilityMap theme={theme} />
         <div className="section-divider-navy" />
+
+        <BigImageSection
+          theme={theme}
+          src="/assets/images/delivery_lifecycle_pathway_1793817179910.avif"
+          alt="Delivery lifecycle pathway"
+          caption="From brief to deliverable — a single governed path."
+          cinematic
+        />
 
         {/* 5. DELIVERY APPROACH */}
         <DeliveryLifecycleSection theme={theme} />

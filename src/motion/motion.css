@@ -1,0 +1,178 @@
+/* LightSpeed Reveal & Motion System */
+:root {
+  --ls-motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ls-motion-ease-draw: ease-in-out;
+  --ls-motion-ease-counter: ease-out;
+  --ls-motion-dur-micro: 200ms;
+  --ls-motion-dur-button: 240ms;
+  --ls-motion-dur-fadeup: 520ms;
+  --ls-motion-dur-linemask: 600ms;
+  --ls-motion-dur-word: 480ms;
+  --ls-motion-dur-image: 820ms;
+  --ls-motion-dur-hero: 1000ms;
+  --ls-motion-dur-section: 580ms;
+  --ls-motion-stagger: 70ms;
+  --ls-motion-distance: 16px;
+}
+
+/* Base hidden state for reveal elements */
+.ls-reveal {
+  opacity: 0;
+  transform: translateY(var(--ls-motion-distance));
+  transition: opacity var(--ls-motion-dur-fadeup) var(--ls-motion-ease),
+              transform var(--ls-motion-dur-fadeup) var(--ls-motion-ease);
+  will-change: opacity, transform;
+}
+.ls-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fade */
+.ls-fade { opacity: 0; transition: opacity var(--ls-motion-dur-fadeup) var(--ls-motion-ease); }
+.ls-fade.is-visible { opacity: 1; }
+
+/* Mask up */
+.ls-mask-up {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--ls-motion-dur-linemask) var(--ls-motion-ease);
+}
+.ls-mask-up.is-visible { clip-path: inset(0 0 0 0); }
+
+.ls-mask-down { clip-path: inset(0 0 100% 0); transition: clip-path var(--ls-motion-dur-linemask) var(--ls-motion-ease); }
+.ls-mask-down.is-visible { clip-path: inset(0 0 0 0); }
+
+.ls-mask-left { clip-path: inset(0 100% 0 0); transition: clip-path var(--ls-motion-dur-linemask) var(--ls-motion-ease); }
+.ls-mask-left.is-visible { clip-path: inset(0 0 0 0); }
+
+.ls-mask-right { clip-path: inset(0 0 0 100%); transition: clip-path var(--ls-motion-dur-linemask) var(--ls-motion-ease); }
+.ls-mask-right.is-visible { clip-path: inset(0 0 0 0); }
+
+/* Scale */
+.ls-scale { opacity: 0; transform: scale(1.08); transition: opacity var(--ls-motion-dur-image) var(--ls-motion-ease), transform var(--ls-motion-dur-image) var(--ls-motion-ease); }
+.ls-scale.is-visible { opacity: 1; transform: scale(1); }
+
+/* Blur resolve */
+.ls-blur { opacity: 0; filter: blur(8px); transition: opacity var(--ls-motion-dur-linemask) var(--ls-motion-ease), filter var(--ls-motion-dur-linemask) var(--ls-motion-ease); }
+.ls-blur.is-visible { opacity: 1; filter: blur(0); }
+
+/* Highlight sweep */
+.ls-highlight { position: relative; display: inline-block; }
+.ls-highlight::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 0.35em;
+  width: 0; background: var(--cyan); opacity: 0.35; z-index: -1;
+  transition: width var(--ls-motion-dur-linemask) var(--ls-motion-ease);
+}
+.ls-highlight.is-visible::after { width: 100%; }
+
+/* Underline sweep */
+.ls-underline { position: relative; display: inline-block; }
+.ls-underline::after {
+  content: ''; position: absolute; left: 0; bottom: -2px; height: 2px;
+  width: 0; background: var(--red);
+  transition: width var(--ls-motion-dur-linemask) var(--ls-motion-ease);
+}
+.ls-underline.is-visible::after { width: 100%; }
+
+/* Stagger group children */
+.ls-stagger > * {
+  opacity: 0; transform: translateY(var(--ls-motion-distance));
+  transition: opacity var(--ls-motion-dur-fadeup) var(--ls-motion-ease), transform var(--ls-motion-dur-fadeup) var(--ls-motion-ease);
+}
+.ls-stagger.is-visible > * { opacity: 1; transform: none; }
+.ls-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+.ls-stagger.is-visible > *:nth-child(2) { transition-delay: var(--ls-motion-stagger); }
+.ls-stagger.is-visible > *:nth-child(3) { transition-delay: calc(var(--ls-motion-stagger) * 2); }
+.ls-stagger.is-visible > *:nth-child(4) { transition-delay: calc(var(--ls-motion-stagger) * 3); }
+.ls-stagger.is-visible > *:nth-child(5) { transition-delay: calc(var(--ls-motion-stagger) * 4); }
+.ls-stagger.is-visible > *:nth-child(6) { transition-delay: calc(var(--ls-motion-stagger) * 5); }
+.ls-stagger.is-visible > *:nth-child(7) { transition-delay: calc(var(--ls-motion-stagger) * 6); }
+.ls-stagger.is-visible > *:nth-child(8) { transition-delay: calc(var(--ls-motion-stagger) * 7); }
+
+/* Draw line */
+.ls-drawline { stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset var(--ls-motion-dur-linemask) var(--ls-motion-ease-draw); }
+.ls-drawline.is-visible { stroke-dashoffset: 0; }
+
+/* Image mask uncover (left->right) */
+.ls-img-mask { clip-path: inset(0 100% 0 0); transition: clip-path var(--ls-motion-dur-image) var(--ls-motion-ease); }
+.ls-img-mask.is-visible { clip-path: inset(0 0 0 0); }
+
+/* Image vertical wipe */
+.ls-img-wipe-v { clip-path: inset(100% 0 0 0); transition: clip-path var(--ls-motion-dur-image) var(--ls-motion-ease); }
+.ls-img-wipe-v.is-visible { clip-path: inset(0 0 0 0); }
+
+/* Curtain */
+.ls-curtain { position: relative; overflow: hidden; }
+.ls-curtain::before {
+  content: ''; position: absolute; inset: 0; background: var(--navy); z-index: 2;
+  transform: translateX(0); transition: transform var(--ls-motion-dur-image) var(--ls-motion-ease);
+}
+.ls-curtain.is-visible::before { transform: translateX(100%); }
+
+/* Circular reveal */
+.ls-circle { clip-path: circle(0% at 50% 50%); transition: clip-path var(--ls-motion-dur-image) var(--ls-motion-ease); }
+.ls-circle.is-visible { clip-path: circle(75% at 50% 50%); }
+
+/* Diagonal */
+.ls-diagonal { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transition: clip-path var(--ls-motion-dur-image) var(--ls-motion-ease); }
+.ls-diagonal.is-visible { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+
+/* Split reveal (two masks) handled via two elements; generic */
+.ls-split-left { transform: translateX(-100%); opacity: 0; transition: transform var(--ls-motion-dur-linemask) var(--ls-motion-ease), opacity var(--ls-motion-dur-linemask) var(--ls-motion-ease); }
+.ls-split-left.is-visible { transform: none; opacity: 1; }
+.ls-split-right { transform: translateX(100%); opacity: 0; transition: transform var(--ls-motion-dur-linemask) var(--ls-motion-ease), opacity var(--ls-motion-dur-linemask) var(--ls-motion-ease); }
+.ls-split-right.is-visible { transform: none; opacity: 1; }
+
+/* Panel expansion */
+.ls-panel { max-height: 0; overflow: hidden; transition: max-height var(--ls-motion-dur-section) var(--ls-motion-ease); }
+.ls-panel.is-visible { max-height: 1000px; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ls-reveal, .ls-fade, .ls-mask-up, .ls-mask-down, .ls-mask-left, .ls-mask-right,
+  .ls-scale, .ls-blur, .ls-highlight::after, .ls-underline::after, .ls-stagger > *,
+  .ls-drawline, .ls-img-mask, .ls-img-wipe-v, .ls-curtain::before, .ls-circle,
+  .ls-diagonal, .ls-split-left, .ls-split-right, .ls-panel {
+    transition: none !important; animation: none !important;
+    opacity: 1 !important; transform: none !important; clip-path: none !important;
+    filter: none !important; stroke-dashoffset: 0 !important; max-height: none !important;
+    width: auto !important;
+  }
+}
+
+/* Ensure content visible if JS fails: default visible via noscript? We'll set initial opacity via JS only by adding class? We add ls-reveal class in component; if JS fails, no class => visible default because not hidden. But ls-reveal sets opacity 0. To avoid hidden without JS, we rely on component adding class only after mount? Actually class always present. Better: use data attribute triggered by JS. We'll handle in hook: add 'is-visible' initially if no observer? Simpler: CSS default opacity 1, and .ls-reveal sets opacity 0 only when .js-ready on html. */
+html.js-ready .ls-reveal,
+html.js-ready .ls-fade,
+html.js-ready .ls-mask-up,
+html.js-ready .ls-mask-down,
+html.js-ready .ls-mask-left,
+html.js-ready .ls-mask-right,
+html.js-ready .ls-scale,
+html.js-ready .ls-blur,
+html.js-ready .ls-stagger > *,
+html.js-ready .ls-img-mask,
+html.js-ready .ls-img-wipe-v,
+html.js-ready .ls-circle,
+html.js-ready .ls-diagonal,
+html.js-ready .ls-split-left,
+html.js-ready .ls-split-right {
+  opacity: 0;
+  transform: translateY(var(--ls-motion-distance));
+}
+html.js-ready .ls-reveal.is-visible,
+html.js-ready .ls-fade.is-visible,
+html.js-ready .ls-mask-up.is-visible,
+html.js-ready .ls-mask-down.is-visible,
+html.js-ready .ls-mask-left.is-visible,
+html.js-ready .ls-mask-right.is-visible,
+html.js-ready .ls-scale.is-visible,
+html.js-ready .ls-blur.is-visible,
+html.js-ready .ls-stagger.is-visible > *,
+html.js-ready .ls-img-mask.is-visible,
+html.js-ready .ls-img-wipe-v.is-visible,
+html.js-ready .ls-circle.is-visible,
+html.js-ready .ls-diagonal.is-visible,
+html.js-ready .ls-split-left.is-visible,
+html.js-ready .ls-split-right.is-visible {
+  opacity: 1; transform: none; clip-path: none; filter: none;
+}

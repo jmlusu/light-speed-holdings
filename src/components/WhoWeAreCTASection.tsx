@@ -6,37 +6,49 @@ interface WhoWeAreCTASectionProps {
   theme: 'light' | 'dark';
 }
 
+/**
+ * Closing CTA as a cinematic navy band: oversized headline on the left, the
+ * existing copy and a single red action on the right, separated by a red rule.
+ * Replaces the previous centered banner box.
+ */
 export const WhoWeAreCTASection: React.FC<WhoWeAreCTASectionProps> = ({ theme }) => {
   const isLight = theme === 'light';
-  const bandBg = isLight ? 'bg-ls-navy' : 'bg-ls-navy-secondary';
-  const secondaryText = 'text-slate-300';
 
   return (
-    <section className="px-6 lg:px-12 max-w-7xl mx-auto py-20 lg:py-28" aria-label="Engage LightSpeed CTA">
-      <div className={`relative overflow-hidden rounded-lg p-10 sm:p-16 lg:p-20 space-y-8 text-white transition-all ${bandBg}`}>
-        <div className="absolute top-0 left-0 h-1 w-32 bg-ls-red" aria-hidden="true" />
-        <span className="text-xs font-semibold uppercase tracking-widest text-ls-cyan">
-          PARTNER WITH LIGHTSPEED
-        </span>
+    <section
+      className={`px-6 lg:px-12 py-20 lg:py-28 w-full overflow-hidden ${
+        isLight ? 'bg-ls-white text-ls-navy' : 'bg-ls-navy text-white'
+      }`}
+      aria-label="Engage LightSpeed CTA"
+    >
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+        <div className="lg:col-span-7">
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] text-ls-red">
+            <span className="w-2 h-2 bg-ls-red" aria-hidden="true" />
+            Partner With LightSpeed
+          </span>
+          <h2 className="mt-6 text-5xl md:text-6xl lg:text-7xl font-bold tracking-[-0.03em] leading-[0.95] font-display">
+            Ready to Build Your AI-Native Operating Capability?
+          </h2>
+        </div>
 
-        <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight font-display leading-[1.05] max-w-4xl">
-          Ready to Build Your AI-Native Operating Capability?
-        </h2>
-
-        <p className={`text-base md:text-lg max-w-2xl leading-relaxed ${secondaryText}`}>
-          Work with LightSpeed Holdings Limited™ to design, build, and govern agentic operating systems for your institutional goals.
-        </p>
-
-        <div className="pt-4">
+        <div className="lg:col-span-5 space-y-6 lg:pb-2">
+          <div className="h-px w-20 bg-ls-red" aria-hidden="true" />
+          <p className={`text-base md:text-lg leading-relaxed ${isLight ? 'text-ls-grey-dark' : 'text-slate-300'}`}>
+            Work with LightSpeed Holdings Limited™ to design, build, and govern agentic operating
+            systems for your institutional goals.
+          </p>
           <Link
             to="/contact"
-            className="btn-milled btn-milled-primary inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-ls-red text-white font-bold text-xs tracking-widest uppercase transition-all shadow-xl shadow-ls-red/30 cursor-pointer hover:bg-ls-red/90"
+            className="inline-flex items-center gap-2.5 px-8 py-4 bg-ls-red text-white font-bold text-xs tracking-[0.2em] uppercase transition-all hover:bg-ls-navy hover:text-white"
           >
             <span>Contact Us</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
       </div>
     </section>
   );
 };
+
+export default WhoWeAreCTASection;

@@ -496,6 +496,70 @@
       "origin": "Commissioned professional portrait of LightSpeed Founder & CEO Jack Mlusu, used on the Who We Are page.",
       "licence": "Owned by LightSpeed Holdings Limited; photographer agreement on file.",
       "disclosure": "none"
+    },
+    {
+      "id": "content-orchestrated-workflow-lattice",
+      "path": "/assets/images/orchestrated_workflow_lattice_1793816704606.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/orchestrated_workflow_lattice_1793816704606.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
+    },
+    {
+      "id": "content-governance-control-room",
+      "path": "/assets/images/governance_control_room_1793432692511.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/governance_control_room_1793432692511.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
+    },
+    {
+      "id": "content-mission-vision-leapfrog",
+      "path": "/assets/images/mission_vision_leapfrog_1793818114075.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/mission_vision_leapfrog_1793818114075.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
+    },
+    {
+      "id": "content-haomtgv-pillars-pure",
+      "path": "/assets/images/haomtgv_pillars_pure_1793817037872.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/haomtgv_pillars_pure_1793817037872.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
+    },
+    {
+      "id": "content-capability-map-backdrop",
+      "path": "/assets/images/capability_map_backdrop_1793817166507.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/capability_map_backdrop_1793817166507.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
+    },
+    {
+      "id": "content-delivery-lifecycle-pathway",
+      "path": "/assets/images/delivery_lifecycle_pathway_1793817179910.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/delivery_lifecycle_pathway_1793817179910.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
+    },
+    {
+      "id": "content-whatwedo-hero-operating-model",
+      "path": "/assets/images/whatwedo_hero_operating_model_1793817011694.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/whatwedo_hero_operating_model_1793817011694.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
+    },
+    {
+      "id": "content-who-we-are-hero",
+      "path": "/assets/images/who_we_are_hero_1793818055715.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/who_we_are_hero_1793818055715.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
     }
   ]
 }

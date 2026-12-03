@@ -9,6 +9,7 @@ import { SectionHeading } from '../components/site/SectionHeading';
 import { Reveal } from '../components/Reveal';
 import { PharosReaderModal } from '../components/PharosReaderModal';
 import { PharosHeroSection } from '../components/pharos/PharosHeroSection';
+import './insights.css';
 import { Icon3D } from '../components/common';
 import { insightCategories } from '../data/siteContent';
 import { insightArticles, formatInsightDate } from '../data/insights';
@@ -76,7 +77,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ theme, onRequestBrie
   const mutedText = isLight ? 'text-ls-grey-dark/80' : 'text-slate-400';
 
   return (
-    <div className={`min-h-screen ${isLight ? 'bg-ls-grey-light text-ls-navy' : 'bg-ls-navy-dark text-white'}`}>
+    <div className={`insights-page min-h-screen ${isLight ? 'bg-ls-grey-light text-ls-navy' : 'bg-ls-navy-dark text-white'}`}>
       <BigImageSection
         theme={theme}
         src="/assets/aistudio/Pharos2_85555724.jpg"

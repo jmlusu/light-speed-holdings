@@ -1,0 +1,14 @@
+/* Route-level editorial rescale for /what-we-do */
+.whatwedo-page h1, .whatwedo-page h2, .whatwedo-page h3 {
+  letter-spacing: -0.03em;
+}
+.whatwedo-page section {
+  padding-block: 96px;
+}
+@media (min-width: 768px) {
+  .whatwedo-page section { padding-block: 128px; }
+}
+@media (min-width: 1280px) {
+  .whatwedo-page section { padding-block: 150px; }
+}
+.whatwedo-page img { border-radius: 0; aspect-ratio: auto; }

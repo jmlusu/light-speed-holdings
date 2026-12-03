@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Logo } from '@lightspeed/design-system';
 import { getPrimaryCTA } from '@lightspeed/data/ctas';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, Sun, Moon, ChevronDown } from 'lucide-react';
 import { useSite } from '../../site-context';
 
 const SOLUTIONS_DROPDOWN = [
@@ -16,7 +16,7 @@ const RESEARCH_DROPDOWN = [
 ];
 
 export const Header: React.FC = () => {
-  const { theme } = useSite();
+  const { theme, onToggleTheme } = useSite();
   const location = useLocation();
   const primaryCTA = getPrimaryCTA();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -159,6 +159,19 @@ export const Header: React.FC = () => {
             aria-label="Toggle mobile menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+
+          <button
+            onClick={onToggleTheme}
+            className="lg:hidden p-2 rounded-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ls-cyan focus-visible:outline-offset-2"
+            aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+            title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+          >
+            {theme === 'light' ? (
+              <Sun className="w-4 h-4 text-ls-navy" />
+            ) : (
+              <Moon className="w-4 h-4 text-ls-cyan" />
+            )}
           </button>
         </div>
 
