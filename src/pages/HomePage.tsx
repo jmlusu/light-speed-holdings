@@ -5,6 +5,7 @@ import { WhoWeAre } from '../components/home/sections/WhoWeAre';
 import { ThesisBand } from '../components/home/sections/ThesisBand';
 import { HowWeBuild } from '../components/home/sections/HowWeBuild';
 import { Framework } from '../components/home/sections/Framework';
+import { Highlights } from '../components/home/sections/Highlights';
 import { Values } from '../components/home/sections/Values';
 import { Governance } from '../components/home/sections/Governance';
 
