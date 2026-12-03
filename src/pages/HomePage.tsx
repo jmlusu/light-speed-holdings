@@ -31,10 +31,11 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) 
   <div className="home-page">
     <main id="main-content" className="relative z-10 w-full">
       <Reveal variant="fade"><Hero theme={theme} onRequestBriefing={onRequestBriefing} /></Reveal>
-      <Reveal><WhoWeAre /></Reveal>
-      <Reveal><ThesisBand /></Reveal>
       <Reveal><HowWeBuild /></Reveal>
+      <Reveal><ThesisBand /></Reveal>
       <Reveal><Framework /></Reveal>
+      <Reveal><WhoWeAre /></Reveal>
+      <Reveal><Highlights /></Reveal>
       <Reveal><Values /></Reveal>
       <Reveal><Governance /></Reveal>
       <Reveal><FutureApproach /></Reveal>
