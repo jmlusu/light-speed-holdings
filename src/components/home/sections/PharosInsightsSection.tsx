@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import pharosBackground from '../../../assets/images/pharos_digital_lighthouse_at_dusk_hsec.png';
@@ -15,10 +15,10 @@ interface PharosInsightsSectionProps {
 }
 
 /**
- * Chapter 09 — Pharos, the thought-leadership and intelligence platform.
+ * Chapter 09 ΓÇö Pharos, the thought-leadership and intelligence platform.
  *
- * Editorial grammar (image-led introduction → featured spread → latest ledger
- * → reader value → topic index → closing proposition) built from the
+ * Editorial grammar (image-led introduction ΓåÆ featured spread ΓåÆ latest ledger
+ * ΓåÆ reader value ΓåÆ topic index ΓåÆ closing proposition) built from the
  * homepage's existing tokens, type scale, 12-column wrap and motion utilities.
  * No new reveal engine: the homepage already mounts this section inside <Reveal>.
  */

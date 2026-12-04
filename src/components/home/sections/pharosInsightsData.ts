@@ -1,5 +1,5 @@
-/**
- * Editorial data for the homepage Pharos — Insights section.
+﻿/**
+ * Editorial data for the homepage Pharos ΓÇö Insights section.
  *
  * Each entry links to its published article in the research library
  * (`/insights/:slug`); the excerpt matches the published article's `dek`.

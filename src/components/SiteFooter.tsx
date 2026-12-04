@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '@/components/site/Logo.tsx';
 
@@ -171,7 +171,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
           isLight ? 'text-slate-500' : 'text-[#9CA3AF]'
         }`}>
           <div className="flex flex-col gap-1 text-center md:text-left font-sans">
-            <span className={isLight ? 'text-slate-700' : 'text-slate-300'}>© {new Date().getFullYear()} LightSpeed Holdings Limited. All rights reserved.</span>
+            <span className={isLight ? 'text-slate-700' : 'text-slate-300'}>┬⌐ {new Date().getFullYear()} LightSpeed Holdings Limited. All rights reserved.</span>
             <span className={isLight ? 'text-slate-500' : 'text-slate-500'}>Illustrations and architectural diagrams are original artwork created in-house.</span>
           </div>
           <div className={`flex items-center gap-1 font-body text-[10px] tracking-wider uppercase ${

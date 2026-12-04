@@ -358,7 +358,7 @@ export const insightArticles: InsightArticle[] = [
     relatedSectors: ['agriculture', 'financial-services', 'government'],
   },
   {
-    slug: 'dual-economy-ai-pricing',
+    slug: 'governing-autonomous-intelligence',
     title: 'Pricing Agentic AI in a Dual Economy: Kwacha Ladders, Dollar Retainers, and Paying for What You Run',
     topic: 'AI PRICING',
     dek: 'Fixed bundles can hide your actual running costs. In Malawi, pricing must account for Kwacha payments, Dollar retainers, and the model costs underneath both.',
@@ -412,7 +412,7 @@ export const insightArticles: InsightArticle[] = [
     relatedSectors: ['financial-services', 'agriculture', 'government'],
   },
   {
-    slug: 'five-tier-approval-matrix',
+    slug: 'digital-to-intelligent-transformation',
     title: 'The Five-Tier Approval Matrix: How Approval Friction Scales With Risk in a 90-Agent Company',
     topic: 'AI GOVERNANCE',
     dek: 'Match approval effort to the cost of a wrong action. Routine work should move quickly; consequential work needs explicit authorization.',
@@ -507,7 +507,7 @@ export const insightArticles: InsightArticle[] = [
     relatedSectors: ['financial-services', 'government', 'education'],
   },
   {
-    slug: 'offline-first-ai-for-africa',
+    slug: 'africa-next-intelligence-revolution',
     title: 'Offline-First AI for Africa: Designing for Bandwidth, Sovereignty, and Mobile-Money Reality',
     topic: 'AI IN AFRICA',
     dek: 'Many AI designs assume reliable fibre and card payments. African deployments often need intermittent-connectivity support, mobile money, and jurisdiction-specific data controls.',

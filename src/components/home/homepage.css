@@ -1,5 +1,5 @@
-/* ==========================================================================
-   Homepage art direction — "Cinematic Editorial Intelligence"
+﻿/* ==========================================================================
+   Homepage art direction ΓÇö "Cinematic Editorial Intelligence"
    Scoped to .home-page so no other route inherits these rules.
    Brand tokens only: navy / red / cyan / grey-light / white / grey-dark /
    grey-light-text. No new palette.
@@ -1570,7 +1570,7 @@
 
 /* FaqSection is wrapped in a motion Reveal div on the homepage, so target it
    as a descendant rather than a direct child. Its own themed background must
-   be transparent so the paper surface above shows through in both themes —
+   be transparent so the paper surface above shows through in both themes ΓÇö
    otherwise dark mode paints the section navy while every text rule below
    still forces navy, making the FAQ copy invisible. */
 .home-page .home-faq section {
@@ -1666,7 +1666,7 @@ grid-column: span 8;
 }
 
 /* The ledger's top rule uses border-white/15 in dark mode, which vanishes on
-   the paper surface — pin it to the navy hairline used everywhere else. */
+   the paper surface ΓÇö pin it to the navy hairline used everywhere else. */
 .home-page .home-faq .border-t {
   border-top-color: rgba(7, 10, 64, 0.18) !important;
 }
@@ -1849,7 +1849,7 @@ grid-column: span 8;
 }
 
 /* ==========================================================================
-   Pharos — Insights (editorial section)
+   Pharos ΓÇö Insights (editorial section)
    Typography, spacing and surfaces reuse the homepage system above. All class
    names are scoped to .home-page so no other route inherits these rules.
    ========================================================================== */
@@ -2171,7 +2171,7 @@ grid-column: span 8;
   padding: 3px 7px;
 }
 
-/* Featured spread — visual occupies ~58% on wide screens, 100% on mobile. */
+/* Featured spread ΓÇö visual occupies ~58% on wide screens, 100% on mobile. */
 .home-page .hp-insights-card--featured {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2193,7 +2193,7 @@ grid-column: span 8;
   }
 }
 
-/* Latest insights — 12-column rhythm collapses 3 → 2 → 1. */
+/* Latest insights ΓÇö 12-column rhythm collapses 3 ΓåÆ 2 ΓåÆ 1. */
 .home-page .hp-insights-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2392,7 +2392,7 @@ grid-column: span 8;
   border-color: var(--hp-cyan);
 }
 
-/* Reduced motion — same preference the site already honours, no new system. */
+/* Reduced motion ΓÇö same preference the site already honours, no new system. */
 @media (prefers-reduced-motion: reduce) {
   .home-page .hp-insights-card,
   .home-page .hp-insights-card .hp-placeholder,

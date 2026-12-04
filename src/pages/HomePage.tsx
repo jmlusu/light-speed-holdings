@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { FaqSection } from '../components/site/FaqSection';
 import { Hero } from '../components/home/sections/Hero';
 import { WhoWeAre } from '../components/home/sections/WhoWeAre';
@@ -20,10 +20,10 @@ interface HomePageProps {
 }
 
 /**
- * Homepage — Cinematic Editorial Intelligence.
+ * Homepage ΓÇö Cinematic Editorial Intelligence.
  *
- * Fixed palette rhythm (navy → image → paper → navy → paper → navy → paper →
- * navy → paper → navy → paper → navy) so the page reads as one art-directed
+ * Fixed palette rhythm (navy ΓåÆ image ΓåÆ paper ΓåÆ navy ΓåÆ paper ΓåÆ navy ΓåÆ paper ΓåÆ
+ * navy ΓåÆ paper ΓåÆ navy ΓåÆ paper ΓåÆ navy) so the page reads as one art-directed
  * sequence rather than a stack of interchangeable cards.
  */
 export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) => (
