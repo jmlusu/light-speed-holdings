@@ -79,7 +79,7 @@ describe('sitemap coverage', () => {
     expect(new Set(locs).size).toBe(locs.length);
   });
 
-  it('lists exactly 21 URLs (11 static + 10 insight articles)', () => {
-    expect(locs).toHaveLength(21);
+  it('lists exactly 25 URLs (11 static + 14 insight articles)', () => {
+    expect(locs).toHaveLength(25);
   });
 });

@@ -23,11 +23,9 @@ export const WhoWeAre: React.FC = () => (
           </h2>
 
           <p className="hp-body-lg">
-            LightSpeed Holdings Limited™ is an African-headquartered AI venture studio and strategic
-            partner. We combine AI-native company building, workflow automation, and governance
-            controls in one operating model. From Lilongwe, Malawi, we design, launch, and scale
-            enterprises where configurable AI agent teams execute work and human leaders retain
-            final decision authority.
+            We combine AI-native company building, workflow automation, and governance controls in
+            one operating model. We design, launch, and scale enterprises where configurable AI
+            agent teams execute work and human leaders retain final decision authority.
           </p>
 
           <div className="hp-metrics">
@@ -43,17 +41,13 @@ export const WhoWeAre: React.FC = () => (
             <div className="hp-mission-item">
               <span className="hp-label hp-red">Our Mission</span>
               <p>
-                Help organisations build, operate, and scale by turning human intent into governed
-                AI execution systems with measurable, trustworthy results.
+                Enable organisations to turn human intent into governed AI execution systems with
+                measurable, trustworthy results.
               </p>
             </div>
             <div className="hp-mission-item">
               <span className="hp-label hp-cyan">Our Vision</span>
-              <p>
-                Become a globally recognized leader in AI-native company building and set clear
-                standards for designing, governing, and scaling businesses that use autonomous
-                agents.
-              </p>
+              <p>Become a globally recognized leader in AI-native company building</p>
             </div>
           </div>
 
