@@ -30,6 +30,257 @@ export interface InsightArticle {
 export const insightArticles: InsightArticle[] = [
   {
     slug: 'rise-of-the-agentic-organization',
+    title: 'Beyond Automation: The Rise of the Agentic Organization',
+    topic: 'AGENTIC ORGANIZATION',
+    dek: 'Artificial intelligence is moving beyond tools that respond to instructions. Autonomous agents are beginning to reshape how organizations operate, make decisions, and deliver value. Explore what this shift means for the next generation of intelligent enterprises.',
+    category: 'Agentic AI',
+    readMins: 8,
+    publishedAt: '2026-12-04',
+    seo: {
+      title: 'The Rise of the Agentic Organization | LightSpeed',
+      description:
+        'AI is moving beyond tools that respond to instructions. What autonomous agents mean for how organizations operate, decide, and deliver value.',
+    },
+    source:
+      'company-registry.yaml, docs/source-of-truth.yaml, docs/MISSION_AND_VISION.md, src/ai_company/orchestrator/approval.py, docs/pharos/ai-native-orgs-linkedin-series-plan.md.',
+    blocks: [
+      {
+        kind: 'p',
+        text: 'For a decade the dominant promise of AI in the enterprise was automation: software that takes a defined task off a human desk and does it faster. That promise is real, but it is partial. The more consequential shift is happening one level up — from tools that respond to instructions to agents that own work. An agentic organization does not merely automate steps; it assigns responsibilities, measures their holders, and keeps them inside boundaries humans set and can revoke. This essay maps what changes when agents become participants in the operating model rather than instruments inside it.',
+      },
+      { kind: 'h', text: 'From tools that respond to agents that own' },
+      {
+        kind: 'ul',
+        items: [
+          'Tool users: people paste prompts into chat windows. Throughput still moves with headcount, and nothing compounds between sessions.',
+          'Automation: scripts and models execute known steps faster, but every exception still returns to a human queue — the organisation is still the machine.',
+          'Agentic: agents hold defined roles, pull work from a shared queue, produce auditable output, and act only inside permission boundaries humans set and can revoke.',
+        ],
+      },
+      {
+        kind: 'p',
+        text: 'The difference is not autonomy for its own sake. It is that work acquires an owner that is measurable and accountable in a way a prompt history never is. Remove an agent from the registry and the work it owned leaves with it — visible in the queue, the metrics, and the department scorecard within a reporting window. That property is what makes the structure an organisation rather than a toolkit.',
+      },
+      { kind: 'h', text: 'The design questions an agentic organization answers' },
+      {
+        kind: 'ul',
+        items: [
+          'Roles: what each agent is named, what tools it may call, and what it may never touch.',
+          'Escalation: which decisions stop for human approval and which clear automatically — LightSpeed runs a five-tier approval matrix for exactly this, from automatic action up to CEO sign-off, with expiry sweeps so a stale approval can never block a queue forever.',
+          'Measurement: throughput, cost and error rates tracked per agent and per workflow, the way staff output is tracked.',
+          'Audit: every action attributable in an append-only log, so “the agent did it” is a reviewable statement, not a shrug.',
+          'Accountability: one human remains answerable for what the system does — in LightSpeed’s own model, a single human CEO over 89 AI agents.',
+        ],
+      },
+      { kind: 'h', text: 'What the shift asks of leaders' },
+      {
+        kind: 'p',
+        text: 'The executive question stops being “which tool should we buy” and becomes “which of our workflows are structured enough to be owned, and which decisions must remain human by policy.” That is an operating-model conversation, not an IT conversation: it touches job design, controls, and the org chart itself. Organizations that treat agentic AI as a licence purchase will get tool-user economics. Organizations that treat it as org design can compound.',
+      },
+      { kind: 'h', text: 'Honest status' },
+      {
+        kind: 'p',
+        text: 'LightSpeed runs the model it describes: 90 roles (89 AI agents plus one human CEO) across 20 departments, coordinated through a message-bus task queue under a five-tier approval matrix with SHA-256-sealed audit trails. This is an in-house operating proof, not a claim of client deployments at scale; engagements to date are advisory. The evidence for the agentic organization is the organization itself — and the badges on every claim say which stage each capability is at.',
+      },
+      { kind: 'h', text: 'Key takeaway' },
+      {
+        kind: 'ul',
+        items: [
+          'Beyond automation means beyond instructions: agents own defined work, measured and bounded like staff.',
+          'The design work is organizational — roles, escalation tiers, measurement, audit, and one accountable human.',
+          'Treat it as org design or get tool-user economics; the structure, not the licence, is the differentiator.',
+        ],
+      },
+    ],
+    relatedSolutions: ['ai-company-builder', 'enterprise-deployment', 'boardroom-briefing'],
+    relatedSectors: ['technology-digital-businesses', 'smes-private-enterprise', 'financial-services'],
+  },
+  {
+    slug: 'governing-autonomous-intelligence',
+    title: 'Governing the Age of Autonomous Intelligence',
+    topic: 'AI GOVERNANCE',
+    dek: 'As AI systems become increasingly autonomous, traditional approaches to technology governance are no longer sufficient. Explore the emerging principles, accountability frameworks, and policy questions shaping responsible agentic AI.',
+    category: 'AI Governance',
+    readMins: 6,
+    publishedAt: '2026-12-04',
+    seo: {
+      title: 'Governing the Age of Autonomous Intelligence | LightSpeed',
+      description:
+        'Traditional tech governance fits systems that wait for instructions. The principles, accountability frameworks and policy questions for agentic AI.',
+    },
+    source:
+      'docs/pharos/policy-drafts/sadc-agentic-ai-governance-framework.md, docs/pharos/policy-drafts/national-ai-strategy-comments.md, src/ai_company/orchestrator/approval.py, research/site-claims-ledger.md.',
+    blocks: [
+      {
+        kind: 'p',
+        text: 'Technology governance grew up around systems that wait for instructions: you approve a vendor, you write a policy, you audit a dataset, and the software does exactly what it was told. Autonomous systems break that assumption. They initiate, they choose among options, and they act across sessions — so governance has to attach to behaviour and authority, not only to software releases. Four principles and one accountability pattern carry most of the weight.',
+      },
+      { kind: 'h', text: 'Principles for autonomous systems' },
+      {
+        kind: 'ul',
+        items: [
+          'Agency Control: humans retain meaningful, revocable control over what agentic systems do — permission boundaries are designed, not assumed.',
+          'Agency Sovereignty: data and decision authority stay within the jurisdiction that carries the risk.',
+          'Financial Safety: systems touching payment rails (RTGS, SWIFT, mobile money) operate inside graduated autonomy tiers, never outside them.',
+          'Traceability: every action an agent takes is attributable, logged and reviewable after the fact.',
+        ],
+      },
+      { kind: 'h', text: 'Accountability that scales with risk' },
+      {
+        kind: 'p',
+        text: 'A workable accountability framework is graduated rather than binary. LightSpeed runs a five-tier human-approval matrix in-house: from automatic action at the low end up to CEO sign-off at the high end, with expiry sweeps so a stale approval can never block a queue forever. The same logic appears in policy work: a four-tier graduated-autonomy model for public-sector adoption, from fully supervised operation to cleared, auditable autonomy as evidence accumulates. Governance that scales with risk is not a brake on adoption; it is the precondition for it.',
+      },
+      { kind: 'h', text: 'The policy questions still open' },
+      {
+        kind: 'ul',
+        items: [
+          'Liability: when an agent acts within its permissions and the outcome is harmful, who answers — the deployer, the operator, the model provider?',
+          'Cross-border data: sovereignty requirements conflict with the cross-border training and inference patterns the industry assumes.',
+          'Standards: what evidence moves a system from pilot to permitted autonomy, and who certifies it?',
+          'Public-sector adoption: procurement rules written for software licences do not fit outcome-based agentic contracts.',
+        ],
+      },
+      { kind: 'h', text: 'Where LightSpeed stands' },
+      {
+        kind: 'p',
+        text: 'The governance posture is documented rather than asserted: the five-tier approval matrix and append-only audit trail in the product itself, plus policy-level submissions — comments on Malawi’s National AI Strategy consultation and a SADC agentic AI governance framework prepared for the record. No ministerial production deployment is claimed. Claims advance only where evidence exists: the evidence ladder (Proposed, Verified, Established, Market-leading) is used strictly, internally and publicly.',
+      },
+      { kind: 'h', text: 'Key takeaway' },
+      {
+        kind: 'ul',
+        items: [
+          'Govern behaviour and authority, not just releases: control, sovereignty, financial safety, traceability.',
+          'Graduated autonomy with real escalation tiers and expiry sweeps beats all-or-nothing approval.',
+          'Liability, sovereignty and standards are the open policy questions that submissions like the SADC framework are trying to settle.',
+        ],
+      },
+    ],
+    relatedSolutions: ['boardroom-briefing', 'enterprise-deployment', 'ai-company-builder'],
+    relatedSectors: ['government-public-sector', 'regulators-standards-institutions', 'financial-services'],
+  },
+  {
+    slug: 'digital-to-intelligent-transformation',
+    title: 'From Digital Transformation to Intelligent Transformation',
+    topic: 'DIGITAL TRANSFORMATION',
+    dek: 'The next phase of organizational transformation is not simply about digitizing processes. It is about redesigning how organizations think, operate, learn, and create value through intelligent systems.',
+    category: 'Digital Transformation',
+    readMins: 7,
+    publishedAt: '2026-12-04',
+    seo: {
+      title: 'From Digital to Intelligent Transformation | LightSpeed',
+      description:
+        'Digitising processes moved work onto screens. Intelligent transformation redesigns how organisations think, operate, learn and create value.',
+    },
+    source:
+      'docs/MISSION_AND_VISION.md, docs/pharos/manifesto-draft.md, docs/pharos/positioning.md, company-registry.yaml.',
+    blocks: [
+      {
+        kind: 'p',
+        text: 'Digital transformation answered a real question: which parts of our work still live on paper or in someone’s head? A generation of programs moved documents to screens, workflows to dashboards, and customer journeys to apps. That work is unfinished in most organizations — but its returns have flattened, because digitisation changes the medium of work without changing its logic. Intelligent transformation is the next phase: redesigning how the organization thinks, operates, learns and creates value with systems that do not merely record work but participate in it.',
+      },
+      { kind: 'h', text: 'What actually changes' },
+      {
+        kind: 'ul',
+        items: [
+          'Thinking: decisions are framed as routable work — which are routine enough to delegate, and which must stay human by policy.',
+          'Operating: work is assigned to owners — human or agent — with queues, service levels and escalation tiers instead of inbox archaeology.',
+          'Learning: every action lands in an append-only record, so the organization can measure what worked and compound it instead of re-deriving it each quarter.',
+          'Creating value: throughput stops being bounded purely by headcount, because owned work can be executed by agents inside human-set boundaries.',
+        ],
+      },
+      { kind: 'h', text: 'The test that separates the two eras' },
+      {
+        kind: 'p',
+        text: 'The test is not “do we use AI.” It is whether the operating structure changes when the participants change. Remove an agent from the registry and owned work leaves the system — the queue, the metrics and the department scorecard all reflect it within a reporting window. In a digitised-but-not-intelligent organization, removing a tool changes nothing structural: the same people hold the same work in the same inbox. Digitisation changed where information lives; intelligence changes who — and what — holds the work.',
+      },
+      { kind: 'h', text: 'Sequencing, not rip-and-replace' },
+      {
+        kind: 'p',
+        text: 'Intelligent transformation does not require throwing out the digital estate. Legacy cores keep running while one workflow moves behind a real approval gate; measure it against the old way; then widen. That is the same path LightSpeed walked internally: pick one workflow, gate it, measure it, widen. Transformation programs fail when they are sequenced as mega-projects; they hold when they are sequenced as compounding increments.',
+      },
+      { kind: 'h', text: 'Honest status' },
+      {
+        kind: 'p',
+        text: 'LightSpeed’s own transformation is the reference case: 90 roles (89 AI agents plus one human CEO) across 20 departments, coordinated through a message-bus queue under a five-tier approval matrix with SHA-256-sealed audit trails. Client engagements to date are advisory rather than production deployments, and the site says so at every badge. The claim here is about direction and design, not about completed client outcomes.',
+      },
+      { kind: 'h', text: 'Key takeaway' },
+      {
+        kind: 'ul',
+        items: [
+          'Digitisation moved work onto screens; intelligent transformation redesigns ownership, queues and learning loops.',
+          'The structural test: does the operating model change when the participants change?',
+          'Sequence it as gated, measured increments — one workflow at a time — not as a mega-project.',
+        ],
+      },
+    ],
+    relatedSolutions: ['ai-company-builder', 'business-automation', 'digital-presence'],
+    relatedSectors: ['technology-digital-businesses', 'financial-services', 'smes-private-enterprise'],
+  },
+  {
+    slug: 'africa-next-intelligence-revolution',
+    title: "Africa's Place in the Next Intelligence Revolution",
+    topic: 'AI IN AFRICA',
+    dek: "The global AI transition presents Africa with both opportunities and structural challenges. Explore the infrastructure, policy, talent, and innovation priorities that will influence the continent's position in the emerging intelligence economy.",
+    category: 'African AI',
+    readMins: 9,
+    publishedAt: '2026-12-04',
+    seo: {
+      title: "Africa's Place in the Next Intelligence Revolution | LightSpeed",
+      description:
+        'Infrastructure, policy, talent and innovation priorities that will shape Africa’s position in the emerging intelligence economy.',
+    },
+    source:
+      'docs/pharos/policy-drafts/national-ai-strategy-comments.md, docs/pharos/research-briefs/2026-10-12-africa-open-source-ecosystem.md, docs/pharos/research-briefs/2026-10-12-ai-economics-sadc.md, research/site-claims-ledger.md.',
+    blocks: [
+      {
+        kind: 'p',
+        text: 'Every intelligence revolution has arrived with the same question for Africa: participate as a market, or as a maker? The pattern so far — extractive data relationships, headquartered models, talent trained elsewhere — is well documented and not destiny. What determines the continent’s position in the intelligence economy is not enthusiasm; it is four hard priorities: infrastructure, policy, talent, and the innovation patterns that let local firms compound instead of consume.',
+      },
+      { kind: 'h', text: 'Infrastructure: the constraint that shapes everything' },
+      {
+        kind: 'p',
+        text: 'Start from the network bill, not the console price. In Malawi the ITU’s data-only mobile broadband basket sits at 8.45% of GNI per capita (2025 data read through a secondary mirror of the dataset), and internet penetration sits at 27.7% against a SADC average of 59.8% (our internal PESTEL 2026 baseline, labelled as such). Under those conditions the deployment target is a phone on an intermittent link, not a workstation on fibre — which is why offline-first, local-first inference and open-source stacks are not philosophical preferences but economic ones. Connectivity that costs what connectivity costs in Malawi makes every megabyte an agent does not push over the network a real saving.',
+      },
+      { kind: 'h', text: 'Policy: sovereignty as design constraint, not slogan' },
+      {
+        kind: 'p',
+        text: 'The policy layer is moving: Malawi’s National AI Strategy consultation drew structured comments from the region, and a SADC agentic AI governance framework has been drafted around agency control, agency sovereignty, financial safety and traceability. For governments the practical question is procurement: rules written for software licences do not fit outcome-based agentic contracts, and graduated-autonomy tiers — from supervised operation to cleared, auditable autonomy as evidence accumulates — are the bridge. For firms, sovereignty requirements are design constraints: data and decision authority stay inside the jurisdiction that carries the risk.',
+      },
+      { kind: 'h', text: 'Talent: build operators, not only consumers' },
+      {
+        kind: 'p',
+        text: 'The talent risk is not that African engineers cannot build agentic systems; it is that the region is trained to consume them. The counter-pattern is visible in what a 90-role agent company looks like from inside: registry design, approval-tier policy, cost ledgers per workflow, audit review — these are operational disciplines, and they are trainable without a hyperscaler budget. The organizations that compound will be the ones that treat agents as staff to be governed, which is a management skill before it is an engineering one.',
+      },
+      { kind: 'h', text: 'Innovation: the patterns that let firms compound' },
+      {
+        kind: 'ul',
+        items: [
+          'Offline-first: systems run inside the local network and sync when connectivity returns — normal mode, not a degraded mode.',
+          'Open-source foundations: permissive-licensed stacks with local and open-weight models behind a single router, so cost follows architecture rather than exchange rates.',
+          'Evidence discipline: the evidence ladder (Proposed, Verified, Established, Market-leading) governs every claim, which is the only durable answer to years of slide-deck AI.',
+          'Real-economy proof first: agentic decision support on inventory, sales velocity and cash reconciliation at a non-tech SME (J&S StopOver Bar) is worth more than a demo — it is proof the pattern holds in the informal economy.',
+        ],
+      },
+      { kind: 'h', text: 'Honest status' },
+      {
+        kind: 'p',
+        text: 'This is analysis, not a scoreboard. LightSpeed Holdings is headquartered in Lilongwe and runs its operating model in-house: 90 roles (89 AI agents plus one human CEO) across 20 departments under a five-tier approval matrix. Its public-sector engagement is policy-level — advisory work on Malawi’s National AI Strategy consultation with a submission prepared for the record — and no ministerial production deployment is claimed. The continent’s position in the intelligence economy will be decided by infrastructure, policy, talent and compounding innovation; the systems are the evidence, and the badges say which stage each one is at.',
+      },
+      { kind: 'h', text: 'Key takeaway' },
+      {
+        kind: 'ul',
+        items: [
+          'Infrastructure is the binding constraint: connectivity economics favour offline-first, local-first, open-source architecture.',
+          'Policy is converging on graduated autonomy and sovereignty — design to it rather than lobby against it.',
+          'Talent and real-economy proof — operators who govern agents, SME deployments that survive contact with reality — decide whether Africa participates as a market or a maker.',
+        ],
+      },
+    ],
+    relatedSolutions: ['ai-company-builder', 'enterprise-deployment', 'business-automation'],
+    relatedSectors: ['government-public-sector', 'regulators-standards-institutions', 'development-nonprofit-organizations'],
+  },
+  {
+    slug: 'open-source-cost-architecture',
     title: 'Cutting AI Costs With Open Source: Why Architecture Matters More Than Arithmetic',
     topic: 'COST ARCHITECTURE',
     dek: 'You save the most when you avoid unnecessary model calls. A quota-first router, local inference, and measured cost controls determine your actual savings.',

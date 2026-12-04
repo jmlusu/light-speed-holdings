@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import type { PharosEditorialArticle } from './pharosInsightsData';
 
 interface PharosArticleCardProps {
@@ -34,8 +35,30 @@ export const PharosArticleCard: React.FC<PharosArticleCardProps> = ({
         <span className="hp-insights-card-read-time">{article.readTime}</span>
         <Link to={article.href} className="hp-insights-card-read-more">
           Read Analysis →
+
+    <div className="hp-insights-card-body">
+      <div className="hp-insights-card-meta">
+        <span className="hp-insights-card-category">{article.category}</span>
+        <span className="hp-insights-card-sep" aria-hidden="true" />
+        <span>{article.date}</span>
+        <span className="hp-insights-card-sep" aria-hidden="true" />
+        <span>{article.readTime}</span>
+      </div>
+
+      <h3 className={`hp-insights-card-title${featured ? ' hp-insights-card-title--featured hp-h3' : ''}`}>
+        {article.title}
+      </h3>
+
+      <p className="hp-insights-card-excerpt">{article.excerpt}</p>
+
+      <div className="hp-insights-card-foot">
+        <Link to={article.href} className="hp-link hp-insights-card-link">
+          <span>{featured ? 'Read Analysis' : 'Read Article'}</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
     </div>
   </article>
 );
+
+export default PharosArticleCard;

@@ -30,6 +30,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ theme, id }) => {
 
           {/* FIX: Added min-w-0 to prevent the grid item from overflowing its 4/12 track */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 pr-4 lg:pr-8 min-w-0">
+          {/* FIX: Added pr-4 and lg:pr-8 to create a physical space/gutter between the two columns */}
+          <div className="lg:col-span-4 lg:sticky lg:top-28 pr-4">
             <Reveal>
               <span className="text-xs font-bold tracking-widest uppercase text-ls-red">
                 Honest Answers

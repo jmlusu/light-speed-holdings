@@ -8,7 +8,6 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Header } from '../components/header/Header';
-import { Footer } from '../components/footer/Footer';
 import { PageContainer } from './PageContainer';
 import { tokens } from '@lightspeed/design-system/tokens';
 
@@ -35,7 +34,6 @@ export const PageShell: React.FC = () => {
           <Outlet />
         </PageContainer>
       </main>
-      <Footer />
     </div>
   );
 };

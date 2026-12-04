@@ -89,7 +89,7 @@ export const ARCHITECTURE_DIMENSIONS: ArchitectureDimension[] = [
   {
     id: 'agents',
     letter: 'A',
-    title: 'Configurable Agents',
+    title: 'Agents',
     role: 'Bounded Operational Execution',
     tagline: 'Specialized roles scale from one to N+ agents under strict contracts.',
     corePrinciple:
@@ -543,7 +543,7 @@ export const HaomtgvUnifiedArchitecture: React.FC<HaomtgvUnifiedArchitectureProp
                     COGNITIVE EXECUTION
                   </span>
                   <h4 className="mt-2 text-lg sm:text-2xl font-bold font-display tracking-tight text-white">
-                    Configurable Agents
+                    Agents
                   </h4>
                   <p className="mt-4 text-sm text-slate-300 leading-relaxed">
                     Scalable agent teams (1 to N+ specialized roles). Strictly bounded contracts;

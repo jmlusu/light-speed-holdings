@@ -10,7 +10,6 @@ import { Values } from '../components/home/sections/Values';
 import { Governance } from '../components/home/sections/Governance';
 
 import { FutureApproach } from '../components/home/sections/FutureApproach';
-import { HumanAuthority } from '../components/home/sections/HumanAuthority';
 import { PharosInsightsSection } from '../components/home/sections/PharosInsightsSection';
 
 import { UseCasesSection } from '../components/home/sections/UseCasesSection';
@@ -34,8 +33,9 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) 
   <div className="home-page">
     <main id="main-content" className="relative z-10 w-full">
       <Reveal variant="fade"><Hero theme={theme} onRequestBriefing={onRequestBriefing} /></Reveal>
-      <Reveal><HowWeBuild /></Reveal>
+      <Reveal><WhoWeAre /></Reveal>
       <Reveal><ThesisBand /></Reveal>
+      <Reveal><HowWeBuild /></Reveal>
       <Reveal><Framework /></Reveal>
       <Reveal><WhoWeAre /></Reveal>
       <Reveal><Values /></Reveal>
@@ -43,6 +43,10 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) 
       <Reveal><UseCasesSection theme={theme} /></Reveal>
       <Reveal><HumanAuthority /></Reveal>
       <Reveal><PharosInsightsSection theme={theme} onRequestBriefing={onRequestBriefing} /></Reveal>
+      {/* Pharos is a full editorial section (taller than a viewport). The shared
+          Reveal's 0.18 intersection threshold can never be reached by a wrapper
+          this tall, so it is mounted directly and uses its own hover motion. */}
+      <PharosInsightsSection theme={theme} />
       <div className="home-faq"><Reveal><FaqSection theme={theme} id="faq" /></Reveal></div>
       <Reveal><ClosingCTA /></Reveal>
     </main>

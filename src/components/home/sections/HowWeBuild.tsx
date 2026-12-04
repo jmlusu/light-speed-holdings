@@ -3,7 +3,7 @@ import React from 'react';
 const DIFFERENTIATORS = [
   {
     title: 'AI-Native Company Builder',
-    body: 'We redesign workflows around governed agent execution rather than adding chatbots to existing processes.',
+    body: 'We design workflows around governed agent execution instead of adding chatbots to existing processes.',
   },
   {
     title: 'HAOMTGV Architecture',
