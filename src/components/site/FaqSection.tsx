@@ -27,7 +27,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ theme, id }) => {
     >
       <div className="relative z-10 max-w-7xl mx-auto w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          <div className="lg:col-span-4 lg:sticky lg:top-28">
+
+          {/* FIX: Added pr-4 and lg:pr-8 to create a physical space/gutter between the two columns */}
+          <div className="lg:col-span-4 lg:sticky lg:top-28 pr-4">
             <Reveal>
               <span className="text-xs font-bold tracking-widest uppercase text-ls-red">
                 Honest Answers

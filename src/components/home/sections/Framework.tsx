@@ -3,6 +3,17 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { ARCHITECTURE_DIMENSIONS } from '../../haomtgv/HaomtgvUnifiedArchitecture';
 
+// Homepage shorthand labels; the canonical HAOMTGV titles remain unchanged for other pages.
+const SHORT_LABELS: Record<string, string> = {
+  'Human Authority': 'Human',
+  'Persistent Memory': 'Memory',
+  'Sandboxed Tools': 'Tools',
+  'Transverse Governance': 'Governance',
+  'Measured Value': 'Value',
+};
+
+const shortLabel = (title: string): string => SHORT_LABELS[title] ?? title;
+
 /**
  * The operating architecture, rebuilt as a legible infographic: a transverse
  * governance rule, then the seven dimensions as a single numbered spine.
@@ -36,7 +47,7 @@ export const Framework: React.FC = () => (
         </div>
       </div>
 
-      <div className="hp-govbar" aria-label="Transverse governance applies across every dimension">
+      <div className="hp-govbar" aria-label="Governance applies across every dimension">
         <span className="hp-govbar-letter" aria-hidden="true">
           G
         </span>
@@ -53,16 +64,16 @@ export const Framework: React.FC = () => (
               {layer.letter}
             </span>
             <span className="hp-layer-num">{String(index + 1).padStart(2, '0')}</span>
-            <h3 className="hp-layer-title">{layer.title}</h3>
+            <h3 className="hp-layer-title">{shortLabel(layer.title)}</h3>
             <p className="hp-layer-body">{layer.tagline}</p>
           </article>
         ))}
       </div>
 
       <p className="hp-feedback">
-        <strong>Measured Value</strong>
+        <strong>Value</strong>
         <span aria-hidden="true">→</span>
-        <strong>Human Authority</strong>
+        <strong>Human</strong>
         <span>Outcome feedback &amp; strategy refinement</span>
       </p>
 

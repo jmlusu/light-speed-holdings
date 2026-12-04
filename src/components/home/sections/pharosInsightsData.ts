@@ -14,6 +14,20 @@ export interface PharosImageSlot {
   description: string;
   /** CSS aspect ratio reserved by the placeholder. */
   ratio: string;
+ * Editorial artwork is imported statically from the assets directory so Vite
+ * fingerprints and bundles it; the card reserves the image ratio in CSS.
+ */
+
+import featuredAgenticAI from '../../../assets/images/pharos_africa_digital_network_from_orbit_hsec.png';
+import aiGovernance from '../../../assets/images/pharos_governing_the_age_of_autonomous_intelligence_hsec.jpg';
+import intelligentTransformation from '../../../assets/images/pharos_from_digital_transformation_to_intelligent_transformation_hsec.jpg';
+import africaIntelligence from '../../../assets/images/pharos_africa_place_in_the_next_intelligence _revolution_hsec.jpg';
+
+export interface PharosEditorialImage {
+  /** Vite-resolved static asset URL. */
+  src: string;
+  /** Descriptive alternative text for the editorial image. */
+  alt: string;
 }
 
 export interface PharosEditorialArticle {
@@ -27,6 +41,7 @@ export interface PharosEditorialArticle {
   /** Destination: the published article in the research library. */
   href: string;
   imageSlot: PharosImageSlot;
+  image: PharosEditorialImage;
 }
 
 const INSIGHTS_LIBRARY = '/insights';
@@ -45,6 +60,9 @@ export const PHAROS_FEATURED_ARTICLE: PharosEditorialArticle = {
     description:
       'Abstract representation of intelligent systems: connected human and agent nodes forming a single operating network.',
     ratio: '16 / 10',
+  image: {
+    src: featuredAgenticAI,
+    alt: 'Africa seen from orbit, illuminated by an interconnected digital network of light',
   },
 };
 
@@ -62,6 +80,9 @@ export const PHAROS_LATEST_ARTICLES: PharosEditorialArticle[] = [
       label: 'Autonomous intelligence',
       description: 'A governed intelligence field with clear boundaries and human accountability at its centre.',
       ratio: '16 / 9',
+    image: {
+      src: aiGovernance,
+      alt: 'Brass balance scales on a marble desk, representing accountability and governed intelligence',
     },
   },
   {
@@ -77,6 +98,9 @@ export const PHAROS_LATEST_ARTICLES: PharosEditorialArticle[] = [
       label: 'Intelligent transformation',
       description: 'A workflow shifting from digitised documents to connected, intelligent decision paths.',
       ratio: '16 / 9',
+    image: {
+      src: intelligentTransformation,
+      alt: 'Modern city skyline at dusk, representing organizational and digital transformation',
     },
   },
   {
@@ -92,6 +116,9 @@ export const PHAROS_LATEST_ARTICLES: PharosEditorialArticle[] = [
       label: 'Africa and innovation',
       description: 'Regional innovation routes connecting local infrastructure, policy and emerging intelligence networks.',
       ratio: '16 / 9',
+    image: {
+      src: africaIntelligence,
+      alt: 'Acacia tree silhouetted against the African savannah at sunset',
     },
   },
 ];
