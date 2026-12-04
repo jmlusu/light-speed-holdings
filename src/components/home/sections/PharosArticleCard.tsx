@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import type { PharosEditorialArticle } from './pharosInsightsData';
@@ -27,14 +27,6 @@ export const PharosArticleCard: React.FC<PharosArticleCardProps> = ({
         decoding="async"
       />
     </div>
-    <div className="hp-insights-card-body">
-      <span className="hp-insights-card-category">{article.category}</span>
-      <h4 className="hp-insights-card-title">{article.title}</h4>
-      <p className="hp-insights-card-excerpt">{article.excerpt}</p>
-      <div className="hp-insights-card-meta">
-        <span className="hp-insights-card-read-time">{article.readTime}</span>
-        <Link to={article.href} className="hp-insights-card-read-more">
-          Read Analysis →
 
     <div className="hp-insights-card-body">
       <div className="hp-insights-card-meta">

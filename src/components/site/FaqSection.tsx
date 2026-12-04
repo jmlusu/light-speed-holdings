@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Plus } from 'lucide-react';
 import { Reveal } from '../Reveal';
 import { SectionHeading } from './SectionHeading';
@@ -28,8 +28,6 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ theme, id }) => {
       <div className="relative z-10 max-w-7xl mx-auto w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
 
-          {/* FIX: Added min-w-0 to prevent the grid item from overflowing its 4/12 track */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28 pr-4 lg:pr-8 min-w-0">
           {/* FIX: Added pr-4 and lg:pr-8 to create a physical space/gutter between the two columns */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 pr-4">
             <Reveal>
@@ -50,8 +48,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ theme, id }) => {
             </Reveal>
           </div>
 
-          {/* FIX: Added min-w-0 to ensure the right column respects its 8/12 boundaries */}
-          <div className="lg:col-span-8 min-w-0">
+          <div className="lg:col-span-8">
             <Reveal>
               <div className={`border-t ${isLight ? 'border-ls-navy/15' : 'border-white/15'}`}>
                 {faqs.map((faq) => (
@@ -66,8 +63,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ theme, id }) => {
                         isLight ? 'text-ls-navy hover:text-ls-red' : 'text-white hover:text-ls-cyan'
                       }`}
                     >
-                      {/* FIX: Added min-w-0 to the flex item so long questions wrap instead of breaking the layout */}
-                      <span className="pr-4 min-w-0">{faq.question}</span>
+                      <span className="pr-4">{faq.question}</span>
                       <Plus
                         className={`w-5 h-5 shrink-0 mt-1 transition-transform group-open:rotate-45 ${
                           isLight ? 'text-ls-red' : 'text-ls-cyan'
