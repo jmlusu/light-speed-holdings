@@ -212,7 +212,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ theme }) => {
 
                 <div className="hp-use-case-cta-wrapper">
                   <Link
-                    to={FLAGSHIP_USE_CASE.ctaLink}
+                    to={FLAGSHIP_USE_CASE.ctaLink ?? '/'}
                     className="hp-btn hp-btn-primary hp-btn-lg"
                     aria-label={FLAGSHIP_USE_CASE.ctaText}
                   >
