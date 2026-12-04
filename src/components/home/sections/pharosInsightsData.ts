@@ -1,0 +1,137 @@
+/**
+ * Editorial data for the homepage Pharos — Insights section.
+ *
+ * Each entry links to its published article in the research library
+ * (`/insights/:slug`); the excerpt matches the published article's `dek`.
+ * Image slots are deliberate, replaceable placeholders — swapping in final
+ * artwork never changes the layout.
+ */
+
+export interface PharosImageSlot {
+  /** Short name for the replaceable visual slot. */
+  label: string;
+  /** What the final editorial image should show. */
+  description: string;
+  /** CSS aspect ratio reserved by the placeholder. */
+  ratio: string;
+}
+
+export interface PharosEditorialArticle {
+  id: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  /** Publication month, matching the article's `publishedAt` in src/data/insights.ts. */
+  date: string;
+  readTime: string;
+  /** Destination: the published article in the research library. */
+  href: string;
+  imageSlot: PharosImageSlot;
+}
+
+const INSIGHTS_LIBRARY = '/insights';
+
+export const PHAROS_FEATURED_ARTICLE: PharosEditorialArticle = {
+  id: 'agentic-organization',
+  category: 'AI & THE FUTURE OF WORK',
+  title: 'Beyond Automation: The Rise of the Agentic Organization',
+  excerpt:
+    'Artificial intelligence is moving beyond tools that respond to instructions. Autonomous agents are beginning to reshape how organizations operate, make decisions, and deliver value. Explore what this shift means for the next generation of intelligent enterprises.',
+  date: 'December 2026',
+  readTime: '8 min read',
+  href: '/insights/rise-of-the-agentic-organization',
+  imageSlot: {
+    label: 'Agentic organization',
+    description:
+      'Abstract representation of intelligent systems: connected human and agent nodes forming a single operating network.',
+    ratio: '16 / 10',
+  },
+};
+
+export const PHAROS_LATEST_ARTICLES: PharosEditorialArticle[] = [
+  {
+    id: 'autonomous-intelligence',
+    category: 'AI GOVERNANCE & POLICY',
+    title: 'Governing the Age of Autonomous Intelligence',
+    excerpt:
+      'As AI systems become increasingly autonomous, traditional approaches to technology governance are no longer sufficient. Explore the emerging principles, accountability frameworks, and policy questions shaping responsible agentic AI.',
+    date: 'December 2026',
+    readTime: '6 min',
+    href: '/insights/governing-autonomous-intelligence',
+    imageSlot: {
+      label: 'Autonomous intelligence',
+      description: 'A governed intelligence field with clear boundaries and human accountability at its centre.',
+      ratio: '16 / 9',
+    },
+  },
+  {
+    id: 'intelligent-transformation',
+    category: 'DIGITAL TRANSFORMATION',
+    title: 'From Digital Transformation to Intelligent Transformation',
+    excerpt:
+      'The next phase of organizational transformation is not simply about digitizing processes. It is about redesigning how organizations think, operate, learn, and create value through intelligent systems.',
+    date: 'December 2026',
+    readTime: '7 min',
+    href: '/insights/digital-to-intelligent-transformation',
+    imageSlot: {
+      label: 'Intelligent transformation',
+      description: 'A workflow shifting from digitised documents to connected, intelligent decision paths.',
+      ratio: '16 / 9',
+    },
+  },
+  {
+    id: 'africa-intelligence-revolution',
+    category: 'AFRICA & EMERGING TECHNOLOGIES',
+    title: "Africa's Place in the Next Intelligence Revolution",
+    excerpt:
+      "The global AI transition presents Africa with both opportunities and structural challenges. Explore the infrastructure, policy, talent, and innovation priorities that will influence the continent's position in the emerging intelligence economy.",
+    date: 'December 2026',
+    readTime: '9 min',
+    href: '/insights/africa-next-intelligence-revolution',
+    imageSlot: {
+      label: 'Africa and innovation',
+      description: 'Regional innovation routes connecting local infrastructure, policy and emerging intelligence networks.',
+      ratio: '16 / 9',
+    },
+  },
+];
+
+export interface PharosBenefit {
+  title: string;
+  body: string;
+}
+
+export const PHAROS_BENEFITS: PharosBenefit[] = [
+  {
+    title: 'Strategic Perspectives',
+    body: 'Understand emerging technology trends and their implications for business strategy, leadership, and organizational competitiveness.',
+  },
+  {
+    title: 'Research & Analysis',
+    body: 'Access thoughtful analysis of agentic AI, intelligent systems, digital transformation, and the forces reshaping industries.',
+  },
+  {
+    title: 'Policy & Governance',
+    body: 'Explore the policy frameworks, governance models, ethical considerations, and institutional questions surrounding the adoption of AI.',
+  },
+  {
+    title: 'Future-Focused Intelligence',
+    body: 'Identify emerging opportunities, anticipate technological shifts, and develop a clearer understanding of what lies ahead.',
+  },
+];
+
+export interface PharosTopic {
+  label: string;
+  href: string;
+}
+
+/** Static topic links; they resolve to the existing research library for now. */
+export const PHAROS_TOPICS: PharosTopic[] = [
+  { label: 'Agentic AI', href: INSIGHTS_LIBRARY },
+  { label: 'AI Strategy', href: INSIGHTS_LIBRARY },
+  { label: 'AI Governance & Policy', href: INSIGHTS_LIBRARY },
+  { label: 'Digital Transformation', href: INSIGHTS_LIBRARY },
+  { label: 'Intelligent Organizations', href: INSIGHTS_LIBRARY },
+  { label: 'Emerging Technologies', href: INSIGHTS_LIBRARY },
+  { label: 'Africa & Innovation', href: INSIGHTS_LIBRARY },
+];
