@@ -53,29 +53,13 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
   const isLight = theme === 'light';
 
   return (
-    <footer className={`w-full pt-20 sm:pt-24 pb-8 mt-0 border-t relative overflow-hidden transition-colors duration-300 backdrop-blur-md shadow-2xl ${
+    <footer className={`w-full pt-2 sm:pt-4 pb-0 mt-0 border-t relative overflow-hidden transition-colors duration-300 backdrop-blur-md shadow-2xl ${
       isLight
         ? 'bg-[#F2F2F2] border-slate-300 text-[#070A40]'
         : 'bg-[#070A40] border-ls-cyan/30 text-white shadow-[0_-10px_30px_rgba(0,0,0,0.8)]'
     }`}>
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
-        <img
-          src="/assets/images/before_after_sector_bg_light_1793889809250.avif"
-          alt="LightSpeed Footer Architectural Sector Background"
-          className="w-full h-full object-cover object-center transition-all duration-700 opacity-65 dark:opacity-75 filter saturate-110 brightness-100"
-          loading="lazy"
-        />
-        <div
-          className={`absolute inset-0 transition-colors duration-500 ${
-            isLight
-              ? 'bg-gradient-to-b from-[#F2F2F2]/90 via-[#F2F2F2]/75 to-[#F2F2F2]/90'
-              : 'bg-gradient-to-b from-[#070A40]/75 via-[#070A40]/50 to-[#070A40]/80'
-          }`}
-        />
-      </div>
-
       <div className="px-6 lg:px-12 max-w-7xl mx-auto w-full relative z-10">
-        <div className={`flex flex-wrap items-start justify-between gap-x-16 gap-y-10 pb-12 border-b ${
+        <div className={`flex flex-wrap items-start justify-between gap-x-4 gap-y-1 pb-0.5 border-b ${
           isLight ? 'border-slate-300/60' : 'border-ls-cyan/20'
         }`}>
           <div className="max-w-md">
@@ -84,26 +68,21 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                 <Logo size={40} theme={theme} instance="repeat" />
               </Link>
               <div className="flex flex-col">
-                <span className={`text-sm font-bold tracking-widest uppercase font-sans ${
+                <span className={`text-[0.8em] font-bold tracking-widest uppercase font-sans ${
                   isLight ? 'text-[#070A40]' : 'text-white'
                 }`}>
                   LightSpeed Holdings Limited
                 </span>
-                <span className={`text-[10px] tracking-[0.2em] font-bold font-body ${
+                <span className={`text-[9px] tracking-[0.2em] font-bold font-body ${
                   isLight ? 'text-ls-red' : 'text-ls-cyan'
                 }`}>
                   Lilongwe, Malawi // Aspire. Act. Achieve.
                 </span>
               </div>
             </div>
-            <p className={`mt-7 text-sm sm:text-base leading-relaxed font-sans max-w-lg ${
-              isLight ? 'text-slate-600' : 'text-[#9CA3AF]'
-            }`}>
-              LightSpeed Holdings is an AI-native strategy, venture-building, and technology company. We design governed agentic systems for organisations in Malawi and across SADC.
-            </p>
           </div>
 
-          <div className={`flex flex-col gap-3 p-6 border rounded-xl backdrop-blur-md transition-colors duration-300 min-w-[260px] ${
+          <div className={`flex flex-col gap-0.5 p-0.5 border rounded-xl backdrop-blur-md transition-colors duration-300 min-w-[220px] ${
             isLight
               ? 'border-slate-300 bg-white/60 shadow-sm'
               : 'border-ls-cyan/30 bg-[#070A40]/80'
@@ -112,7 +91,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
               <span className={`w-2 h-2 rounded-full shadow-[0_0_8px] ${
                 isLight ? 'bg-ls-red shadow-ls-red/40' : 'bg-ls-cyan shadow-[#00BFFF]'
               }`} />
-              <span className={`text-[10px] font-bold tracking-[0.2em] uppercase font-sans ${
+              <span className={`text-[9px] font-bold tracking-[0.2em] uppercase font-sans ${
                 isLight ? 'text-ls-red' : 'text-ls-cyan'
               }`}>
                 North Star
@@ -123,7 +102,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
             }`}>
               We build AI-native companies.
             </p>
-            <div className={`text-[10px] font-body tabular-nums pt-1 border-t ${
+            <div className={`text-[9px] font-body tabular-nums pt-1 border-t ${
               isLight ? 'border-slate-200 text-slate-500' : 'border-white/10 text-[#9CA3AF]'
             }`}>
               FRAMEWORK: HAOMTGV // HUMAN ACCOUNTABILITY
@@ -131,24 +110,24 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
           </div>
         </div>
 
-        <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 py-14 border-b ${
+        <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 py-1 border-b ${
           isLight ? 'border-slate-300/60' : 'border-white/10'
         }`}>
           {COLUMNS.map((col, idx) => (
             <nav
               key={col.heading}
               aria-label={col.heading}
-              className={`p-4 sm:p-6 border-b sm:border-b-0 ${
+              className={`p-0.25 sm:p-0.5 border-b sm:border-b-0 ${
                 isLight ? 'border-slate-200' : 'border-white/10'
               } ${
                 idx !== COLUMNS.length - 1 ? `sm:border-r ${isLight ? 'border-slate-200' : 'border-white/10'}` : ''
               }`}
             >
-              <h3 className="text-[11px] font-bold tracking-[0.2em] text-ls-red uppercase mb-7 font-sans flex items-center gap-2">
+              <h3 className="text-[9px] font-bold tracking-[0.1em] text-ls-red uppercase mb-0.5 font-sans flex items-center gap-0.5">
                 <span className="w-1 h-3 bg-ls-red inline-block" />
                 {col.heading}
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-0.25">
                 {col.links.map((link) => (
                   <li key={link.name}>
                     {link.external ? (
@@ -156,7 +135,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                         href={link.to}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`text-sm leading-relaxed font-normal transition-colors cursor-pointer border-b border-transparent block py-0.5 ${
+                        className={`text-[0.85em] leading-relaxed font-normal transition-colors cursor-pointer border-b border-transparent block py-0.05 ${
                           isLight
                             ? 'text-slate-600 hover:text-ls-red hover:border-ls-red'
                             : 'text-[#9CA3AF] hover:text-ls-cyan hover:border-ls-cyan'
@@ -167,7 +146,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                     ) : (
                       <Link
                         to={link.to}
-                        className={`text-sm leading-relaxed font-normal transition-colors cursor-pointer border-b border-transparent block py-0.5 ${
+                        className={`text-[0.85em] leading-relaxed font-normal transition-colors cursor-pointer border-b border-transparent block py-0.05 ${
                           isLight
                             ? 'text-slate-600 hover:text-ls-red hover:border-ls-red'
                             : 'text-[#9CA3AF] hover:text-ls-cyan hover:border-ls-cyan'
@@ -183,17 +162,16 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
           ))}
         </div>
 
-        <div className={`pt-9 flex flex-col md:flex-row items-center justify-between gap-5 text-xs ${
+        <div className={`pt-0.15 flex flex-col md:flex-row items-center justify-between gap-0.15 text-[0.8em] ${
           isLight ? 'text-slate-500' : 'text-[#9CA3AF]'
         }`}>
-          <div className="flex flex-col gap-1 text-center md:text-left font-sans">
+          <div className="flex flex-col gap-0.5 text-center md:text-left font-sans">
             <span className={isLight ? 'text-slate-700' : 'text-slate-300'}>© {new Date().getFullYear()} LightSpeed Holdings Limited. All rights reserved.</span>
-            <span className={isLight ? 'text-slate-500' : 'text-slate-500'}>Illustrations and architectural diagrams are original artwork created in-house.</span>
           </div>
-          <div className={`flex items-center gap-4 font-body text-[10px] tracking-wider uppercase ${
+          <div className={`flex items-center gap-2.5 font-body text-[0.85em] tracking-wider uppercase ${
             isLight ? 'text-ls-red' : 'text-ls-cyan'
           }`}>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1">
               <span className={`w-1.5 h-1.5 shadow-[0_0_6px] ${
                 isLight ? 'bg-ls-red shadow-ls-red/40' : 'bg-ls-cyan shadow-[#00BFFF]'
               }`} />

@@ -5,13 +5,15 @@ import { WhoWeAre } from '../components/home/sections/WhoWeAre';
 import { ThesisBand } from '../components/home/sections/ThesisBand';
 import { HowWeBuild } from '../components/home/sections/HowWeBuild';
 import { Framework } from '../components/home/sections/Framework';
-import { Highlights } from '../components/home/sections/Highlights';
+
 import { Values } from '../components/home/sections/Values';
 import { Governance } from '../components/home/sections/Governance';
 
 import { FutureApproach } from '../components/home/sections/FutureApproach';
 import { HumanAuthority } from '../components/home/sections/HumanAuthority';
 import { PharosInsightsSection } from '../components/home/sections/PharosInsightsSection';
+
+import { UseCasesSection } from '../components/home/sections/UseCasesSection';
 import { ClosingCTA } from '../components/home/sections/ClosingCTA';
 import { Reveal } from '../motion';
 import '../components/home/homepage.css';
@@ -36,12 +38,11 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) 
       <Reveal><ThesisBand /></Reveal>
       <Reveal><Framework /></Reveal>
       <Reveal><WhoWeAre /></Reveal>
-      <Reveal><Highlights /></Reveal>
       <Reveal><Values /></Reveal>
-      <Reveal><Governance /></Reveal>
       <Reveal><FutureApproach /></Reveal>
-      <Reveal><PharosInsightsSection theme={theme} /></Reveal>
+      <Reveal><UseCasesSection theme={theme} /></Reveal>
       <Reveal><HumanAuthority /></Reveal>
+      <Reveal><PharosInsightsSection theme={theme} onRequestBriefing={onRequestBriefing} /></Reveal>
       <div className="home-faq"><Reveal><FaqSection theme={theme} id="faq" /></Reveal></div>
       <Reveal><ClosingCTA /></Reveal>
     </main>
