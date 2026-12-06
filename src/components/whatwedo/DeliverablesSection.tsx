@@ -102,6 +102,7 @@ const DELIVERABLES: Deliverable[] = [
     ],
     subject:
       'Intelligent operations in practice: automated processes, agentic workflows and connected systems supporting live service delivery.',
+    image: WHATWEDO_IMAGES.useCaseAiSaas1,
   },
   {
     layout: 'f',
@@ -119,6 +120,7 @@ const DELIVERABLES: Deliverable[] = [
     ],
     subject:
       'A strategy and architecture deliverable: a target operating model, technology blueprint and governance framework laid out as an executive reference.',
+    image: WHATWEDO_IMAGES.useCaseAiStrategyTransformation,
   },
 ];
 

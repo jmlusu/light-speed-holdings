@@ -12,6 +12,8 @@ export interface PlacedImage {
   height?: number;
   /** CSS object-position for deliberate cropping inside the reserved frame. */
   objectPosition?: string;
+  /** Frame aspect ratio for this image, e.g. "16 / 9". Overrides the slot ratio. */
+  ratio?: string;
 }
 
 interface PlacedMediaProps {
@@ -54,12 +56,13 @@ export const PlacedMedia: React.FC<PlacedMediaProps> = ({
   // React 18 does not map the camelCase `fetchPriority` prop; pass the
   // lowercase HTML attribute so the browser actually sees it.
   const priorityProps = fetchPriority ? { fetchpriority: fetchPriority } : {};
+  const frameRatio = image?.ratio ?? ratio;
 
   return (
     <figure className={`wwd-media-block ${className}`}>
       <div
         className={`wwd-media ${image ? 'wwd-media--image' : `wwd-media--${tone}`}`}
-        style={{ aspectRatio: ratio }}
+        style={{ aspectRatio: frameRatio }}
         data-image-slot={slot}
         {...(image ? {} : { role: 'img', 'aria-label': `Image placeholder for ${subject}` })}
       >

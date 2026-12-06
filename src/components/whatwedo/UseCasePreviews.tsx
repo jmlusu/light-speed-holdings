@@ -85,6 +85,7 @@ const USE_CASES: UseCasePreview[] = [
     outcome: 'A decision-support system with traceable sources and human authority.',
     subject:
       'An AI-powered decision-support system: enterprise knowledge, retrieved evidence and human authority in one interface.',
+    image: WHATWEDO_IMAGES.useCaseDataDecisionIntelligence,
   },
   {
     slot: 'usecase-operating-model',
@@ -95,6 +96,7 @@ const USE_CASES: UseCasePreview[] = [
     outcome: 'A target operating model and an implementation roadmap.',
     subject:
       'An organisation redesigning its operating model: roles, processes, governance and technology moving toward AI-native operations.',
+    image: WHATWEDO_IMAGES.useCaseIntelligentBusinessOperations,
   },
   {
     slot: 'usecase-multi-agent',
@@ -106,6 +108,7 @@ const USE_CASES: UseCasePreview[] = [
     outcome: 'A multi-agent process architecture and working orchestration.',
     subject:
       'A multi-agent business process: specialised agent roles, task graphs, shared memory and escalation paths.',
+    image: WHATWEDO_IMAGES.useCaseAiAgentsWorkflows,
   },
 ];
 

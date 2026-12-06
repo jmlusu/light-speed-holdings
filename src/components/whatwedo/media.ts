@@ -14,6 +14,11 @@ import useCaseAiSaas from '../../assets/images/usecase-ai-saas.webp';
 import useCaseAiWorkforce from '../../assets/images/usecase-ai-workforce.webp';
 import useCaseEnterpriseAutomation from '../../assets/images/usecase-enterprise-automation.webp';
 import useCaseDataIntelligence from '../../assets/images/usecase-data-intelligence.webp';
+import useCaseDataDecisionIntelligence from '../../assets/images/usecase_data_decision_intelligence.webp';
+import useCaseIntelligentBusinessOperations from '../../assets/images/usecase_intelligent_business_operations.webp';
+import useCaseAiAgentsWorkflows from '../../assets/images/usecase_ai_agents_workflows.webp';
+import useCaseAiStrategyTransformation from '../../assets/images/usecase_ai_strategy_transformation.webp';
+import useCaseAiSaas1 from '../../assets/images/usecase-ai-saas1.webp';
 import deliveryLifecycle from '../../assets/images/delivery-lifecycle.webp';
 
 /**
@@ -117,6 +122,41 @@ export const WHATWEDO_IMAGES = {
     alt: 'Six-stage delivery lifecycle from discovery and architecture through build, integration, deployment and continuous evolution.',
     width: 1584,
     height: 672,
+  },
+  useCaseDataDecisionIntelligence: {
+    src: useCaseDataDecisionIntelligence,
+    alt: 'An AI-powered decision-support system: enterprise knowledge, retrieved evidence and human authority in one interface.',
+    width: 1152,
+    height: 928,
+    ratio: '1152 / 928',
+  },
+  useCaseIntelligentBusinessOperations: {
+    src: useCaseIntelligentBusinessOperations,
+    alt: 'An organisation redesigning its operating model: roles, processes, governance and technology moving toward AI-native operations.',
+    width: 1152,
+    height: 928,
+    ratio: '1152 / 928',
+  },
+  useCaseAiAgentsWorkflows: {
+    src: useCaseAiAgentsWorkflows,
+    alt: 'A multi-agent business process: specialised agent roles, task graphs, shared memory and escalation paths.',
+    width: 1152,
+    height: 928,
+    ratio: '1152 / 928',
+  },
+  useCaseAiStrategyTransformation: {
+    src: useCaseAiStrategyTransformation,
+    alt: 'A strategy and architecture deliverable: a target operating model, technology blueprint and governance framework laid out as an executive reference.',
+    width: 1152,
+    height: 928,
+    ratio: '1152 / 928',
+  },
+  useCaseAiSaas1: {
+    src: useCaseAiSaas1,
+    alt: 'Intelligent operations in practice: automated processes, agentic workflows and connected systems supporting live service delivery.',
+    width: 1376,
+    height: 768,
+    ratio: '1376 / 768',
   },
 } satisfies Record<string, PlacedImage>;
 
