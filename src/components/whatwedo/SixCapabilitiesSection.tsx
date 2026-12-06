@@ -139,7 +139,7 @@ const SIX_CAPABILITIES: CapabilityDetail[] = [
     architectureConnection: 'Forms the Governance (G) control layer across operations.',
     diagramTitle: 'Governance Gate Model',
     diagramSteps: ['Action Request', 'Risk Classification', 'Approval Gate Check', 'SHA-256 Ledger Entry'],
-    relatedResearch: [{ title: 'The Five-Tier Approval Matrix', slug: 'five-tier-approval-matrix' }]
+    relatedResearch: [{ title: 'Governing Autonomous Intelligence', slug: 'governing-autonomous-intelligence' }]
   },
 ];
 
@@ -380,16 +380,16 @@ export const SixCapabilitiesSection: React.FC<SixCapabilitiesSectionProps> = ({ 
           >
             <span>Start a Conversation</span>
           </Link>
-          <Link
-            to="/solutions"
+          <a
+            href="#how-we-deliver"
             className={`px-6 py-3.5 rounded-full font-bold text-xs tracking-widest transition-all shadow-xs flex items-center gap-2 cursor-pointer active:scale-[0.98] ${
               isLight
                 ? 'bg-ls-navy hover:bg-[#0c125e] text-ls-white shadow-md'
                 : 'bg-ls-navy/90 hover:bg-ls-navy text-ls-white border border-white/10'
             }`}
           >
-            <span className="text-[#00BFFF]">Explore Solutions</span>
-          </Link>
+            <span className="text-[#00BFFF]">See How We Deliver</span>
+          </a>
         </div>
       </div>
     </section>
