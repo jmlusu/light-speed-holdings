@@ -162,6 +162,11 @@ describe('WhatWeDoPage image integration', () => {
     ['usecase-ai-workforce', 'usecase-ai-workforce'],
     ['usecase-enterprise-automation', 'usecase-enterprise-automation'],
     ['usecase-data-intelligence', 'usecase-data-intelligence'],
+    ['usecase-decision-support', 'usecase_data_decision_intelligence'],
+    ['usecase-operating-model', 'usecase_intelligent_business_operations'],
+    ['usecase-multi-agent', 'usecase_ai_agents_workflows'],
+    ['strategy-architecture', 'usecase_ai_strategy_transformation'],
+    ['intelligent-operations', 'usecase-ai-saas1'],
     ['delivery-lifecycle', 'delivery-lifecycle'],
   ];
 
@@ -215,17 +220,10 @@ describe('WhatWeDoPage image integration', () => {
     });
   });
 
-  it('keeps only the unmapped slots as designed placeholders', () => {
+  it('keeps only the unmapped slot as a designed placeholder', () => {
     renderPage();
 
-    [
-      'intelligent-operations',
-      'strategy-architecture',
-      'usecase-decision-support',
-      'usecase-operating-model',
-      'usecase-multi-agent',
-      'audience-founders',
-    ].forEach((slot) => {
+    ['audience-founders'].forEach((slot) => {
       const frame = document.querySelector(`[data-image-slot="${slot}"]`);
 
       expect(frame).not.toBeNull();
