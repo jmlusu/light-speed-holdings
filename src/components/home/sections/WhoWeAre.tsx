@@ -23,7 +23,7 @@ export const WhoWeAre: React.FC = () => (
           </h2>
 
           <p className="hp-body-lg">
-            We combine AI-native company building, workflow automation, and governance controls in
+            We combine AI-native company building, workflow automation, and governance controls into
             one operating model. We design, launch, and scale enterprises where configurable AI
             agent teams execute work and human leaders retain final decision authority.
           </p>
@@ -42,7 +42,7 @@ export const WhoWeAre: React.FC = () => (
               <span className="hp-label hp-red">Our Mission</span>
               <p>
                 Enable organisations to turn human intent into governed AI execution systems with
-                measurable, trustworthy results.
+                measurable and trustworthy results.
               </p>
             </div>
             <div className="hp-mission-item">
@@ -69,7 +69,7 @@ export const WhoWeAre: React.FC = () => (
           </div>
           <figcaption className="hp-who-media-note">
             <span>Malawi / SADC / Africa</span>
-            <span>Lilongwe</span>
+            <span>Act. Aspire. Achieve</span>
           </figcaption>
         </figure>
       </div>
