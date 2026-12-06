@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { PlacedMedia } from './PlacedMedia';
+import { PlacedMedia, type PlacedImage } from './PlacedMedia';
+import { WHATWEDO_IMAGES } from './media';
 
 interface DeliverablesSectionProps {
   theme: 'light' | 'dark';
@@ -14,6 +15,7 @@ interface Deliverable {
   description: string;
   outputs: string[];
   subject: string;
+  image?: PlacedImage;
 }
 
 const DELIVERABLES: Deliverable[] = [
@@ -32,6 +34,7 @@ const DELIVERABLES: Deliverable[] = [
     ],
     subject:
       'A newly formed AI-native venture: its business model, brand, product and operating structure presented as one company.',
+    image: WHATWEDO_IMAGES.aiCompaniesVentures,
   },
   {
     layout: 'b',
@@ -48,6 +51,7 @@ const DELIVERABLES: Deliverable[] = [
     ],
     subject:
       'An AI-powered product or SaaS platform interface, shown as a real working product rather than a concept screen.',
+    image: WHATWEDO_IMAGES.aiProductsPlatforms,
   },
   {
     layout: 'c',
@@ -64,6 +68,7 @@ const DELIVERABLES: Deliverable[] = [
     ],
     subject:
       'A deployed AI workforce: specialised agents, orchestration paths and human approval points arranged as a coherent operating team.',
+    image: WHATWEDO_IMAGES.aiAgentWorkforce,
   },
   {
     layout: 'd',
@@ -80,6 +85,7 @@ const DELIVERABLES: Deliverable[] = [
     ],
     subject:
       'An intelligent enterprise system: integrated data foundations, knowledge retrieval and decision-support layers visible as one architecture.',
+    image: WHATWEDO_IMAGES.intelligentEnterpriseSystems,
   },
   {
     layout: 'e',
@@ -156,6 +162,7 @@ export const DeliverablesSection: React.FC<DeliverablesSectionProps> = () => {
                   ratio={item.ratio}
                   tone={tone}
                   subject={item.subject}
+                  image={item.image}
                 />
               </div>
 

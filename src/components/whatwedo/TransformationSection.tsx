@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 import { PlacedMedia } from './PlacedMedia';
+import { WHATWEDO_IMAGES } from './media';
 
 interface TransformationSectionProps {
   theme: 'light' | 'dark';
@@ -85,9 +86,10 @@ export const TransformationSection: React.FC<TransformationSectionProps> = ({ th
           <div className="wwd-transform-media">
             <PlacedMedia
               slot="ai-transformation"
-              ratio="4 / 5"
+              ratio="16 / 9"
               tone={tone}
               subject="An established organisation moving toward an AI-native operating model: leadership, processes, data and intelligent systems shown in transition."
+              image={WHATWEDO_IMAGES.aiTransformation}
             />
           </div>
         </div>
@@ -103,6 +105,7 @@ export const TransformationSection: React.FC<TransformationSectionProps> = ({ th
             ratio="21 / 9"
             tone={tone}
             subject="A before-and-after transformation visual: traditional, queue-driven operations on one side and an intelligent, AI-enabled operating model on the other."
+            image={WHATWEDO_IMAGES.beforeAfterOperations}
           />
 
           <div className="wwd-shift-grid">

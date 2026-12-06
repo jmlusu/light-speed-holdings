@@ -2,6 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
+import { PlacedMedia } from './PlacedMedia';
+import { WHATWEDO_IMAGES } from './media';
+
 interface DeliveryPathwaySectionProps {
   theme: 'light' | 'dark';
 }
@@ -50,49 +53,62 @@ const STAGES: DeliveryStage[] = [
  * HAOMTGV operating model referenced as the governance and execution
  * framework rather than presented as the page's subject.
  */
-export const DeliveryPathwaySection: React.FC<DeliveryPathwaySectionProps> = () => (
-  <section
-    id="how-we-deliver"
-    className="wwd-band wwd-band--theme"
-    aria-labelledby="wwd-delivery-title"
-  >
-    <div className="wwd-wrap">
-      <header className="wwd-section-head wwd-section-head--split">
-        <div>
-          <span className="wwd-kicker">How we deliver</span>
-          <h2 id="wwd-delivery-title" className="wwd-h2">
-            From First Conversation to Working System.
-          </h2>
+export const DeliveryPathwaySection: React.FC<DeliveryPathwaySectionProps> = ({ theme }) => {
+  const tone = theme === 'light' ? 'light' : 'dark';
+
+  return (
+    <section
+      id="how-we-deliver"
+      className="wwd-band wwd-band--theme"
+      aria-labelledby="wwd-delivery-title"
+    >
+      <div className="wwd-wrap">
+        <header className="wwd-section-head wwd-section-head--split">
+          <div>
+            <span className="wwd-kicker">How we deliver</span>
+            <h2 id="wwd-delivery-title" className="wwd-h2">
+              From First Conversation to Working System.
+            </h2>
+          </div>
+          <p className="wwd-lead">
+            One governed path from an initial opportunity or business challenge to a deployed,
+            functioning solution — then continuous improvement.
+          </p>
+        </header>
+
+        <ol className="wwd-pathway">
+          {STAGES.map((stage, index) => (
+            <li className="wwd-stage" key={stage.title}>
+              <span className="wwd-stage-num">Stage {String(index + 1).padStart(2, '0')}</span>
+              <h3 className="wwd-stage-title">{stage.title}</h3>
+              <p className="wwd-stage-copy">{stage.description}</p>
+              <span className="wwd-stage-deliverable">{stage.deliverable}</span>
+            </li>
+          ))}
+        </ol>
+
+        <PlacedMedia
+          slot="delivery-lifecycle"
+          ratio="21 / 9"
+          tone={tone}
+          className="wwd-delivery-media"
+          subject="A six-stage delivery lifecycle: discovery, architecture, build, integration, deployment and continuous evolution."
+          image={WHATWEDO_IMAGES.deliveryLifecycle}
+        />
+
+        <div className="wwd-delivery-note">
+          <p className="wwd-small">
+            Supported by HAOMTGV, LightSpeed&rsquo;s governance and execution framework for
+            human-led, agent-operated work.
+          </p>
+          <Link to="/haomtgv" className="wwd-link">
+            <span>Explore the operating model</span>
+            <ArrowRight aria-hidden="true" />
+          </Link>
         </div>
-        <p className="wwd-lead">
-          One governed path from an initial opportunity or business challenge to a deployed,
-          functioning solution — then continuous improvement.
-        </p>
-      </header>
-
-      <ol className="wwd-pathway">
-        {STAGES.map((stage, index) => (
-          <li className="wwd-stage" key={stage.title}>
-            <span className="wwd-stage-num">Stage {String(index + 1).padStart(2, '0')}</span>
-            <h3 className="wwd-stage-title">{stage.title}</h3>
-            <p className="wwd-stage-copy">{stage.description}</p>
-            <span className="wwd-stage-deliverable">{stage.deliverable}</span>
-          </li>
-        ))}
-      </ol>
-
-      <div className="wwd-delivery-note">
-        <p className="wwd-small">
-          Supported by HAOMTGV, LightSpeed&rsquo;s governance and execution framework for human-led,
-          agent-operated work.
-        </p>
-        <Link to="/haomtgv" className="wwd-link">
-          <span>Explore the operating model</span>
-          <ArrowRight aria-hidden="true" />
-        </Link>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default DeliveryPathwaySection;
