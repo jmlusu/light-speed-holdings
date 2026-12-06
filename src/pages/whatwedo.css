@@ -529,6 +529,31 @@
   color: var(--wwd-muted);
 }
 
+/* Real assets inside the same reserved frame. The frame keeps its aspect
+   ratio, so the image never shifts the layout while it loads. */
+.whatwedo-page .wwd-media--image {
+  display: block;
+  background: var(--wwd-navy);
+  border: 1px solid var(--wwd-rule);
+}
+
+.whatwedo-page .wwd-media--image::before,
+.whatwedo-page .wwd-media--image::after {
+  content: none;
+}
+
+.whatwedo-page .wwd-media-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+}
+
 @media (max-width: 520px) {
   .whatwedo-page .wwd-media-body {
     padding: 16px;
@@ -682,7 +707,7 @@
 
 @media (min-width: 1000px) {
   .whatwedo-page .wwd-flagship-media {
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: start;
     gap: 20px;
   }
@@ -1074,6 +1099,10 @@
   font-weight: 700;
   color: var(--wwd-fg);
   opacity: 0.85;
+}
+
+.whatwedo-page .wwd-delivery-media {
+  margin-top: 48px;
 }
 
 .whatwedo-page .wwd-delivery-note {

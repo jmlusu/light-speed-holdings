@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 
 import { PlacedMedia } from './PlacedMedia';
+import { WHATWEDO_IMAGES } from './media';
 
 interface WhatWeDoHeroProps {
   theme: 'light' | 'dark';
@@ -86,10 +87,13 @@ export const WhatWeDoHero: React.FC<WhatWeDoHeroProps> = ({ theme, onRequestBrie
 
         <PlacedMedia
           slot="what-we-build-hero"
-          ratio="16 / 9"
+          ratio="21 / 9"
           tone={tone}
           className="wwd-hero-media"
           subject="A cinematic composition of an AI-native company being built: strategy, product, agent systems and operating infrastructure converging into a working enterprise. No generic robots, stock handshakes or familiar AI illustrations."
+          image={WHATWEDO_IMAGES.hero}
+          loading="eager"
+          fetchPriority="high"
         />
       </div>
     </section>

@@ -146,7 +146,25 @@ describe('WhatWeDoPage briefing integration', () => {
   });
 });
 
-describe('WhatWeDoPage placeholders', () => {
+describe('WhatWeDoPage image integration', () => {
+  const MAPPED_IMAGES: Array<[slot: string, file: string]> = [
+    ['what-we-build-hero', 'what-we-build-hero'],
+    ['ai-company-builder', 'ai-company-builder'],
+    ['ai-venture-studio', 'ai-venture-studio'],
+    ['ai-companies-ventures', 'ai-native-business-architecture'],
+    ['ai-products-platforms', 'ai-products-platforms'],
+    ['ai-agent-workforce', 'ai-agent-workforce'],
+    ['intelligent-enterprise-systems', 'intelligent-enterprise-systems'],
+    ['ai-transformation', 'ai-transformation'],
+    ['before-after-operations', 'before-after-operations'],
+    ['usecase-ai-company', 'usecase-ai-company'],
+    ['usecase-ai-saas', 'usecase-ai-saas'],
+    ['usecase-ai-workforce', 'usecase-ai-workforce'],
+    ['usecase-enterprise-automation', 'usecase-enterprise-automation'],
+    ['usecase-data-intelligence', 'usecase-data-intelligence'],
+    ['delivery-lifecycle', 'delivery-lifecycle'],
+  ];
+
   it('reserves each image slot with a semantic identifier', () => {
     renderPage();
 
@@ -181,6 +199,63 @@ describe('WhatWeDoPage placeholders', () => {
       'usecase-multi-agent',
     ].forEach((slot) => {
       expect(document.querySelector(`[data-image-slot="${slot}"]`)).not.toBeNull();
+    });
+  });
+
+  it('renders the approved asset for every mapped slot', () => {
+    renderPage();
+
+    MAPPED_IMAGES.forEach(([slot, file]) => {
+      const frame = document.querySelector(`[data-image-slot="${slot}"]`);
+      const img = frame?.querySelector('img');
+
+      expect(img).not.toBeNull();
+      expect(img?.getAttribute('src') ?? '').toContain(file);
+      expect(img?.getAttribute('alt')?.trim().length ?? 0).toBeGreaterThan(10);
+    });
+  });
+
+  it('keeps only the unmapped slots as designed placeholders', () => {
+    renderPage();
+
+    [
+      'intelligent-operations',
+      'strategy-architecture',
+      'usecase-decision-support',
+      'usecase-operating-model',
+      'usecase-multi-agent',
+      'audience-founders',
+    ].forEach((slot) => {
+      const frame = document.querySelector(`[data-image-slot="${slot}"]`);
+
+      expect(frame).not.toBeNull();
+      expect(frame?.querySelector('img')).toBeNull();
+    });
+  });
+
+  it('loads the hero eagerly and below-the-fold imagery lazily', () => {
+    renderPage();
+
+    const hero = document.querySelector('[data-image-slot="what-we-build-hero"] img');
+    expect(hero).toHaveAttribute('loading', 'eager');
+    expect(hero).toHaveAttribute('fetchpriority', 'high');
+
+    ['ai-company-builder', 'usecase-ai-company', 'delivery-lifecycle'].forEach((slot) => {
+      expect(document.querySelector(`[data-image-slot="${slot}"] img`)).toHaveAttribute(
+        'loading',
+        'lazy'
+      );
+    });
+  });
+
+  it('gives every rendered image meaningful alt text', () => {
+    renderPage();
+
+    const images = Array.from(document.querySelectorAll('.whatwedo-page img'));
+
+    expect(images.length).toBeGreaterThanOrEqual(19);
+    images.forEach((img) => {
+      expect(img.getAttribute('alt')?.trim().length ?? 0).toBeGreaterThan(10);
     });
   });
 

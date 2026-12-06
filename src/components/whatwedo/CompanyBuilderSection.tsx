@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 import { PlacedMedia } from './PlacedMedia';
+import { WHATWEDO_IMAGES } from './media';
 
 interface CompanyBuilderSectionProps {
   theme: 'light' | 'dark';
@@ -108,18 +109,20 @@ export const CompanyBuilderSection: React.FC<CompanyBuilderSectionProps> = () =>
         <div className="wwd-flagship-media">
           <PlacedMedia
             slot="ai-company-builder"
-            ratio="16 / 10"
+            ratio="16 / 9"
             tone={tone}
             className="wwd-flagship-main"
             subject="The AI Company Builder in action: a venture's strategy, product, agent workforce and operating infrastructure assembled as one working system."
+            image={WHATWEDO_IMAGES.companyBuilder}
           />
 
           <div className="wwd-flagship-side">
             <PlacedMedia
               slot="ai-venture-studio"
-              ratio="4 / 5"
+              ratio="16 / 9"
               tone={tone}
               subject="An AI Venture Studio use case: a venture thesis moving through validation, business architecture, product build and launch."
+              image={WHATWEDO_IMAGES.ventureStudio}
             />
             <p className="wwd-flagship-side-note">
               <span className="wwd-label">AI Venture Studio</span>

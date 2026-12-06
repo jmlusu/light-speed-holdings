@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { PlacedMedia } from './PlacedMedia';
+import { PlacedMedia, type PlacedImage } from './PlacedMedia';
+import { WHATWEDO_IMAGES } from './media';
 
 interface UseCasePreviewsProps {
   theme: 'light' | 'dark';
@@ -13,6 +14,7 @@ interface UseCasePreview {
   solution: string;
   outcome: string;
   subject: string;
+  image?: PlacedImage;
 }
 
 const USE_CASES: UseCasePreview[] = [
@@ -25,6 +27,7 @@ const USE_CASES: UseCasePreview[] = [
     outcome: 'A launch-ready venture blueprint and operating architecture.',
     subject:
       'An AI-native company being assembled: business model, agent workforce, product and operating infrastructure.',
+    image: WHATWEDO_IMAGES.useCaseAiCompany,
   },
   {
     slot: 'usecase-ai-saas',
@@ -36,6 +39,7 @@ const USE_CASES: UseCasePreview[] = [
     outcome: 'A working SaaS product and launch architecture.',
     subject:
       'An AI-powered SaaS product launch: product interface, platform architecture and go-to-market structure.',
+    image: WHATWEDO_IMAGES.useCaseAiSaas,
   },
   {
     slot: 'usecase-ai-workforce',
@@ -47,6 +51,7 @@ const USE_CASES: UseCasePreview[] = [
     outcome: 'A governed AI workforce architecture and deployed workflows.',
     subject:
       'An AI workforce inside a business: specialised agents, orchestration and human oversight across operational functions.',
+    image: WHATWEDO_IMAGES.useCaseAiWorkforce,
   },
   {
     slot: 'usecase-enterprise-automation',
@@ -57,6 +62,7 @@ const USE_CASES: UseCasePreview[] = [
     outcome: 'An automated workflow with defined human checkpoints.',
     subject:
       'A complex enterprise workflow being automated across systems, teams and approval points.',
+    image: WHATWEDO_IMAGES.useCaseEnterpriseAutomation,
   },
   {
     slot: 'usecase-data-intelligence',
@@ -67,6 +73,7 @@ const USE_CASES: UseCasePreview[] = [
     outcome: 'An integrated data platform and decision-ready reporting.',
     subject:
       'An intelligent data platform: integrated pipelines, trusted data foundations and decision-ready reporting.',
+    image: WHATWEDO_IMAGES.useCaseDataIntelligence,
   },
   {
     slot: 'usecase-decision-support',
@@ -131,8 +138,8 @@ export const UseCasePreviews: React.FC<UseCasePreviewsProps> = () => {
 
         <p className="wwd-notice">
           All examples below are editorial previews. No client names, testimonials, performance
-          statistics or completed projects are implied. Approved case-study content and imagery will
-          replace these placeholders.
+          statistics or completed projects are implied. Editorial illustrations accompany five
+          previews; the remaining image slots are reserved for approved case-study imagery.
         </p>
 
         <div className="wwd-usecases">
@@ -145,9 +152,10 @@ export const UseCasePreviews: React.FC<UseCasePreviewsProps> = () => {
               <div className="wwd-usecase-media">
                 <PlacedMedia
                   slot={useCase.slot}
-                  ratio="4 / 3"
+                  ratio="16 / 9"
                   tone={tone}
                   subject={useCase.subject}
+                  image={useCase.image}
                 />
               </div>
 
