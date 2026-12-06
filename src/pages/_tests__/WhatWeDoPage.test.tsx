@@ -1,5 +1,6 @@
 /// <reference types="vitest" />
 import { fireEvent, render, screen } from '@testing-library/react';
+import { vi } from 'vitest';
 import { WhatWeDoPage } from '../WhatWeDoPage';
 import { MemoryRouter } from 'react-router-dom';
 
