@@ -1,23 +1,22 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { ImagePlaceholder } from './ImagePlaceholder';
 
-/**
- * Use Cases Section — premium editorial composition for the LightSpeed Holdings
- * landing page. Showcases the AI Company Builder as the flagship offering, four
- * complementary use cases, and three sample insights/article previews.
- *
- * Design direction: editorial, contemporary, premium. Asymmetric layouts, generous
- * whitespace, deliberate image-to-text relationships. No grid-of-cards pattern.
- * Uses existing design tokens, typography, breakpoints, and light/dark mode.
- */
-interface UseCase {
+interface UseCasesSectionProps {
+  theme: 'light' | 'dark';
+}
+
+interface SupportingUseCase {
   id: string;
+  number: string;
+  title: string;
   headline: string;
   description: string;
-  imageAlt: string;
-  ctaText?: string;
-  ctaLink?: string;
+  applications: string[];
+  imageLabel: string;
+  imageDescription: string;
+  imageRatio: string;
 }
 
 interface ArticlePreview {
@@ -25,317 +24,337 @@ interface ArticlePreview {
   category: string;
   title: string;
   excerpt: string;
-  imageAlt: string;
-  readLink?: string;
+  imageLabel: string;
+  imageDescription: string;
+  featured?: boolean;
 }
 
-interface UseCasesSectionProps {
-  theme: 'light' | 'dark';
-}
-
-/** Editorial eyebrow text for the section introduction */
-const SECTION_EYEBROW = 'WHAT WE BUILD';
-
-/** Section main heading */
-const SECTION_HEADING = 'From AI Strategy to Intelligent Enterprise.';
-
-/** Section supporting copy */
-const SECTION_INTRO =
-  'Explore how LightSpeed transforms business operations through AI-native company building, ' +
-  'intelligent agents, enterprise automation, and applied AI solutions.';
-
-/** CTA text for the flagship AI Company Builder */
-const FLAGSHIP_CTA = 'Explore AI Company Builder';
-
-/** CTA link destination for the AI Company Builder */
-const FLAGSHIP_CTA_LINK = '/ai-company-builder';
-
-/** Flagship use case data */
-const FLAGSHIP_USE_CASE: UseCase = {
-  id: 'ai-company-builder',
-  headline: 'AI Company Builder',
-  description: 'Build an AI-native company. Not just an AI-enabled business.',
-  imageAlt: 'AI Company Builder — Intelligent Enterprise Architecture',
-  ctaText: FLAGSHIP_CTA,
-  ctaLink: FLAGSHIP_CTA_LINK,
-};
-
-/** Additional use cases (4 items) */
-const ADDITIONAL_USE_CASES: UseCase[] = [
+const SUPPORTING_USE_CASES: SupportingUseCase[] = [
   {
     id: 'intelligent-operations',
-    headline: 'Intelligent Business Operations',
+    number: '01',
+    title: 'Intelligent Business Operations',
+    headline: 'Automate the work. Improve the way business operates.',
     description:
       'Connect workflows, eliminate repetitive processes, and deploy intelligent automation that improves operational efficiency and execution.',
-    imageAlt: 'Intelligent business operations and connected workflows',
-    ctaText: 'Learn More',
-    ctaLink: '/use-cases',
+    applications: [
+      'Workflow automation',
+      'AI-powered process orchestration',
+      'Operational intelligence',
+      'Business process optimization',
+    ],
+    imageLabel: 'Intelligent Business Operations',
+    imageDescription:
+      'Intelligent business operations and connected workflows — coordinated systems, operational visibility, and automated execution across the business.',
+    imageRatio: '4 / 5',
   },
   {
-    id: 'ai-strategy',
-    headline: 'AI Strategy & Transformation',
+    id: 'ai-strategy-transformation',
+    number: '02',
+    title: 'AI Strategy & Transformation',
+    headline: 'Turn AI ambition into organizational capability.',
     description:
-      'Turn AI ambition into organizational capability.',
-    imageAlt: 'AI strategy and enterprise transformation',
-    ctaText: 'Learn More',
-    ctaLink: '/use-cases',
+      'Develop actionable AI strategies, identify high-value opportunities, and translate organizational ambitions into practical transformation roadmaps.',
+    applications: [
+      'AI readiness and maturity assessments',
+      'Enterprise AI roadmaps',
+      'AI operating models',
+      'Digital and organizational transformation',
+    ],
+    imageLabel: 'AI Strategy & Transformation',
+    imageDescription:
+      'AI strategy and enterprise transformation — leadership direction translated into a practical, sequenced roadmap for organizational capability.',
+    imageRatio: '4 / 5',
   },
   {
-    id: 'ai-agents',
-    headline: 'AI Agents & Intelligent Workflows',
+    id: 'ai-agents-workflows',
+    number: '03',
+    title: 'AI Agents & Intelligent Workflows',
+    headline: 'Deploy intelligence where work happens.',
     description:
       'Design specialized AI agents and connected workflows that support research, analysis, coordination, decision-making, and execution.',
-    imageAlt: 'Connected AI agents and intelligent workflows',
-    ctaText: 'Learn More',
-    ctaLink: '/use-cases',
+    applications: [
+      'Specialized AI agents',
+      'Multi-agent orchestration',
+      'Knowledge automation',
+      'AI-powered research and analysis',
+    ],
+    imageLabel: 'AI Agents & Intelligent Workflows',
+    imageDescription:
+      'Connected AI agents and intelligent workflows — specialized agents coordinating tasks, information, and decisions across business functions.',
+    imageRatio: '4 / 5',
   },
   {
-    id: 'data-decision',
-    headline: 'Data & Decision Intelligence',
+    id: 'data-decision-intelligence',
+    number: '04',
+    title: 'Data & Decision Intelligence',
+    headline: 'Transform organizational data into better decisions.',
     description:
-      'Transform organizational data into better decisions.',
-    imageAlt: 'Data intelligence and decision systems',
-    ctaText: 'Learn More',
-    ctaLink: '/use-cases',
+      'Build the data foundations, analytical capabilities, and intelligence systems that help organizations understand performance and act with confidence.',
+    applications: [
+      'Data architecture',
+      'Business intelligence',
+      'Analytics and reporting',
+      'AI-supported decision intelligence',
+    ],
+    imageLabel: 'Data & Decision Intelligence',
+    imageDescription:
+      'Data intelligence and decision systems — trusted data foundations and analytical insight supporting confident business decisions.',
+    imageRatio: '4 / 5',
   },
 ];
 
-/** Sample article previews (3 items) */
-const SAMPLE_ARTICLES: ArticlePreview[] = [
+const ARTICLE_PREVIEWS: ArticlePreview[] = [
   {
-    id: 'article-01',
+    id: 'beyond-automation-agentic-organization',
     category: 'AGENTIC AI',
     title: 'Beyond Automation: The Rise of the Agentic Organization',
     excerpt:
       'Why the next evolution of enterprise AI is not simply about automating tasks, but redesigning how organizations coordinate intelligence, decisions, and execution.',
-    imageAlt:
-      'Use a prominent editorial image area. This article should accommodate the existing Pharos featured article artwork when it becomes available.',
-    readLink: '/insights',
+    imageLabel: 'Featured Pharos Article',
+    imageDescription:
+      'Prominent editorial image area reserved for the Pharos featured article artwork — the rise of the agentic organization.',
+    featured: true,
   },
   {
-    id: 'article-02',
+    id: 'building-the-ai-native-company',
     category: 'AI COMPANY BUILDING',
     title: 'Building the AI-Native Company',
     excerpt:
       'What does it take to design an organization where human leadership, specialized AI agents, and intelligent operating systems work together?',
-    imageAlt: 'AI-native enterprise architecture',
-    readLink: '/insights',
+    imageLabel: 'AI-Native Enterprise Architecture',
+    imageDescription:
+      'AI-native enterprise architecture — human leadership, specialized AI agents, and intelligent operating systems working as one organization.',
   },
   {
-    id: 'article-03',
+    id: 'from-ai-adoption-to-ai-transformation',
     category: 'AI STRATEGY',
     title: 'From AI Adoption to AI Transformation',
     excerpt:
       'Moving beyond isolated AI tools requires a fundamental shift in operating models, organizational capabilities, and the way businesses create value.',
-    imageAlt: 'Enterprise AI transformation',
-    readLink: '/insights',
+    imageLabel: 'Enterprise AI Transformation',
+    imageDescription:
+      'Enterprise AI transformation — the shift from isolated AI tools to a redesigned operating model and new organizational capability.',
   },
 ];
 
 /**
- * Renders the Use Cases section.
+ * Landing-page Use Cases section.
  *
- * Composition order (per visual hierarchy):
- * 1. Section Introduction (eyebrow + heading + intro copy)
- * 2. Featured AI Company Builder (flagship, largest and most prominent)
- * 3. Additional Use Cases (4 complementary use cases)
- * 4. Sample Insights & Articles (3 article previews)
+ * Editorial composition (not a card grid): flagship AI Company Builder,
+ * four supporting use cases with varied layouts, and three sample Pharos
+ * article previews. Uses existing homepage design tokens and conventions.
  */
 export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ theme }) => {
-  const isDark = theme === 'dark';
-  const bgClass = isDark ? 'hp-light' : 'hp-dark';
+  const tone = theme === 'light' ? 'light' : 'dark';
 
   return (
-    <section className={`hp-section ${bgClass}`} aria-label="Use Cases">
+    <section
+      id="use-cases"
+      className="hp-usecases hp-light"
+      aria-labelledby="hp-usecases-title"
+      data-theme={theme}
+    >
       <div className="hp-wrap">
-
-        {/* --- A. Section Introduction --- */}
-        <div className="hp-section-intro">
-          <span className="hp-kicker hp-red">
-            {SECTION_EYEBROW}
-          </span>
-
-          <h2 className="hp-h2">
-            {SECTION_HEADING}
-          </h2>
-
-          <p className="hp-body-lg">
-            {SECTION_INTRO}
+        {/* A. Section introduction */}
+        <header className="hp-usecases-intro">
+          <div className="hp-usecases-intro-left">
+            <span className="hp-kicker hp-usecases-red">What We Build</span>
+            <h2 id="hp-usecases-title" className="hp-h2 hp-usecases-title">
+              From AI Strategy to Intelligent Enterprise.
+            </h2>
+          </div>
+          <p className="hp-usecases-lead">
+            Explore how LightSpeed transforms business operations through AI-native company building,
+            intelligent agents, enterprise automation, and applied AI solutions.
           </p>
+        </header>
+
+        {/* B. Featured use case — AI Company Builder */}
+        <article className="hp-usecases-flagship" aria-labelledby="hp-usecases-flagship-title">
+          <div className="hp-usecases-flagship-media">
+            <ImagePlaceholder
+              ratio="16 / 10"
+              label="AI Company Builder — Intelligent Enterprise Architecture"
+              description="Human leadership, specialized AI agents, multiple intelligent departments, connected business workflows, agent orchestration, and a unified AI-native operating environment."
+              tone={tone}
+              className="hp-usecases-flagship-image"
+            />
+          </div>
+
+          <div className="hp-usecases-flagship-body">
+            <div className="hp-usecases-flagship-kicker-row">
+              <span className="hp-label hp-usecases-red">Flagship Capability</span>
+              <span className="hp-usecases-rule" aria-hidden="true" />
+              <span className="hp-index hp-usecases-index">01 / Company Builder</span>
+            </div>
+
+            <p className="hp-usecases-flagship-name">AI Company Builder</p>
+            <h3 id="hp-usecases-flagship-title" className="hp-h3 hp-usecases-flagship-title">
+              Build an AI-native company. Not just an AI-enabled business.
+            </h3>
+            <p className="hp-usecases-flagship-copy">
+              Reimagine how an organization operates by combining human leadership, specialized AI
+              agents, intelligent workflows, and coordinated operating systems into a unified
+              business architecture.
+            </p>
+
+            <ul className="hp-usecases-capabilities" aria-label="AI Company Builder capabilities">
+              <li className="hp-usecases-capability">
+                <span className="hp-usecases-capability-name">AI Workforce</span>
+                <span className="hp-usecases-capability-desc">
+                  Design and deploy specialized AI agents aligned with business functions.
+                </span>
+              </li>
+              <li className="hp-usecases-capability">
+                <span className="hp-usecases-capability-name">Intelligent Departments</span>
+                <span className="hp-usecases-capability-desc">
+                  Establish AI-supported functional capabilities across operations, finance,
+                  marketing, strategy, research, and customer engagement.
+                </span>
+              </li>
+              <li className="hp-usecases-capability">
+                <span className="hp-usecases-capability-name">Orchestration &amp; Governance</span>
+                <span className="hp-usecases-capability-desc">
+                  Coordinate agents, workflows, responsibilities, permissions, and human oversight.
+                </span>
+              </li>
+              <li className="hp-usecases-capability">
+                <span className="hp-usecases-capability-name">Business Operating Systems</span>
+                <span className="hp-usecases-capability-desc">
+                  Connect processes, data, tools, and decision-making into an integrated operating
+                  model.
+                </span>
+              </li>
+              <li className="hp-usecases-capability">
+                <span className="hp-usecases-capability-name">Human-AI Collaboration</span>
+                <span className="hp-usecases-capability-desc">
+                  Keep human leadership, accountability, and strategic direction at the center.
+                </span>
+              </li>
+            </ul>
+
+            <div className="hp-usecases-flagship-cta">
+              <Link to="/what-we-do" className="hp-btn hp-btn-primary">
+                <span>Explore AI Company Builder</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </article>
+
+        {/* C. Supporting use cases */}
+        <div className="hp-usecases-supporting-head">
+          <span className="hp-label hp-usecases-red">Business Applications</span>
+          <span className="hp-usecases-rule" aria-hidden="true" />
+          <span className="hp-index hp-usecases-index">02 / Applied Capabilities</span>
         </div>
 
-        {/* --- B. Featured AI Company Builder --- */}
-        <div className="hp-use-case-featured">
-          <div className="hp-wrap">
-            <div className="hp-use-case-featured-layout">
-              {/* Image side - larger for flagship */}
-              <div className="hp-use-case-featured-media">
+        <div className="hp-usecases-supporting">
+          {SUPPORTING_USE_CASES.map((useCase, index) => (
+            <article
+              key={useCase.id}
+              className={`hp-usecase-item ${index % 2 === 1 ? 'hp-usecase-item--reverse' : ''}`}
+              aria-labelledby={`hp-usecase-${useCase.id}-title`}
+            >
+              <div className="hp-usecase-item-media">
                 <ImagePlaceholder
-                  ratio="16 / 9"
-                  label={FLAGSHIP_USE_CASE.imageAlt}
-                  description={FLAGSHIP_USE_CASE.imageAlt}
-                  tone={theme}
+                  ratio={useCase.imageRatio}
+                  label={useCase.imageLabel}
+                  description={useCase.imageDescription}
+                  tone={tone}
                 />
               </div>
 
-              {/* Content side */}
-              <div className="hp-use-case-featured-content">
-                <span className="hp-kicker hp-red">
-                  {FLAGSHIP_USE_CASE.headline}
-                </span>
+              <div className="hp-usecase-item-body">
+                <div className="hp-usecase-item-meta">
+                  <span className="hp-usecase-item-num" aria-hidden="true">
+                    {useCase.number}
+                  </span>
+                  <span className="hp-label hp-usecases-red">{useCase.title}</span>
+                </div>
 
-                <h2 className="hp-h2 hp-use-case-featured-title">
-                  {FLAGSHIP_USE_CASE.headline}
-                </h2>
+                <h3 id={`hp-usecase-${useCase.id}-title`} className="hp-h3 hp-usecase-item-title">
+                  {useCase.headline}
+                </h3>
+                <p className="hp-usecase-item-copy">{useCase.description}</p>
 
-                <p className="hp-body-lg">
-                  {FLAGSHIP_USE_CASE.description}
-                </p>
-
-                <ul className="hp-use-case-features">
-                  <li className="hp-use-feature">
-                    <strong>AI Workforce:</strong> Design and deploy specialized AI agents aligned with business functions.
-                  </li>
-                  <li className="hp-use-feature">
-                    <strong>Intelligent Departments:</strong> Establish AI-supported functional capabilities across operations, finance, marketing, strategy, research, and customer engagement.
-                  </li>
-                  <li className="hp-use-feature">
-                    <strong>Orchestration & Governance:</strong> Coordinate agents, workflows, responsibilities, permissions, and human oversight.
-                  </li>
-                  <li className="hp-use-feature">
-                    <strong>Business Operating Systems:</strong> Connect processes, data, tools, and decision-making into an integrated operating model.
-                  </li>
-                  <li className="hp-use-feature">
-                    <strong>Human-AI Collaboration:</strong> Keep human leadership, accountability, and strategic direction at the center.
-                  </li>
-                </ul>
-
-                <div className="hp-use-case-cta-wrapper">
-                  <Link
-                    to={FLAGSHIP_USE_CASE.ctaLink ?? '/'}
-                    className="hp-btn hp-btn-primary hp-btn-lg"
-                    aria-label={FLAGSHIP_USE_CASE.ctaText}
-                  >
-                    {FLAGSHIP_USE_CASE.ctaText}
-                  </Link>
+                <div className="hp-usecase-item-applications">
+                  <p className="hp-usecase-item-applications-label">Applications</p>
+                  <ul className="hp-usecase-item-list">
+                    {useCase.applications.map((application) => (
+                      <li key={application}>{application}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-            </div>
-          </div>
+            </article>
+          ))}
         </div>
 
-        {/* --- C. Additional Use Cases --- */}
-        <div className="hp-use-cases-additional">
-          <div className="hp-wrap">
-            <h2 className="hp-h2 hp-section-sub">
-              Complementary Business Applications
-            </h2>
-
-            <div className="hp-use-cases-grid">
-              {ADDITIONAL_USE_CASES.map((useCase) => (
-                <article
-                  key={useCase.id}
-                  className="hp-use-case-card"
-                >
-                  <div className="hp-use-case-media">
-                    <ImagePlaceholder
-                      ratio="3 / 4"
-                      label={useCase.imageAlt}
-                      description={useCase.imageAlt}
-                      tone={theme}
-                    />
-                  </div>
-
-                  <div className="hp-use-case-body">
-                    <h3 className="hp-use-case-title">
-                      {useCase.headline}
-                    </h3>
-
-                    <p className="hp-use-case-desc">
-                      {useCase.description}
-                    </p>
-
-                    {useCase.ctaText && useCase.ctaLink && (
-                      <Link
-                        to={useCase.ctaLink}
-                        className="hp-link hp-cyan"
-                        aria-label={useCase.ctaText}
-                      >
-                        {useCase.ctaText}
-                        <span aria-hidden="true" className="hp-icon">
-                          →
-                        </span>
-                      </Link>
-                    )}
-                  </div>
-                </article>
-              ))}
+        {/* D. Pharos — Insights and Articles */}
+        <div className="hp-usecases-articles">
+          <div className="hp-usecases-articles-head">
+            <div className="hp-usecases-articles-intro">
+              <span className="hp-kicker hp-usecases-red">Ideas in Action</span>
+              <h3 className="hp-h3 hp-usecases-articles-title">
+                Perspectives on the Intelligent Enterprise.
+              </h3>
+              <p className="hp-usecases-articles-lead">
+                Explore ideas, frameworks, and practical perspectives shaping the next generation of
+                AI-native organizations.
+              </p>
             </div>
+            <Link to="/insights" className="hp-link hp-usecases-articles-link">
+              <span>Visit Pharos</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
-        </div>
 
-        {/* --- D. Sample Insights & Articles --- */}
-        <div className="hp-insights-sample">
-          <div className="hp-wrap">
-            <span className="hp-kicker hp-red">
-              IDEAS IN ACTION
-            </span>
+          <div className="hp-usecases-articles-grid">
+            {ARTICLE_PREVIEWS.map((article) => (
+              <article
+                key={article.id}
+                className={`hp-usecases-article ${article.featured ? 'hp-usecases-article--featured' : ''}`}
+                aria-labelledby={`hp-usecases-article-${article.id}-title`}
+              >
+                <div className="hp-usecases-article-media">
+                  <ImagePlaceholder
+                    ratio={article.featured ? '16 / 10' : '4 / 3'}
+                    label={article.imageLabel}
+                    description={article.imageDescription}
+                    tone={tone}
+                  />
+                </div>
 
-            <h2 className="hp-h2">
-              Perspectives on the Intelligent Enterprise.
-            </h2>
-
-            <p className="hp-body-lg">
-              Explore ideas, frameworks, and practical perspectives shaping the next generation of AI-native organizations.
-            </p>
-
-            <div className="hp-insights-grid">
-              {SAMPLE_ARTICLES.map((article) => (
-                <article
-                  key={article.id}
-                  className="hp-article-preview"
-                >
-                  <div className="hp-article-media">
-                    <ImagePlaceholder
-                      ratio="16 / 10"
-                      label={article.imageAlt}
-                      description={article.imageAlt}
-                      tone={theme}
-                    />
+                <div className="hp-usecases-article-body">
+                  <div className="hp-usecases-article-meta">
+                    <span className="hp-usecases-article-category">{article.category}</span>
+                    <span className="hp-usecases-article-note">Sample preview</span>
                   </div>
 
-                  <div className="hp-article-content">
-                    <span className="hp-kicker hp-red hp-kicker-line">
-                      {article.category}
-                    </span>
+                  <h4
+                    id={`hp-usecases-article-${article.id}-title`}
+                    className={`hp-usecases-article-title ${article.featured ? 'hp-usecases-article-title--featured' : ''}`}
+                  >
+                    {article.title}
+                  </h4>
+                  <p className="hp-usecases-article-excerpt">{article.excerpt}</p>
 
-                    <h3 className="hp-article-title">
-                      {article.title}
-                    </h3>
-
-                    <p className="hp-article-excerpt">
-                      {article.excerpt}
-                    </p>
-
-                    <div className="hp-article-actions">
-                      <Link
-                        to={article.readLink || '/insights'}
-                        className="hp-link hp-cyan"
-                        aria-label="Read article"
-                      >
-                        Read article
-                        <span aria-hidden="true" className="hp-icon">
-                          →
-                        </span>
-                      </Link>
-                    </div>
+                  <div className="hp-usecases-article-foot">
+                    <Link to="/insights" className="hp-link hp-usecases-article-read">
+                      <span>Read in Pharos</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
                   </div>
-                </article>
-              ))}
-            </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </div>
     </section>
   );
 };
+
+export default UseCasesSection;

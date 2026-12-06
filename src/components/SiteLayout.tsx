@@ -37,6 +37,11 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
     description:
       'Honest answers about the AI company builder, evidence, data protection, and how to start — with registry citations.',
   },
+  '/pharos': {
+    title: 'Pharos | Research & Thought Leadership | LightSpeed Holdings Limited™',
+    description:
+      'Original research, practical frameworks and strategic perspective on governed agentic AI from Pharos, the research practice of LightSpeed Holdings.',
+  },
   '/insights': {
     title: 'Pharos Insights | LightSpeed Holdings Limited™',
     description:

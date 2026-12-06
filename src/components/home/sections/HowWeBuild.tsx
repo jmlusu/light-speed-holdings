@@ -2,25 +2,25 @@ import React from 'react';
 
 const DIFFERENTIATORS = [
   {
-    title: 'AI-Native Company Builder',
-    body: 'We design workflows around governed agent execution instead of adding chatbots to existing processes.',
+    title: 'Built for AI from Day One',
+    body: 'Most companies simply bolt a basic chatbot onto old, slow workflows. We design your core operations from the ground up so AI agents do the heavy lifting under strict company policies.',
   },
   {
     title: 'HAOMTGV Architecture',
-    body: 'Our seven-layer framework defines how orchestration, memory, tools, and governance work together under deterministic controls.',
+    body: 'Unchecked AI can be erratic, which is a major liability. Our seven-part framework controls how AI accesses company memory, uses business software, and follows rules, ensuring consistent, reliable performance every time.',
     featured: true,
   },
   {
-    title: 'Governed Autonomous Workforces',
-    body: 'Configurable teams, from one agent upward, execute complex tasks without autonomous privilege escalation.',
+    title: 'AI Teams That Stay in Their Lane',
+    body: 'We deploy a single AI worker or scale up to an entire digital department to handle complex projects. Every agent operates with strictly defined permissions and cannot promote itself or access sensitive data without authorization.',
   },
   {
     title: 'Cryptographic Accountability',
-    body: 'The system records agent actions, tool calls, and human approvals in a tamper-evident SHA-256 audit ledger.',
+    body: 'Every time an AI takes action, uses a tool, or receives human sign-off, the system locks that event into a permanent, tamper-evident SHA-256 audit ledger.',
   },
   {
     title: 'African Context, Global Standards',
-    body: 'We design for mobile money, data residency, and connectivity constraints in African markets while applying enterprise security controls.',
+    body: 'We design systems that handle mobile money, fluctuating internet connectivity, and local data residency laws across Africa, while meeting the enterprise security and compliance standards.',
   },
 ];
 

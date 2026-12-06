@@ -2,8 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { heroCanonicalLine } from '../../../data/shipped/company';
-import heroDay from '../../../assets/images/ValuePropositionBackground_daytime.jpg';
-import heroNight from '../../../assets/images/val_prop_bg_night_1793997847272.jpg';
+import heroDay from '../../../assets/images/ValuePropositionBackground_daytime_black.jpg';
+import heroNight from '../../../assets/images/ValuePropositionBackground_nighttime_black.jpg';
 
 interface HeroProps {
   theme: 'light' | 'dark';
@@ -30,7 +30,7 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
 
             <h1 className="hp-display hp-hero-title">
               <span>The AI-Native</span>
-              <span className="hp-hero-accent">Orchestrator</span>
+              <span className="hp-hero-accent">Company</span>
               <span>That Ships.</span>
             </h1>
 
@@ -61,8 +61,8 @@ export const Hero: React.FC<HeroProps> = ({ theme }) => {
 
         <div className="hp-hero-foot">
           <div className="hp-hero-meta">
-            <span>Lilongwe, Malawi</span>
-            <span>Malawi / SADC / Africa</span>
+            <span>Aspire. Act. Achieve.</span>
+            <span>Malawi / Africa / Global</span>
             <span>Est. 2024</span>
           </div>
           <span className="hp-hero-scroll">Scroll</span>

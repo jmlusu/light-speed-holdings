@@ -1,253 +1,503 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+
+import heroLighthouse from '../assets/images/pharos_digital_lighthouse_at_dusk_hsec.png';
+import frameworkPillars from '../assets/images/haomtgv_pillars_pure_1793817037872.jpg';
+import closingHorizon from '../assets/images/pharos_closing_cta_1793817798908.jpg';
+
+import { PharosImage } from '../components/pharos/PharosImage';
+import {
+  PHAROS_FEATURED_ARTICLE,
+  PHAROS_LATEST_ARTICLES,
+} from '../components/home/sections/pharosInsightsData';
+import {
+  HAOMTGV_DIMENSIONS,
+  PHAROS_ALL_TOPICS,
+  PHAROS_FRAMEWORK_PIPELINE,
+  PHAROS_FRAMEWORKS,
+  PHAROS_LIBRARY,
+  PHAROS_PERSPECTIVE_PILLARS,
+  PHAROS_PUBLICATIONS,
+} from '../data/pharos/pharosContent';
+import './pharos.css';
 
 interface PharosPageProps {
   theme: 'light' | 'dark';
   onRequestBriefing?: (summary?: string) => void;
 }
 
-/**
- * Pharos Page — Thought-leadership and policy framework page.
- *
- * Structure (in order):
- * 1. Hero section: Dark navy background, headline "Pharos: Illuminating Governed Agentic AI in Africa",
- *    subheadline about being the thought-leadership practice, two CTA buttons
- * 2. "What is Pharos?" section: White background, centered max-width container,
- *    eyebrow "BEYOND THE COPILOT ERA", headline "What is Pharos?", two paragraphs
- * 3. "SADC Agentic AI Governance Framework" section: Dark navy background,
- *    headline "A Policy Framework for Autonomous Operations", subtitle "Status: Proposed & Iterating",
- *    three pillars in cards
- * 4. "Thought Leadership & Insights" section: Light gray background,
- *    headline "Evidence Before Assertion", featured article card
- * 5. CTA section: White background, headline "Shape the Future of Governed AI", two buttons
- */
+/** The four published analyses, with the lead essay first. */
+const ARTICLE_INDEX = [PHAROS_FEATURED_ARTICLE, ...PHAROS_LATEST_ARTICLES];
 
+const HERO_INDEX = [
+  { index: '01', label: 'Featured research', href: '#featured-research' },
+  { index: '02', label: 'Knowledge library', href: '#library' },
+  { index: '03', label: 'Original frameworks', href: '#frameworks' },
+  { index: '04', label: 'Latest articles', href: '#latest' },
+] as const;
+
+/**
+ * Pharos — the research and thought-leadership practice of LightSpeed Holdings.
+ *
+ * Ten editorial movements:
+ *  1. Hero — positioning statement
+ *  2. Featured research — the lead essay
+ *  3. Knowledge library — four publication formats
+ *  4. HAOMTGV — the documented operating architecture
+ *  5. Original frameworks — published and forthcoming work
+ *  6. Research & whitepapers — three clearly-labelled forthcoming titles
+ *  7. Latest articles — the four published analyses
+ *  8. Topic explorer — ten themes
+ *  9. The Pharos perspective — explore / interpret / anticipate
+ * 10. Closing invitation
+ *
+ * Article destinations live in the existing /insights library; nothing here
+ * invents a publication, download or route. Proposed material is labelled
+ * "Forthcoming" and image slots reserve their ratio until artwork exists.
+ */
 export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing }) => {
   const isLight = theme === 'light';
-  const containerBg = isLight ? 'bg-ls-white text-ls-navy' : 'bg-ls-navy-dark text-white';
-  const secondaryText = isLight ? 'text-ls-grey-dark' : 'text-slate-300';
-  const mutedText = isLight ? 'text-ls-grey-dark/80' : 'text-slate-400';
 
   return (
-    <div className={`relative min-h-screen ${containerBg}`}>
-      {/* Hero Section — cinematic, image-led editorial opener */}
-      <section className="relative overflow-hidden bg-ls-navy text-ls-white">
-        <img
-          src="/assets/images/pharos_ai_governance_1793514972204.avif"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center rounded-none"
-        />
-        <div className={`absolute inset-0 ${isLight ? 'bg-gradient-to-r from-[#070A40] via-[#070A40]/85 to-[#070A40]/35' : 'bg-gradient-to-r from-[#070A40] via-[#070A40]/90 to-[#070A40]/50'}`} aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070A40]/90 via-transparent to-transparent" aria-hidden="true" />
+    <div className="pharos-page" data-theme={theme}>
+      {/* ── 01 · Hero ─────────────────────────────────────────────────── */}
+      <section className="ph-hero" aria-labelledby="pharos-title">
+        <div className="ph-hero-media" aria-hidden="true">
+          <img src={heroLighthouse} alt="" loading="eager" decoding="async" />
+        </div>
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-28 sm:py-40 relative z-10">
-          <div className="max-w-4xl">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-3 mb-8">
-              <span className="w-8 h-px bg-ls-red" aria-hidden="true" />
-              <span className="font-body font-bold text-[11px] sm:text-xs tracking-[0.22em] uppercase text-ls-red">
-                THOUGHT LEADERSHIP & POLICY
-              </span>
-            </div>
+        <div className="ph-wrap ph-hero-inner">
+          <div className="ph-hero-copy">
+            <p className="ph-kicker ph-kicker--on-dark">
+              <span className="ph-kicker-rule" aria-hidden="true" />
+              Pharos · Research &amp; thought leadership
+            </p>
 
-            {/* H1 Headline */}
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] font-black tracking-[-0.035em] leading-[0.96] text-balance text-ls-white mb-8 animate-fade-in-up delay-100">
-              Pharos: Illuminating Governed Agentic AI in Africa.
+            <h1 id="pharos-title" className="ph-hero-title">
+              Intelligence.<br />
+              Perspective.<br />
+              <span className="ph-hero-title-accent">Foresight.</span>
             </h1>
 
-            {/* Subheadline */}
-            <p className="max-w-2xl text-base sm:text-lg md:text-xl font-normal leading-relaxed text-slate-300 mb-10 animate-fade-in-up delay-200">
-              The thought-leadership practice and policy engine of Lightspeed Holdings.
-              Defining the standards for autonomous operations, human accountability,
-              and contextual sovereignty in the SADC region.
+            <p className="ph-hero-lead">
+              Pharos is the research and thought-leadership practice of LightSpeed
+              Holdings — examining how governed agentic AI is reshaping organizations,
+              economies and institutions, and what leaders should do about it.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2 animate-fade-in-up delay-500">
-              {/* Primary CTA — Red background, white text */}
-              <Link
-                to="/pharos/framework"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-xs tracking-widest bg-ls-red hover:bg-ls-red-ink text-ls-white shadow-lg shadow-ls-red/20 transition-all cursor-pointer active:scale-[0.98]"
-              >
-                <span>Read the Framework</span>
-                <ArrowRight className="w-3 h-3" aria-hidden="true" />
-              </Link>
-
-              {/* Secondary CTA — Transparent background, white border, white text */}
-              <Link
-                to="/pharos/partner"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-xs tracking-widest transition-all bg-transparent border border-white/60 text-white hover:bg-white/10 cursor-pointer active:scale-[0.98]"
-              >
-                <span>Partner with Pharos</span>
-                <ArrowRight className="w-3 h-3 text-white" aria-hidden="true" />
-              </Link>
+            <div className="ph-actions">
+              <a className="ph-btn ph-btn--red" href="#featured-research">
+                <span>Read the featured research</span>
+                <ArrowRight aria-hidden="true" />
+              </a>
+              <a className="ph-btn ph-btn--ghost" href="#library">
+                <span>Explore the library</span>
+                <ArrowRight aria-hidden="true" />
+              </a>
             </div>
           </div>
+
+          <nav className="ph-hero-index" aria-label="On this page">
+            <p className="ph-hero-index-label">In this edition</p>
+            <ol>
+              {HERO_INDEX.map((item) => (
+                <li key={item.index}>
+                  <a href={item.href}>
+                    <span className="ph-index">{item.index}</span>
+                    <span>{item.label}</span>
+                    <ArrowRight aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <p className="ph-hero-stamp">Lilongwe, Malawi · For leaders across Africa and beyond</p>
+          </nav>
         </div>
       </section>
 
-      {/* What is Pharos? Section — editorial two-column statement */}
-      <section className={`py-24 sm:py-32 px-6 lg:px-12 ${isLight ? 'bg-ls-white' : 'bg-ls-navy-dark'}`}>
-        <div className="max-w-7xl mx-auto w-full grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-ls-red">
-              <span className="w-2 h-2 rounded-full bg-ls-red" />
-              <span>BEYOND THE COPILOT ERA</span>
+      {/* ── 02 · Featured research ────────────────────────────────────── */}
+      <section id="featured-research" className="ph-band ph-band--theme ph-featured" aria-labelledby="pharos-featured-title">
+        <div className="ph-wrap">
+          <header className="ph-head ph-head--split">
+            <div>
+              <p className="ph-kicker">Featured research</p>
+              <h2 id="pharos-featured-title" className="ph-title">
+                The lead analysis
+              </h2>
             </div>
-            <h2 className={`font-display text-3xl md:text-5xl font-bold tracking-tight leading-[1.05] mt-5 ${isLight ? 'text-ls-navy' : 'text-ls-white'}`}>
-              What is Pharos?
-            </h2>
-          </div>
-
-          <div className={`lg:col-span-8 space-y-7 max-w-3xl border-l lg:pl-10 ${isLight ? 'border-ls-red/30' : 'border-white/10'}`}>
-            <p className={`text-lg leading-relaxed ${secondaryText}`}>
-              Pharos is the intellectual engine of Lightspeed Holdings, dedicated to
-              evidence-led thought leadership and policy development for agentic AI.
-              We bridge the gap between cutting-edge research and practical governance,
-              producing frameworks, briefs, and whitepapers that shape regional and
-              global standards for autonomous operations.
+            <p className="ph-head-lead">
+              A closer look at the shift from AI-assisted work to agentic operating
+              models — and what it asks of the people accountable for them.
             </p>
+          </header>
 
-            <p className={`text-lg leading-relaxed ${secondaryText}`}>
-              Unlike software upgrades, Pharos focuses on organizational design and
-              governance architecture. We examine how enterprises can integrate AI
-              agents into their operations while maintaining human accountability,
-              ensuring cryptographic evidence and auditability, and respecting
-              contextual sovereignty and data residency requirements across
-              diverse regulatory landscapes.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* SADC Agentic AI Governance Framework — an editorial ledger, not a card grid */}
-      <section className={`py-24 sm:py-32 px-6 lg:px-12 ${isLight ? 'bg-ls-grey-light' : 'bg-ls-navy'}`}>
-        <div className="max-w-7xl mx-auto w-full">
-          <div className="max-w-3xl border-t-2 border-ls-red pt-6">
-            <h2 className={`font-display text-3xl md:text-5xl font-bold tracking-tight leading-[1.05] ${isLight ? 'text-ls-navy' : 'text-ls-white'}`}>
-              A Policy Framework for Autonomous Operations
-            </h2>
-            <p className={`text-base mt-4 ${mutedText}`}>
-              Status: Proposed &amp; Iterating
-            </p>
-          </div>
-
-          <div className="mt-12 max-w-5xl">
-            {/* Pillar 1: Human Accountability by Design */}
-            <div className={`grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-5 sm:gap-8 py-8 border-b ${isLight ? 'border-ls-navy/10' : 'border-white/10'}`}
-              aria-label="Human Accountability by Design"
-            >
-              <div className="w-10 h-10 rounded-lg bg-ls-red/10 flex items-center justify-center shrink-0">
-                <ArrowRight className="w-4 h-4 text-ls-red" />
-              </div>
-              <div className="max-w-3xl">
-                <h3 className={`text-xl font-bold font-display ${isLight ? 'text-ls-navy' : 'text-ls-white'}`}>Human Accountability by Design</h3>
-                <p className={`text-sm leading-relaxed mt-3 ${secondaryText}`}>Every agent action is bounded by explicit human decision authority. The five-tier approval matrix escalates strategic decisions to named executives, keeping accountability transparent and enforceable.</p>
-              </div>
-            </div>
-
-            {/* Pillar 2: Cryptographic Evidence & Auditability */}
-            <div className={`grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-5 sm:gap-8 py-8 border-b ${isLight ? 'border-ls-navy/10' : 'border-white/10'}`}
-              aria-label="Cryptographic Evidence & Auditability"
-            >
-              <div className="w-10 h-10 rounded-lg bg-ls-cyan/10 flex items-center justify-center shrink-0">
-                <ArrowRight className="w-4 h-4 text-ls-cyan" />
-              </div>
-              <div className="max-w-3xl">
-                <h3 className={`text-xl font-bold font-display ${isLight ? 'text-ls-navy' : 'text-ls-white'}`}>Cryptographic Evidence &amp; Auditability</h3>
-                <p className={`text-sm leading-relaxed mt-3 ${secondaryText}`}>Append-only memory stores, verified tool usage trails, and deterministic routing ensure that every agent decision is traceable and auditable. Compliance checks and audit records form part of the architecture.</p>
-              </div>
-            </div>
-
-            {/* Pillar 3: Contextual Sovereignty & Data Residency */}
-            <div className={`grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-5 sm:gap-8 py-8 border-b ${isLight ? 'border-ls-navy/10' : 'border-white/10'}`}
-              aria-label="Contextual Sovereignty & Data Residency"
-            >
-              <div className="w-10 h-10 rounded-lg bg-ls-cyan/10 flex items-center justify-center shrink-0">
-                <ArrowRight className="w-4 h-4 text-ls-cyan" />
-              </div>
-              <div className="max-w-3xl">
-                <h3 className={`text-xl font-bold font-display ${isLight ? 'text-ls-navy' : 'text-ls-white'}`}>Contextual Sovereignty &amp; Data Residency</h3>
-                <p className={`text-sm leading-relaxed mt-3 ${secondaryText}`}>Local compute capability, data residency options, and tenant isolation by default. We design systems and agents to improve from operational feedback while respecting jurisdictional data governance requirements.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Thought Leadership & Insights — asymmetric image-led feature */}
-      <section className={`py-24 sm:py-32 px-6 lg:px-12 ${isLight ? 'bg-ls-white' : 'bg-ls-navy-dark'}`}>
-        <div className="max-w-7xl mx-auto w-full">
-          <div className={`border-b pb-6 mb-10 ${isLight ? 'border-ls-navy/10' : 'border-white/10'}`}>
-            <h2 className={`font-display text-3xl md:text-5xl font-bold tracking-tight leading-[1.05] ${isLight ? 'text-ls-navy' : 'text-ls-white'}`}>
-              Evidence Before Assertion
-            </h2>
-          </div>
-
-          <div className={`grid lg:grid-cols-5 overflow-hidden rounded-2xl border transition-all duration-300 ease-in-out ${isLight ? 'border-ls-navy/10 bg-ls-white' : 'border-white/10 bg-ls-navy/60'}`}
-            aria-label="Featured Article: What Is an AI-Native Organization?"
-          >
-            <div className="lg:col-span-2 relative aspect-[16/10] lg:aspect-auto lg:min-h-[22rem] overflow-hidden bg-slate-950">
+          <article className="ph-featured-grid">
+            <div className="ph-featured-media">
               <img
-                src="/assets/images/pharos_canonical_architecture_1793817675241.avif"
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover object-center rounded-none"
+                src={PHAROS_FEATURED_ARTICLE.image.src}
+                alt={PHAROS_FEATURED_ARTICLE.image.alt}
+                loading="lazy"
+                decoding="async"
               />
+              <span className="ph-tag">Lead essay</span>
             </div>
 
-            <div className="lg:col-span-3 p-8 sm:p-12 flex flex-col justify-center">
-              <span className="w-8 h-8 rounded-md flex items-center justify-center text-xs font-semibold uppercase tracking-widest bg-ls-red/10 text-ls-red">
-                RESEARCH
-              </span>
-
-              <h3 className={`text-xl sm:text-2xl font-bold font-display mt-5 ${isLight ? 'text-ls-navy' : 'text-ls-white'}`}>
-                What Is an AI-Native Organization?
-              </h3>
-              <p className={`text-base leading-relaxed mt-3 ${secondaryText}`}>
-                Defining the organizational design principles that distinguish AI-native
-                enterprises from traditional companies simply adding AI features.
-                From agentic workflow governance to human-in-the-loop decision frameworks,
-                Pharos examines what it truly means to operate natively with autonomous
-                agents at scale.
+            <div className="ph-featured-body">
+              <p className="ph-meta">
+                <span>{PHAROS_FEATURED_ARTICLE.category}</span>
+                <span aria-hidden="true">/</span>
+                <span>{PHAROS_FEATURED_ARTICLE.date}</span>
+                <span aria-hidden="true">/</span>
+                <span>{PHAROS_FEATURED_ARTICLE.readTime}</span>
               </p>
 
-              <div className={`mt-8 pt-6 border-t ${isLight ? 'border-ls-navy/10' : 'border-white/10'}`}>
-                <Link
-                  to="/insights"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full font-bold text-xs tracking-widest bg-ls-red hover:bg-ls-red-ink text-ls-white transition-all cursor-pointer active:scale-[0.98]"
-                >
-                  <span>Read the Article →</span>
-                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
+              <h3 className="ph-featured-title">{PHAROS_FEATURED_ARTICLE.title}</h3>
+              <p className="ph-featured-excerpt">{PHAROS_FEATURED_ARTICLE.excerpt}</p>
+
+              <Link className="ph-link" to={PHAROS_FEATURED_ARTICLE.href}>
+                <span>Read the analysis</span>
+                <ArrowRight aria-hidden="true" />
+              </Link>
             </div>
+          </article>
+        </div>
+      </section>
+
+      {/* ── 03 · Knowledge library ────────────────────────────────────── */}
+      <section id="library" className="ph-band ph-band--alt" aria-labelledby="pharos-library-title">
+        <div className="ph-wrap">
+          <header className="ph-head ph-head--split">
+            <div>
+              <p className="ph-kicker">Knowledge library</p>
+              <h2 id="pharos-library-title" className="ph-title">
+                Four ways into the work
+              </h2>
+            </div>
+            <p className="ph-head-lead">
+              Pharos publishes across four distinct formats, each built for a different
+              kind of decision — from a first read to a board-level briefing.
+            </p>
+          </header>
+
+          <div className="ph-library-grid">
+            {PHAROS_LIBRARY.map((category) => (
+              <article className="ph-library-card" key={category.id}>
+                <div className="ph-library-top">
+                  <span className="ph-index">{category.index}</span>
+                  <span className="ph-library-formats">{category.formats.join(' · ')}</span>
+                </div>
+                <h3 className="ph-library-title">{category.title}</h3>
+                <p className="ph-library-body">{category.description}</p>
+                <Link className="ph-link ph-link--small" to={category.href}>
+                  <span>{category.cta}</span>
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section — calm closing note */}
-      <section className={`py-24 sm:py-32 px-6 lg:px-12 max-w-7xl mx-auto w-full border-t ${isLight ? 'bg-ls-grey-light border-ls-navy/10' : 'bg-ls-navy-dark border-white/10'}`}>
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className={`font-display text-3xl md:text-5xl font-bold tracking-tight leading-[1.05] ${isLight ? 'text-ls-navy' : 'text-ls-white'}`}>
-            Shape the Future of Governed AI
-          </h2>
+      {/* ── 04 · HAOMTGV framework ────────────────────────────────────── */}
+      <section id="haomtgv-framework" className="ph-band ph-band--navy ph-haomtgv" aria-labelledby="pharos-haomtgv-title">
+        <div className="ph-wrap">
+          <div className="ph-haomtgv-grid">
+            <div className="ph-haomtgv-copy">
+              <p className="ph-kicker ph-kicker--on-dark">Original framework</p>
+              <h2 id="pharos-haomtgv-title" className="ph-title">
+                The architecture beneath the argument
+              </h2>
+              <p className="ph-haomtgv-lead">
+                HAOMTGV is LightSpeed&rsquo;s documented operating architecture for
+                intelligent organizations — seven dimensions that connect human
+                authority to measured value.
+              </p>
+              <p className="ph-haomtgv-body">
+                It is the structure we use to design and govern agentic operations,
+                and the reference point for every framework Pharos publishes.
+              </p>
+              <div className="ph-haomtgv-foot">
+                <Link className="ph-link ph-link--on-dark" to="/haomtgv">
+                  <span>Explore HAOMTGV</span>
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+                <span className="ph-status ph-status--documented">Documented framework</span>
+              </div>
+            </div>
 
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              to="/pharos/partner"
-              className="w-full sm:w-auto rounded-full px-8 py-3.5 font-bold text-xs tracking-widest bg-ls-red hover:bg-ls-red-ink text-ls-white transition-all cursor-pointer active:scale-[0.98]"
-            >
-              Partner with Pharos
+            <figure className="ph-haomtgv-art">
+              <img
+                src={frameworkPillars}
+                alt="Seven pillars representing the HAOMTGV operating dimensions"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+
+          <ol className="ph-dimensions">
+            {HAOMTGV_DIMENSIONS.map((dimension) => (
+              <li key={dimension.letter}>
+                <span className="ph-dimension-letter" aria-hidden="true">
+                  {dimension.letter}
+                </span>
+                <span className="ph-dimension-name">{dimension.name}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ── 05 · Original frameworks ─────────────────────────────────── */}
+      <section id="frameworks" className="ph-band ph-band--theme" aria-labelledby="pharos-frameworks-title">
+        <div className="ph-wrap">
+          <header className="ph-head ph-head--split">
+            <div>
+              <p className="ph-kicker">Original frameworks</p>
+              <h2 id="pharos-frameworks-title" className="ph-title">
+                Frameworks built from practice
+              </h2>
+            </div>
+            <p className="ph-head-lead">
+              LightSpeed&rsquo;s frameworks translate operating experience into structures
+              other organizations can apply. Published work is linked; forthcoming work
+              is labelled.
+            </p>
+          </header>
+
+          <ol className="ph-framework-list">
+            {PHAROS_FRAMEWORKS.map((framework, position) => (
+              <li className="ph-framework-row" key={framework.id}>
+                <div className="ph-framework-main">
+                  <span className="ph-index">{String(position + 1).padStart(2, '0')}</span>
+                  <div>
+                    <p className="ph-framework-category">{framework.category}</p>
+                    <h3 className="ph-framework-name">{framework.name}</h3>
+                    <p className="ph-framework-desc">{framework.description}</p>
+                  </div>
+                </div>
+
+                <dl className="ph-framework-facts">
+                  <div>
+                    <dt>For</dt>
+                    <dd>{framework.audience}</dd>
+                  </div>
+                  <div>
+                    <dt>Used for</dt>
+                    <dd>{framework.application}</dd>
+                  </div>
+                </dl>
+
+                <div className="ph-framework-action">
+                  {framework.status === 'available' && framework.href ? (
+                    <Link className="ph-link ph-link--small" to={framework.href}>
+                      <span>{framework.cta ?? 'Explore framework'}</span>
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                  ) : (
+                    <span className="ph-status ph-status--forthcoming">Forthcoming</span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <p className="ph-pipeline">
+            Also in development: {PHAROS_FRAMEWORK_PIPELINE.join(' · ')}.
+          </p>
+        </div>
+      </section>
+
+      {/* ── 06 · Research & whitepapers ──────────────────────────────── */}
+      <section id="research" className="ph-band ph-band--alt" aria-labelledby="pharos-research-title">
+        <div className="ph-wrap">
+          <header className="ph-head ph-head--split">
+            <div>
+              <p className="ph-kicker">Research &amp; whitepapers</p>
+              <h2 id="pharos-research-title" className="ph-title">
+                Long-form work, in preparation
+              </h2>
+            </div>
+            <p className="ph-head-lead">
+              Three publications are currently in development. Covers shown here are
+              placeholders; nothing is available to download until publication.
+            </p>
+          </header>
+
+          <div className="ph-publications">
+            {PHAROS_PUBLICATIONS.map((publication) => (
+              <article className="ph-publication" key={publication.id}>
+                <div className="ph-publication-cover">
+                  <PharosImage
+                    slot={publication.slot}
+                    ratio={publication.ratio}
+                    subject={publication.subject}
+                    tone={isLight ? 'light' : 'dark'}
+                    label="Forthcoming cover"
+                  />
+                  <span className="ph-status ph-status--forthcoming ph-status--cover">
+                    {publication.status}
+                  </span>
+                </div>
+
+                <p className="ph-meta">
+                  <span>{publication.category}</span>
+                  <span aria-hidden="true">/</span>
+                  <span>{publication.format}</span>
+                </p>
+                <h3 className="ph-publication-title">{publication.title}</h3>
+                <p className="ph-publication-summary">{publication.summary}</p>
+                <p className="ph-publication-note">Not yet published</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 07 · Latest articles ─────────────────────────────────────── */}
+      <section id="latest" className="ph-band ph-band--theme" aria-labelledby="pharos-latest-title">
+        <div className="ph-wrap">
+          <header className="ph-head ph-head--split">
+            <div>
+              <p className="ph-kicker">Latest articles</p>
+              <h2 id="pharos-latest-title" className="ph-title">
+                Published analysis
+              </h2>
+            </div>
+            <p className="ph-head-lead">
+              Four recent pieces from the Pharos desk, each grounded in first-party
+              operating experience and published in the research library.
+            </p>
+          </header>
+
+          <ol className="ph-article-index">
+            {ARTICLE_INDEX.map((article, position) => (
+              <li key={article.id}>
+                <Link className="ph-article-row" to={article.href}>
+                  <span className="ph-index">{String(position + 1).padStart(2, '0')}</span>
+
+                  <span className="ph-article-main">
+                    <span className="ph-article-meta">
+                      {article.category}
+                      <span aria-hidden="true"> · </span>
+                      {article.date}
+                      <span aria-hidden="true"> · </span>
+                      {article.readTime}
+                      {position === 0 && (
+                        <span className="ph-tag ph-tag--inline">Lead essay</span>
+                      )}
+                    </span>
+                    <span className="ph-article-title">{article.title}</span>
+                  </span>
+
+                  <span className="ph-article-excerpt">{article.excerpt}</span>
+                  <ArrowUpRight className="ph-article-arrow" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+
+          <div className="ph-section-foot">
+            <Link className="ph-link" to="/insights">
+              <span>Browse the full research library</span>
+              <ArrowRight aria-hidden="true" />
             </Link>
+          </div>
+        </div>
+      </section>
 
-            <Link
-              to="/insights"
-              className={`w-full sm:w-auto rounded-full px-8 py-3.5 font-bold text-xs tracking-widest bg-transparent border transition-all cursor-pointer active:scale-[0.98] ${isLight ? 'border-ls-navy/25 text-ls-navy hover:bg-ls-navy/5' : 'border-white/25 text-ls-white hover:bg-white/10'}`}
+      {/* ── 08 · Topic explorer ──────────────────────────────────────── */}
+      <section id="topics" className="ph-band ph-band--alt" aria-labelledby="pharos-topics-title">
+        <div className="ph-wrap">
+          <header className="ph-head ph-head--split">
+            <div>
+              <p className="ph-kicker">Topic explorer</p>
+              <h2 id="pharos-topics-title" className="ph-title">
+                Follow a theme
+              </h2>
+            </div>
+            <p className="ph-head-lead">
+              Ten subjects frame the current research agenda. Each link opens the
+              library so you can read across the full body of work.
+            </p>
+          </header>
+
+          <ul className="ph-topics">
+            {PHAROS_ALL_TOPICS.map((topic, position) => (
+              <li key={topic.label}>
+                <Link to={topic.href} className="ph-topic">
+                  <span className="ph-index">{String(position + 1).padStart(2, '0')}</span>
+                  <span className="ph-topic-label">{topic.label}</span>
+                  <ArrowUpRight className="ph-topic-arrow" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── 09 · The Pharos perspective ──────────────────────────────── */}
+      <section id="perspective" className="ph-band ph-band--navy ph-perspective" aria-labelledby="pharos-perspective-title">
+        <div className="ph-wrap">
+          <header className="ph-head ph-head--split ph-head--on-dark">
+            <div>
+              <p className="ph-kicker ph-kicker--on-dark">Point of view</p>
+              <h2 id="pharos-perspective-title" className="ph-title">
+                The Pharos perspective
+              </h2>
+            </div>
+            <p className="ph-head-lead">
+              Three disciplines shape everything we publish — and every decision we
+              hope to inform.
+            </p>
+          </header>
+
+          <ol className="ph-perspective-grid">
+            {PHAROS_PERSPECTIVE_PILLARS.map((pillar) => (
+              <li key={pillar.index} className="ph-perspective-item">
+                <span className="ph-perspective-index">{pillar.index}</span>
+                <h3 className="ph-perspective-title">{pillar.title}</h3>
+                <p className="ph-perspective-body">{pillar.body}</p>
+              </li>
+            ))}
+          </ol>
+
+          <p className="ph-perspective-statement">
+            Explore widely. Interpret carefully. Anticipate deliberately.
+          </p>
+        </div>
+      </section>
+
+      {/* ── 10 · Closing invitation ──────────────────────────────────── */}
+      <section id="briefing" className="ph-closing" aria-labelledby="pharos-closing-title">
+        <div className="ph-closing-media" aria-hidden="true">
+          <img src={closingHorizon} alt="" loading="lazy" decoding="async" />
+        </div>
+
+        <div className="ph-wrap ph-closing-inner">
+          <p className="ph-kicker ph-kicker--on-dark">Continue the conversation</p>
+          <h2 id="pharos-closing-title" className="ph-closing-title">
+            Read with intent.<br />
+            Decide with evidence.
+          </h2>
+          <p className="ph-closing-lead">
+            Pharos works with leaders, institutions and investors who need more than
+            commentary: original research, practical frameworks and a perspective they
+            can act on.
+          </p>
+          <div className="ph-actions">
+            <button
+              type="button"
+              className="ph-btn ph-btn--red"
+              onClick={() => onRequestBriefing?.('Pharos research briefing')}
             >
-              Subscribe to Insights
+              <span>Request a briefing</span>
+              <ArrowRight aria-hidden="true" />
+            </button>
+            <Link className="ph-btn ph-btn--ghost" to="/insights">
+              <span>Read the research</span>
+              <ArrowRight aria-hidden="true" />
             </Link>
           </div>
         </div>

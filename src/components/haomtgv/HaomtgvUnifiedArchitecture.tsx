@@ -47,9 +47,9 @@ export const ARCHITECTURE_DIMENSIONS: ArchitectureDimension[] = [
   {
     id: 'human',
     letter: 'H',
-    title: 'Human Authority',
+    title: 'Human',
     role: 'Sovereign Intent & Final Decision Authority',
-    tagline: 'Agents execute; people approve. Accountability stays with people.',
+    tagline: 'AI executes the work; Humans approve and own decisions',
     corePrinciple:
       'Human intent sets operating boundaries, ethical baselines, and capital allocations. Agents propose; human directors decide what ships.',
     executiveSummary:
@@ -91,7 +91,7 @@ export const ARCHITECTURE_DIMENSIONS: ArchitectureDimension[] = [
     letter: 'A',
     title: 'Agents',
     role: 'Bounded Operational Execution',
-    tagline: 'Specialized roles scale from one to N+ agents under strict contracts.',
+    tagline: 'Specialized AI agent roles scale from one to N+ agents under strict contracts.',
     corePrinciple:
       'Agents operate as deterministic, role-specialized units with explicit system prompts, tool permissions, and risk tiers. General-purpose, unbounded chatbots are strictly barred.',
     executiveSummary:
@@ -133,7 +133,7 @@ export const ARCHITECTURE_DIMENSIONS: ArchitectureDimension[] = [
     letter: 'O',
     title: 'Orchestration',
     role: 'Deterministic Workflow Routing',
-    tagline: 'MessageBus task routing is proven in-house. Deterministic DAG orchestration is an approved enterprise architecture.',
+    tagline: 'orchestration governs the routine of tasks, data, and decisions across all participating entities.',
     corePrinciple:
       'Workflows execute through state machines and deterministic event brokers. Spontaneous agent-to-agent chatter is replaced with structured, auditable message routing.',
     executiveSummary:
@@ -175,7 +175,7 @@ export const ARCHITECTURE_DIMENSIONS: ArchitectureDimension[] = [
     letter: 'M',
     title: 'Persistent Memory',
     role: 'Contextual Operational State',
-    tagline: 'Context survives across cycles so agents retrieve relevant information before acting.',
+    tagline: 'Agents retain past business context to make smarter daily decisions.',
     corePrinciple:
       'Agents never operate from a blank slate. Structured vector embeddings, organizational entity registers, and episodic audit ledgers maintain long-term institutional continuity.',
     executiveSummary:
@@ -215,9 +215,9 @@ export const ARCHITECTURE_DIMENSIONS: ArchitectureDimension[] = [
   {
     id: 'tools',
     letter: 'T',
-    title: 'Sandboxed Tools',
+    title: 'Tools',
     role: 'Controlled Real-World Interfaces',
-    tagline: 'Isolated execution boundaries and scoped API access control external actions.',
+    tagline: 'The sole mechanism through which agents translate neural intentions into real-world software actions',
     corePrinciple:
       'Tools represent the sole mechanism through which agents touch operational systems. Every invocation occurs within isolated execution boundaries with least-privilege credentials.',
     executiveSummary:
@@ -257,7 +257,7 @@ export const ARCHITECTURE_DIMENSIONS: ArchitectureDimension[] = [
   {
     id: 'governance',
     letter: 'G',
-    title: 'Transverse Governance',
+    title: 'Governance',
     role: 'Continuous System-Wide Control',
     tagline: 'Five-tier approvals and cryptographic audit records apply across every dimension.',
     corePrinciple:
@@ -299,7 +299,7 @@ export const ARCHITECTURE_DIMENSIONS: ArchitectureDimension[] = [
   {
     id: 'value',
     letter: 'V',
-    title: 'Measured Value',
+    title: 'Value',
     role: 'Business Outcomes & Strategy Feedback',
     tagline: 'The system measures business outcomes and feeds them into strategy.',
     corePrinciple:
