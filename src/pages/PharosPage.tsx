@@ -40,17 +40,10 @@ const HERO_INDEX = [
 /**
  * Pharos — the research and thought-leadership practice of LightSpeed Holdings.
  *
- * Ten editorial movements:
- *  1. Hero — positioning statement
- *  2. Featured research — the lead essay
- *  3. Knowledge library — four publication formats
- *  4. HAOMTGV — the documented operating architecture
- *  5. Original frameworks — published and forthcoming work
- *  6. Research & whitepapers — three clearly-labelled forthcoming titles
- *  7. Latest articles — the four published analyses
- *  8. Topic explorer — ten themes
- *  9. The Pharos perspective — explore / interpret / anticipate
- * 10. Closing invitation
+ * Pharos is LightSpeed's in-house thought-leadership team. We turn engineering
+ * into public intellectual work: publishing evidence-led research that connects
+ * to how we build AI-native companies — and how we think about the future of AI
+ * governance, economics, and deployment in African contexts.
  *
  * Article destinations live in the existing /insights library; nothing here
  * invents a publication, download or route. Proposed material is labelled
@@ -116,7 +109,52 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
         </div>
       </section>
 
-      {/* ── 02 · Featured research ────────────────────────────────────── */}
+      {/* ── 02 · Pharos introduction and mandate ───────────────────────────── */}
+      <section className="ph-band ph-band--alt" aria-labelledby="pharos-mandate-title">
+        <div className="ph-wrap">
+          <header className="ph-head ph-head--split">
+            <div>
+              <p className="ph-kicker">Research for the Age of Intelligent Organizations</p>
+              <h2 id="pharos-mandate-title" className="ph-title">
+                Research for the Age of Intelligent Organizations
+              </h2>
+            </div>
+            <p className="ph-head-lead">
+              Pharos examines the strategic, operational, economic and governance
+              implications of agentic AI for organizations, economies and institutions.
+            </p>
+          </header>
+
+          <div className="ph-principles">
+            <div className="ph-principle">
+              <span className="ph-principle-number">1</span>
+              <h3>Explore</h3>
+              <p>
+                Examine emerging technologies, operating models and economic shifts,
+                separating signal from noise.
+              </p>
+            </div>
+            <div className="ph-principle">
+              <span className="ph-principle-number">2</span>
+              <h3>Interpret</h3>
+              <p>
+                Translate evidence and research into meaningful strategic perspectives
+                on what is happening and why it matters.
+              </p>
+            </div>
+            <div className="ph-principle">
+              <span className="ph-principle-number">3</span>
+              <h3>Anticipate</h3>
+              <p>
+                Identify opportunities, challenges and what comes next — then turn
+                that understanding into decisions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 03 · Featured research ────────────────────────────────────── */}
       <section id="featured-research" className="ph-band ph-band--theme ph-featured" aria-labelledby="pharos-featured-title">
         <div className="ph-wrap">
           <header className="ph-head ph-head--split">
@@ -199,6 +237,55 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
         </div>
       </section>
 
+      {/* ── 04 · Research-to-practice connection ───────────────────────────── */}
+      <section id="research-to-practice" className="ph-band ph-band--alt" aria-labelledby="pharos-research-practice-title">
+        <div className="ph-wrap">
+          <header className="ph-head ph-head--split">
+            <div>
+              <p className="ph-kicker">Research Informs Practice</p>
+              <h2 id="pharos-research-practice-title" className="ph-title">
+                How Pharos Research Informs LightSpeed's Delivery
+              </h2>
+            </div>
+            <p className="ph-head-lead">
+              Pharos' evidence-led publications, field observations, and framework
+              development directly shape LightSpeed's capabilities, engagement
+              pathways, and governance approach. Conversely, delivery experience
+              and client challenges guide the Pharos research agenda, ensuring
+              that published work addresses real-world problems — not abstract
+              scenarios.
+            </p>
+          </header>
+
+          <div className="ph-practice-connections">
+            <div className="ph-connection">
+              <h3>Strategy & Architecture</h3>
+              <p>
+                Research on African AI economics, model sovereignty, and resource-constrained
+                deployment informs our Data Architecture and Infrastructure capability,
+                ensuring solutions are built for local realities from day one.
+              </p>
+            </div>
+            <div className="ph-connection">
+              <h3>Governance & Assurance</h3>
+              <p>
+                Policy research on SADC frameworks and the five-tier approval matrix
+                directly shapes our AI Governance and Assurance delivery, providing
+                clients with a proven, transparent governance model.
+              </p>
+            </div>
+            <div className="ph-connection">
+              <h3>Venture Building</h3>
+              <p>
+                Field observations from agentic workflow deployments feed into Pharos'
+                venture creation methodology, ensuring that company-building practice
+                is grounded in operational reality rather than theoretical speculation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── 04 · HAOMTGV framework ────────────────────────────────────── */}
       <section id="haomtgv-framework" className="ph-band ph-band--navy ph-haomtgv" aria-labelledby="pharos-haomtgv-title">
         <div className="ph-wrap">
@@ -226,14 +313,12 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
               </div>
             </div>
 
-            <figure className="ph-haomtgv-art">
-              <img
-                src={frameworkPillars}
-                alt="Seven pillars representing the HAOMTGV operating dimensions"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
+<img
+              src={frameworkPillars}
+              alt="Seven pillars representing the HAOMTGV operating dimensions"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
 
           <ol className="ph-dimensions">
@@ -472,7 +557,12 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
       {/* ── 10 · Closing invitation ──────────────────────────────────── */}
       <section id="briefing" className="ph-closing" aria-labelledby="pharos-closing-title">
         <div className="ph-closing-media" aria-hidden="true">
-          <img src={closingHorizon} alt="" loading="lazy" decoding="async" />
+<img
+              src={closingHorizon}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
         </div>
 
         <div className="ph-wrap ph-closing-inner">

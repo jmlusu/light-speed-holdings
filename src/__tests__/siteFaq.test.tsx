@@ -8,8 +8,8 @@ import { FaqSection } from '../components/site/FaqSection';
 /**
  * Footer → FAQ contract: the footer's single FAQ link must reach the FAQ surface.
  * It targets the dedicated /faq page (the prototype IA promoted FAQ out of the
- * home-page anchor into its own route); the home page still mounts FaqSection with
- * id="faq" for direct anchor links.
+ * home-page anchor into its own route); the redesigned home page no longer mounts
+ * FaqSection — FAQ is reached through the /faq route, not a home-page anchor.
  */
 
 describe('footer FAQ contract', () => {
@@ -37,8 +37,11 @@ describe('footer FAQ contract', () => {
     expect(section?.className).toContain('scroll-mt-28');
   });
 
-  it('HomePage mounts FaqSection with id="faq" (footer link resolves on home)', () => {
+  it('HomePage does not mount FaqSection — the footer link resolves via the /faq route', () => {
+    // The homepage was redesigned into three strategic sections
+    // (Hero → Journey → ClosingCTA). FAQ lives on the dedicated /faq route
+    // (asserted above), so the home page must not re-mount the section.
     const home = readFileSync('src/pages/HomePage.tsx', 'utf8');
-    expect(home).toMatch(/<FaqSection[^>]*\bid="faq"/);
+    expect(home).not.toMatch(/<FaqSection/);
   });
 });

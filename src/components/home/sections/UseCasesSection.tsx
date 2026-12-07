@@ -1,7 +1,14 @@
 ﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { ImagePlaceholder } from './ImagePlaceholder';
+import aiCompanyBuilderImage from '../../../assets/images/usecase_ai_company_builder.webp';
+import intelligentBusinessOperationsImage from '../../../assets/images/usecase_intelligent_business_operations.webp';
+import aiStrategyTransformationImage from '../../../assets/images/usecase_ai_strategy_transformation.webp';
+import aiAgentsWorkflowsImage from '../../../assets/images/usecase_ai_agents_workflows.webp';
+import dataDecisionIntelligenceImage from '../../../assets/images/usecase_data_decision_intelligence.webp';
+import agenticOrganizationImage from '../../../assets/images/pharos_agentic_organization?url';
+import aiNativeCompanyImage from '../../../assets/images/pharos_ai_native_company.webp';
+import aiTransformationImage from '../../../assets/images/pharos_ai_transformation.webp';
 
 interface UseCasesSectionProps {
   theme: 'light' | 'dark';
@@ -14,9 +21,11 @@ interface SupportingUseCase {
   headline: string;
   description: string;
   applications: string[];
-  imageLabel: string;
-  imageDescription: string;
   imageRatio: string;
+  image: {
+    src: string;
+    alt: string;
+  };
 }
 
 interface ArticlePreview {
@@ -24,9 +33,11 @@ interface ArticlePreview {
   category: string;
   title: string;
   excerpt: string;
-  imageLabel: string;
-  imageDescription: string;
   featured?: boolean;
+  image: {
+    src: string;
+    alt: string;
+  };
 }
 
 const SUPPORTING_USE_CASES: SupportingUseCase[] = [
@@ -43,10 +54,11 @@ const SUPPORTING_USE_CASES: SupportingUseCase[] = [
       'Operational intelligence',
       'Business process optimization',
     ],
-    imageLabel: 'Intelligent Business Operations',
-    imageDescription:
-      'Intelligent business operations and connected workflows — coordinated systems, operational visibility, and automated execution across the business.',
     imageRatio: '4 / 5',
+    image: {
+      src: intelligentBusinessOperationsImage,
+      alt: 'Interconnected intelligent business processes and automated workflows.',
+    },
   },
   {
     id: 'ai-strategy-transformation',
@@ -61,10 +73,11 @@ const SUPPORTING_USE_CASES: SupportingUseCase[] = [
       'AI operating models',
       'Digital and organizational transformation',
     ],
-    imageLabel: 'AI Strategy & Transformation',
-    imageDescription:
-      'AI strategy and enterprise transformation — leadership direction translated into a practical, sequenced roadmap for organizational capability.',
     imageRatio: '4 / 5',
+    image: {
+      src: aiStrategyTransformationImage,
+      alt: 'Enterprise AI strategy and organizational transformation architecture.',
+    },
   },
   {
     id: 'ai-agents-workflows',
@@ -79,10 +92,11 @@ const SUPPORTING_USE_CASES: SupportingUseCase[] = [
       'Knowledge automation',
       'AI-powered research and analysis',
     ],
-    imageLabel: 'AI Agents & Intelligent Workflows',
-    imageDescription:
-      'Connected AI agents and intelligent workflows — specialized agents coordinating tasks, information, and decisions across business functions.',
     imageRatio: '4 / 5',
+    image: {
+      src: aiAgentsWorkflowsImage,
+      alt: 'Coordinated specialized AI agents operating through an orchestration network.',
+    },
   },
   {
     id: 'data-decision-intelligence',
@@ -97,10 +111,11 @@ const SUPPORTING_USE_CASES: SupportingUseCase[] = [
       'Analytics and reporting',
       'AI-supported decision intelligence',
     ],
-    imageLabel: 'Data & Decision Intelligence',
-    imageDescription:
-      'Data intelligence and decision systems — trusted data foundations and analytical insight supporting confident business decisions.',
     imageRatio: '4 / 5',
+    image: {
+      src: dataDecisionIntelligenceImage,
+      alt: 'Enterprise data architecture and AI-supported decision intelligence.',
+    },
   },
 ];
 
@@ -111,10 +126,11 @@ const ARTICLE_PREVIEWS: ArticlePreview[] = [
     title: 'Beyond Automation: The Rise of the Agentic Organization',
     excerpt:
       'Why the next evolution of enterprise AI is not simply about automating tasks, but redesigning how organizations coordinate intelligence, decisions, and execution.',
-    imageLabel: 'Featured Pharos Article',
-    imageDescription:
-      'Prominent editorial image area reserved for the Pharos featured article artwork — the rise of the agentic organization.',
     featured: true,
+    image: {
+      src: agenticOrganizationImage,
+      alt: 'Connected digital intelligence network representing the agentic organization.',
+    },
   },
   {
     id: 'building-the-ai-native-company',
@@ -122,9 +138,10 @@ const ARTICLE_PREVIEWS: ArticlePreview[] = [
     title: 'Building the AI-Native Company',
     excerpt:
       'What does it take to design an organization where human leadership, specialized AI agents, and intelligent operating systems work together?',
-    imageLabel: 'AI-Native Enterprise Architecture',
-    imageDescription:
-      'AI-native enterprise architecture — human leadership, specialized AI agents, and intelligent operating systems working as one organization.',
+    image: {
+      src: aiNativeCompanyImage,
+      alt: 'Architectural visualization of an AI-native enterprise.',
+    },
   },
   {
     id: 'from-ai-adoption-to-ai-transformation',
@@ -132,9 +149,10 @@ const ARTICLE_PREVIEWS: ArticlePreview[] = [
     title: 'From AI Adoption to AI Transformation',
     excerpt:
       'Moving beyond isolated AI tools requires a fundamental shift in operating models, organizational capabilities, and the way businesses create value.',
-    imageLabel: 'Enterprise AI Transformation',
-    imageDescription:
-      'Enterprise AI transformation — the shift from isolated AI tools to a redesigned operating model and new organizational capability.',
+    image: {
+      src: aiTransformationImage,
+      alt: 'Evolution from fragmented technology systems to integrated enterprise intelligence.',
+    },
   },
 ];
 
@@ -146,8 +164,6 @@ const ARTICLE_PREVIEWS: ArticlePreview[] = [
  * article previews. Uses existing homepage design tokens and conventions.
  */
 export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ theme }) => {
-  const tone = theme === 'light' ? 'light' : 'dark';
-
   return (
     <section
       id="use-cases"
@@ -173,13 +189,14 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ theme }) => {
         {/* B. Featured use case — AI Company Builder */}
         <article className="hp-usecases-flagship" aria-labelledby="hp-usecases-flagship-title">
           <div className="hp-usecases-flagship-media">
-            <ImagePlaceholder
-              ratio="16 / 10"
-              label="AI Company Builder — Intelligent Enterprise Architecture"
-              description="Human leadership, specialized AI agents, multiple intelligent departments, connected business workflows, agent orchestration, and a unified AI-native operating environment."
-              tone={tone}
-              className="hp-usecases-flagship-image"
-            />
+            <div className="hp-usecases-flagship-image" style={{ aspectRatio: '16 / 9' }}>
+              <img
+                src={aiCompanyBuilderImage}
+                alt="AI-native enterprise architecture connecting human leadership, intelligent departments, and specialized AI agents."
+                loading="eager"
+                decoding="async"
+              />
+            </div>
           </div>
 
           <div className="hp-usecases-flagship-body">
@@ -258,12 +275,14 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ theme }) => {
               aria-labelledby={`hp-usecase-${useCase.id}-title`}
             >
               <div className="hp-usecase-item-media">
-                <ImagePlaceholder
-                  ratio={useCase.imageRatio}
-                  label={useCase.imageLabel}
-                  description={useCase.imageDescription}
-                  tone={tone}
-                />
+                <div className="hp-usecase-item-image" style={{ aspectRatio: useCase.imageRatio }}>
+                  <img
+                    src={useCase.image.src}
+                    alt={useCase.image.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </div>
 
               <div className="hp-usecase-item-body">
@@ -319,12 +338,14 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({ theme }) => {
                 aria-labelledby={`hp-usecases-article-${article.id}-title`}
               >
                 <div className="hp-usecases-article-media">
-                  <ImagePlaceholder
-                    ratio={article.featured ? '16 / 10' : '4 / 3'}
-                    label={article.imageLabel}
-                    description={article.imageDescription}
-                    tone={tone}
-                  />
+                  <div className="hp-usecases-article-image" style={{ aspectRatio: '16 / 9' }}>
+                    <img
+                      src={article.image.src}
+                      alt={article.image.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
                 </div>
 
                 <div className="hp-usecases-article-body">

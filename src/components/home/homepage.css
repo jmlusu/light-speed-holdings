@@ -1065,6 +1065,81 @@
 }
 
 /* ==========================================================================
+   Who we are — operating pillars
+   ========================================================================== */
+.home-page .hp-pillars-section {
+  margin: 48px 0;
+}
+
+.home-page .hp-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .home-page .hp-pillars-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+
+.home-page .hp-pillar {
+  padding: 24px 0 0;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px 16px;
+}
+
+.home-page .hp-pillar-number {
+  grid-row: span 2;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--hp-navy);
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .home-page .hp-pillar-number {
+    font-size: 40px;
+    justify-self: flex-start;
+  }
+}
+
+.home-page .hp-pillar-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+@media (min-width) {
+  .home-page .hp-pillar-title {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+  }
+}
+
+.home-page .hp-pillar-body {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--hp-grey-dark);
+}
+
+.home-page .hp-geographic {
+  margin: 48px 0;
+}
+
+.home-page .hp-geo-reference {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hp-grey-dark);
+}
+
+/* ==========================================================================
    Values
    ========================================================================== */
 .home-page .hp-values-head {
@@ -1846,6 +1921,53 @@ grid-column: span 8;
 
 .home-page .hp-placeholder.hp-placeholder--light .hp-placeholder-desc {
   color: var(--hp-grey-dark);
+}
+
+/* Approved editorial imagery frames — the generated artwork replaces the
+   placeholder plates. The frame reserves the artwork's aspect ratio (set inline
+   per slot) so the image cannot shift layout while loading; the image fills the
+   frame (object-fit: cover, no filters) and the flagship reserves the original
+   16:9 composition. No placeholder copy is rendered for approved assets. */
+.home-page .hp-usecases-flagship-image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--hp-navy);
+}
+
+.home-page .hp-usecases-flagship-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-page .hp-usecase-item-image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--hp-navy);
+}
+
+.home-page .hp-usecase-item-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-page .hp-usecases-article-image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--hp-navy);
+}
+
+.home-page .hp-usecases-article-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ==========================================================================

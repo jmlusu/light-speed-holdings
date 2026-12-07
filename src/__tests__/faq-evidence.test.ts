@@ -100,7 +100,7 @@ describe('every FAQ entry carries evidence', () => {
     }
 
     expect(problems, problems.join('; ')).toEqual([]);
-    expect(faqs).toHaveLength(6);
+    expect(faqs).toHaveLength(28);
   });
 });
 
