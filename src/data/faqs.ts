@@ -119,6 +119,7 @@ export const faqs: readonly Faq[] = [
         status: 'verified',
       },
     ],
+  },
     // --- faq-01: What is LightSpeed Holdings? ---
     {
       id: 'what-is-lightspeed',
