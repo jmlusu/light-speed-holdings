@@ -129,7 +129,7 @@ export const faqs: readonly Faq[] = [
         'LightSpeed Holdings Limited is an AI-native company builder and operating company based in Lilongwe, Malawi. We design, build, and govern AI-native businesses, intelligent workflows, and agentic systems for organisations across Africa and beyond. Our tagline: ASPIRE. ACT. ACHIEVE. Our positioning: The AI-native company builder for Africa.',
       evidence: [
         { source: 'docs/client-facing/USE-CASE-CATALOG.md#AI-native company builder headquartered in Lilongwe, Malawi', status: 'verified' },
-        { source: 'src/data/siteContent.ts#tagline: ASPIRE. ACT. ACHIEVE.', status: 'verified' },
+        { source: 'src/data/siteContent.ts#tagline', status: 'verified' },
         { source: 'src/data/siteContent.ts#in Malawi, across Africa and beyond.', status: 'verified' },
       ],
     },
