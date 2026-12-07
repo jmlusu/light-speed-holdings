@@ -97,12 +97,12 @@ describe('Pharos — Insights section', () => {
     expect(screen.getByRole('region', { name: /understanding the forces/i })).toHaveAttribute('data-theme', 'light');
   });
 
-  it('is mounted directly on the homepage, outside the shared reveal wrapper', () => {
-    // The section is taller than a viewport, so the motion system's fixed 0.18
-    // intersection threshold can never be met and would leave it invisible.
+  it('is no longer mounted on the homepage (three-section redesign)', () => {
+    // The homepage was redesigned into three strategic sections
+    // (Hero → Journey → ClosingCTA); PharosInsightsSection remains a valid,
+    // independently-tested component but is not part of that composition.
     const home = readFileSync('src/pages/HomePage.tsx', 'utf8');
-    expect(home).toContain('<PharosInsightsSection theme={theme} />');
-    expect(home).not.toContain('<Reveal><PharosInsightsSection');
+    expect(home).not.toContain('<PharosInsightsSection');
   });
 
   it('does not disturb the separate eight-format InsightsSection used by tests', () => {

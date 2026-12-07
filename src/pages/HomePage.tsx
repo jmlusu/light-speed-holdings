@@ -1,18 +1,11 @@
 import React from 'react';
-import { FaqSection } from '../components/site/FaqSection';
 import { Hero } from '../components/home/sections/Hero';
-import { WhoWeAre } from '../components/home/sections/WhoWeAre';
-import { ThesisBand } from '../components/home/sections/ThesisBand';
-import { HowWeBuild } from '../components/home/sections/HowWeBuild';
-import { Framework } from '../components/home/sections/Framework';
-import { Values } from '../components/home/sections/Values';
-import { Governance } from '../components/home/sections/Governance';
-
-import { UseCasesSection } from '../components/home/sections/UseCasesSection';
-import { PharosInsightsSection } from '../components/home/sections/PharosInsightsSection';
 import { ClosingCTA } from '../components/home/sections/ClosingCTA';
-import { Reveal } from '../motion';
+import { JourneySection } from '../components/home/JourneySection';
+import { HomepageScrollNav } from '../components/home/HomepageScrollNav';
+import { HomepageParallax } from '../components/home/HomepageParallax';
 import '../components/home/homepage.css';
+import '../components/home/homepage-redesign.css';
 
 interface HomePageProps {
   theme: 'light' | 'dark';
@@ -20,30 +13,30 @@ interface HomePageProps {
 }
 
 /**
- * Homepage ΓÇö Cinematic Editorial Intelligence.
+ * HomePage — three strategic sections in reading order:
  *
- * Fixed palette rhythm (navy ΓåÆ image ΓåÆ paper ΓåÆ navy ΓåÆ paper ΓåÆ navy ΓåÆ paper ΓåÆ
- * navy ΓåÆ paper ΓåÆ navy ΓåÆ paper ΓåÆ navy) so the page reads as one art-directed
- * sequence rather than a stack of interchangeable cards.
+ *   01 Introduction       → Hero (executive introduction)
+ *   02 The Journey        → JourneySection (cinematic carousel + five destinations)
+ *   03 Begin a Conversation → ClosingCTA (conversion frame)
+ *
+ * The outer <main id="main-content"> lives in SiteLayout; this page must not
+ * nest a second one. Section-aware navigation (HomepageScrollNav) and the
+ * subtle parallax controller (HomepageParallax) are page-level overlays that
+ * coordinate with — rather than compete against — the shared motion system.
  */
 export const HomePage: React.FC<HomePageProps> = ({ theme, onRequestBriefing }) => (
-  <div className="home-page">
-    <main id="main-content" className="relative z-10 w-full">
-      <Reveal variant="fade"><Hero theme={theme} onRequestBriefing={onRequestBriefing} /></Reveal>
-      <Reveal><WhoWeAre /></Reveal>
-      <Reveal><ThesisBand /></Reveal>
-      <Reveal><HowWeBuild /></Reveal>
-      <Reveal><Framework /></Reveal>
-      <Reveal><Values /></Reveal>
-      <Reveal><Governance /></Reveal>
-      {/* Use Cases and Pharos are full editorial sections (taller than a viewport).
-          The shared Reveal's 0.18 intersection threshold can never be reached by
-          a wrapper this tall, so they are mounted directly. */}
-      <UseCasesSection theme={theme} />
-      <PharosInsightsSection theme={theme} />
-      <div className="home-faq"><Reveal><FaqSection theme={theme} id="faq" /></Reveal></div>
-      <Reveal><ClosingCTA /></Reveal>
-    </main>
+  <div className="home-page hpx-home" data-theme={theme}>
+    <HomepageParallax />
+    <HomepageScrollNav theme={theme} />
+
+    {/* ── 01 · Introduction ─────────────────────────────────────── */}
+    <Hero theme={theme} onRequestBriefing={onRequestBriefing} />
+
+    {/* ── 02 · The Journey ──────────────────────────────────────── */}
+    <JourneySection theme={theme} />
+
+    {/* ── 03 · Begin a Conversation ─────────────────────────────── */}
+    <ClosingCTA />
   </div>
 );
 

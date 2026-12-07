@@ -1,0 +1,677 @@
+/* ==========================================================================
+   Homepage redesign — "hpx-" namespace
+   Scoped to .hpx-home so nothing here can leak into other routes.
+   Loaded after homepage.css, which owns the shared .hp-* grammar and the
+   brand tokens (--hp-navy, --hp-red, --hp-cyan, --hp-grey-light, --hp-white,
+   --hp-grey-dark, --hp-grey-light-text). No new palette, Arial only.
+   ========================================================================== */
+
+.hpx-home {
+  --hpx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --hpx-ink: var(--hp-white);
+  --hpx-ink-soft: var(--hp-grey-light-text);
+  --hpx-rule: rgba(255, 255, 255, 0.16);
+}
+
+/* Deliberate light theme: the journey reads as a paper editorial spread. */
+.hpx-home[data-theme='light'] {
+  --hpx-ink: var(--hp-navy);
+  --hpx-ink-soft: var(--hp-grey-dark);
+  --hpx-rule: rgba(7, 10, 64, 0.14);
+}
+
+.hpx-wrap {
+  width: 100%;
+  max-width: var(--hp-max, 1340px);
+  margin-inline: auto;
+  padding-inline: var(--hp-pad, 22px);
+}
+
+.hpx-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--hp-cyan);
+}
+
+.hpx-kicker-line {
+  display: inline-block;
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.hpx-display {
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   01 · Hero refinements (entrance choreography + parallax host)
+   ========================================================================== */
+
+.hpx-home .hpx-parallax {
+  will-change: transform;
+}
+
+html.js-ready .hpx-home .hpx-hero-enter,
+html.js-ready .hpx-home .hpx-hero-line {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: hpx-hero-in 900ms var(--hpx-ease) forwards;
+}
+
+html.js-ready .hpx-home .hpx-hero-line:nth-child(1) { animation-delay: 120ms; }
+html.js-ready .hpx-home .hpx-hero-line:nth-child(2) { animation-delay: 240ms; }
+html.js-ready .hpx-home .hpx-hero-line:nth-child(3) { animation-delay: 360ms; }
+html.js-ready .hpx-home .hp-hero-eyebrow.hpx-hero-enter { animation-delay: 40ms; }
+html.js-ready .hpx-home .hp-hero-deck.hpx-hero-enter { animation-delay: 460ms; }
+html.js-ready .hpx-home .hpx-hero-philosophy.hpx-hero-enter { animation-delay: 560ms; }
+html.js-ready .hpx-home .hp-hero-ctas.hpx-hero-enter { animation-delay: 660ms; }
+html.js-ready .hpx-home .hp-hero-foot.hpx-hero-enter { animation-delay: 780ms; }
+
+@keyframes hpx-hero-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hpx-hero-philosophy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 26px;
+  padding-left: 18px;
+  border-left: 2px solid var(--hp-red);
+}
+
+.hpx-hero-philosophy .hp-hero-canonical {
+  margin-top: 0;
+}
+
+.hpx-hero-canonical-sub {
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  color: var(--hp-grey-light-text);
+}
+
+.hpx-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hpx-scroll-cue svg {
+  animation: hpx-cue-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes hpx-cue-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ==========================================================================
+   02 · Journey — cinematic overture + editorial destination index
+   ========================================================================== */
+
+.hpx-journey {
+  position: relative;
+  background: var(--hp-navy);
+  color: var(--hp-white);
+}
+
+.hpx-journey[data-theme='light'] {
+  background: var(--hp-grey-light);
+  color: var(--hp-navy);
+}
+
+.hpx-journey-overture {
+  position: relative;
+  overflow: hidden;
+}
+
+.hpx-journey-inner {
+  padding-block: clamp(64px, 9vw, 132px);
+}
+
+.hpx-journey-head {
+  display: grid;
+  gap: clamp(28px, 4vw, 64px);
+  grid-template-columns: 1fr;
+  align-items: end;
+  padding-bottom: clamp(36px, 5vw, 64px);
+  border-bottom: 1px solid var(--hpx-rule);
+}
+
+@media (min-width: 960px) {
+  .hpx-journey-head {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+
+.hpx-journey-heading .hpx-display {
+  margin-top: 20px;
+  color: var(--hpx-ink);
+}
+
+.hpx-journey-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hpx-journey-lead p {
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--hpx-ink-soft);
+}
+
+.hpx-journey-lead-note {
+  font-size: 0.875rem !important;
+  opacity: 0.82;
+}
+
+/* ---------- Destination index ---------- */
+
+.hpx-journey-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.hpx-destination {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 22px;
+  align-items: start;
+  padding-block: clamp(24px, 3vw, 38px);
+  border-bottom: 1px solid var(--hpx-rule);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 280ms var(--hpx-ease);
+}
+
+.hpx-destination:hover,
+.hpx-destination:focus-visible {
+  background: rgba(0, 191, 255, 0.05);
+}
+
+.hpx-destination-number {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--hp-cyan);
+  padding-top: 6px;
+}
+
+.hpx-destination-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hpx-destination-orientation {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--hpx-ink-soft);
+}
+
+.hpx-destination-title {
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  color: var(--hpx-ink);
+}
+
+.hpx-destination-description {
+  max-width: 56ch;
+  font-size: 0.9875rem;
+  line-height: 1.6;
+  color: var(--hpx-ink-soft);
+}
+
+.hpx-destination-action {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hp-cyan);
+}
+
+.hpx-destination-arrow {
+  width: 15px;
+  height: 15px;
+  transition: transform 280ms var(--hpx-ease);
+}
+
+.hpx-destination:hover .hpx-destination-arrow,
+.hpx-destination:focus-visible .hpx-destination-arrow {
+  transform: translate(3px, -3px);
+}
+
+@media (min-width: 900px) {
+  .hpx-destination {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0 34px;
+  }
+  .hpx-destination-action {
+    grid-column: 3;
+    margin-top: 0;
+  }
+}
+
+/* ==========================================================================
+   Cinematic carousel
+   ========================================================================== */
+
+.hpx-carousel {
+  position: relative;
+  background: var(--hp-navy);
+  outline: none;
+}
+
+.hpx-carousel:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--hp-cyan);
+}
+
+.hpx-carousel-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 82vh;
+  overflow: hidden;
+  background: var(--hp-navy);
+}
+
+.hpx-carousel-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 900ms var(--hpx-ease), visibility 0s linear 900ms;
+}
+
+.hpx-carousel-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 900ms var(--hpx-ease), visibility 0s;
+  z-index: 1;
+}
+
+.hpx-media {
+  position: absolute;
+  inset: 0;
+  /* Explicit height so the inline aspect-ratio on the placeholder wrapper
+     cannot collapse the media box inside a non-16:9 stage (e.g. the 4:5
+     mobile stage). With both dimensions definite, aspect-ratio is ignored. */
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hpx-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hpx-carousel-image {
+  transform: scale(1.02);
+  transition: transform 8s linear;
+}
+
+.hpx-carousel-slide.is-active .hpx-carousel-image {
+  transform: scale(1.06);
+}
+
+.hpx-carousel-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(7, 10, 64, 0.88) 0%, rgba(7, 10, 64, 0.28) 42%, rgba(7, 10, 64, 0.12) 70%),
+    linear-gradient(to right, rgba(7, 10, 64, 0.5), rgba(7, 10, 64, 0) 55%);
+}
+
+.hpx-carousel-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  /* Keep the caption clear of the chrome row (indicators + controls) that
+     shares the bottom edge, so the deck never collides with the indicators. */
+  padding: clamp(24px, 4vw, 56px);
+  padding-bottom: clamp(78px, 9vw, 118px);
+  color: var(--hp-white);
+  max-width: 720px;
+  pointer-events: none;
+}
+
+.hpx-carousel-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--hp-cyan);
+}
+
+.hpx-carousel-index {
+  color: var(--hp-red);
+}
+
+.hpx-carousel-rule {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.hpx-carousel-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 3.4vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.hpx-carousel-deck {
+  margin: 0;
+  font-size: clamp(0.9375rem, 1.3vw, 1.125rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 52ch;
+}
+
+/* ---------- Chrome: indicators + controls ---------- */
+
+.hpx-carousel-chrome {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(16px, 2.6vw, 34px) clamp(24px, 4vw, 56px);
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(7, 10, 64, 0.55), rgba(7, 10, 64, 0));
+}
+
+.hpx-carousel-chrome > * {
+  pointer-events: auto;
+}
+
+.hpx-carousel-indicators {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hpx-carousel-indicator {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 8px 4px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.45);
+  position: relative;
+  transition: color 240ms var(--hpx-ease);
+}
+
+.hpx-carousel-indicator::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  height: 2px;
+  background: var(--hp-cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--hpx-ease);
+}
+
+.hpx-carousel-indicator:hover,
+.hpx-carousel-indicator:focus-visible {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hpx-carousel-indicator.is-active {
+  color: var(--hp-white);
+}
+
+.hpx-carousel-indicator.is-active::after {
+  transform: scaleX(1);
+}
+
+.hpx-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hpx-carousel-counter {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.6);
+  margin-right: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hpx-carousel-control {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(7, 10, 64, 0.42);
+  color: var(--hp-white);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: border-color 240ms var(--hpx-ease), background-color 240ms var(--hpx-ease);
+}
+
+.hpx-carousel-control:hover,
+.hpx-carousel-control:focus-visible {
+  border-color: var(--hp-cyan);
+  background: rgba(7, 10, 64, 0.7);
+}
+
+/* ==========================================================================
+   Scroll navigation rail (01 / 02 / 03)
+   ========================================================================== */
+
+.hpx-scrollnav {
+  position: fixed;
+  top: 50%;
+  right: 22px;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .hpx-scrollnav {
+    display: block;
+  }
+}
+
+.hpx-scrollnav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hpx-scrollnav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px;
+  text-decoration: none;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hpx-ink-soft);
+  opacity: 0.6;
+  transition: opacity 260ms var(--hpx-ease), color 260ms var(--hpx-ease);
+}
+
+.hpx-scrollnav-link:hover,
+.hpx-scrollnav-link:focus-visible {
+  opacity: 1;
+  color: var(--hp-cyan);
+}
+
+.hpx-scrollnav-link.is-active {
+  opacity: 1;
+  color: var(--hp-cyan);
+}
+
+.hpx-scrollnav-number {
+  font-variant-numeric: tabular-nums;
+}
+
+.hpx-scrollnav-label {
+  display: none;
+}
+
+.hpx-scrollnav-link.is-active .hpx-scrollnav-label,
+.hpx-scrollnav-link:hover .hpx-scrollnav-label {
+  display: inline;
+}
+
+.hpx-scrollnav-tick {
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+  transition: width 260ms var(--hpx-ease);
+}
+
+.hpx-scrollnav-link.is-active .hpx-scrollnav-tick {
+  width: 34px;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Responsive — mobile first: readability, no overflow, carousel retained
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .hpx-carousel-stage {
+    aspect-ratio: 4 / 5;
+    max-height: 74vh;
+  }
+
+  .hpx-carousel-chrome {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .hpx-carousel-deck {
+    display: none;
+  }
+
+  .hpx-destination {
+    grid-template-columns: auto 1fr;
+  }
+
+  .hpx-journey-head {
+    padding-bottom: 30px;
+  }
+
+  /* No horizontal overflow on small screens. */
+  .hpx-home {
+    overflow-x: clip;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion — the whole redesign degrades to instant, static states
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready .hpx-home .hpx-hero-enter,
+  html.js-ready .hpx-home .hpx-hero-line {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .hpx-scroll-cue svg {
+    animation: none;
+  }
+
+  .hpx-carousel-slide,
+  .hpx-carousel-slide.is-active {
+    transition: none;
+  }
+
+  .hpx-carousel-image,
+  .hpx-carousel-slide.is-active .hpx-carousel-image {
+    transform: none;
+    transition: none;
+  }
+
+  .hpx-destination,
+  .hpx-destination-arrow,
+  .hpx-scrollnav-link,
+  .hpx-scrollnav-tick,
+  .hpx-carousel-indicator,
+  .hpx-carousel-indicator::after,
+  .hpx-carousel-control {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Focus visibility (keyboard path) — cyan ring on every interactive control
+   ========================================================================== */
+
+.hpx-home a:focus-visible,
+.hpx-home button:focus-visible {
+  outline: 2px solid var(--hp-cyan);
+  outline-offset: 3px;
+}

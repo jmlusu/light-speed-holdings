@@ -17,20 +17,19 @@ export const ClosingCTA: React.FC = () => (
     <div className="hp-wrap hp-closing-inner">
       <span className="hp-kicker hp-red">Aspire. Act. Achieve.</span>
       <h2 id="hp-closing-title" className="hp-h2">
-        Business Is Built, Not Predicted
+        Build What Comes Next.
       </h2>
       <p className="hp-body-lg">
-        Partner with LightSpeed Holdings Limited™ to design, govern, and scale your autonomous
-        enterprise operating model.
+        Bring us the ambition. We&apos;ll help build the intelligence and execution behind it.
       </p>
 
       <div className="hp-cta-row" style={{ marginTop: '36px' }}>
-        <Link to="/contact" className="hp-btn hp-btn-primary">
-          <span>Contact Us</span>
+        <Link to="/what-we-do" className="hp-btn hp-btn-primary">
+          <span>Explore What We Build</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
-        <Link to="/what-we-do" className="hp-btn hp-btn-ghost">
-          <span>Explore What We Do</span>
+        <Link to="/contact" className="hp-btn hp-btn-ghost">
+          <span>Start a Conversation</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
