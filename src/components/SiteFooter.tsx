@@ -338,7 +338,7 @@ const LegalFooterZone: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
 };
 
 /**
- * Back to Top button for footer - compact circular control
+ * Back to Top button with circular progress indicator for footer - compact circular control
  */
 const FooterBackToTop: React.FC<{
   theme: 'light' | 'dark';
@@ -347,12 +347,20 @@ const FooterBackToTop: React.FC<{
 }> = ({ theme, isVisible, scrollProgress }) => {
   const isLight = theme === 'light';
 
+  // Circular progress parameters (compact footer size)
+  const size = 36;
+  const strokeWidth = 3;
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const normalizedProgress = isVisible ? scrollProgress / 100 : 0;
+  const strokeDashoffset = circumference - normalizedProgress * circumference;
+
   return (
     <button
       type="button"
       aria-label="Back to top"
       title="Back to top"
-      onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })}
+      onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }) }
       className={`fixed bottom-6 left-1/2 -translate-x-1/2 ${
         isVisible
           ? 'opacity-100 translate-y-0 pointer-events-auto scale-100'
@@ -362,14 +370,45 @@ const FooterBackToTop: React.FC<{
           ? 'bg-white/95 border-slate-300 text-ls-navy hover:bg-ls-navy hover:text-white hover:border-ls-navy'
           : 'bg-[#070A40]/90 border-ls-cyan/40 text-white hover:border-ls-cyan hover:bg-[#0c125e]'
       }`}
-      style={{ width: 36, height: 36 }}
+      style={{ width: size, height: size }}
     >
+      {/* Circular Progress Track and Fill */}
       <svg
-        className="absolute inset-0 -rotate-90 pointer-events-none w-4.5 h-4.5 ${
+        className="absolute inset-0 -rotate-90 pointer-events-none w-full h-full"
+        width={size}
+        height={size}
+        viewBox="0 0 36 36"
+      >
+        {/* Background track circle */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke={isLight ? 'rgba(7, 10, 64, 0.1)' : 'rgba(255, 255, 255, 0.12)'}
+          strokeWidth={strokeWidth}
+        />
+        {/* Animated Progress circle */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke={isLight ? '#070A40' : '#00BFFF'}
+          strokeWidth={strokeWidth}
+          strokeDasharray={circumference}
+          strokeDashoffset={strokeDashoffset}
+          strokeLinecap="round"
+        />
+      </svg>
+
+      {/* Center Arrow Icon */}
+      <svg
+        className="absolute inset-0 -rotate-90 pointer-events-none w-4 h-4 ${
           isLight ? 'text-ls-navy' : 'text-white'
         }"
-        width={36}
-        height={36}
+        width={24}
+        height={24}
         viewBox="0 0 24 24"
       >
         <path
