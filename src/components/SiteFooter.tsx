@@ -286,6 +286,7 @@ const SocialIconsAligned: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) =>
             >
               {/* @ts-ignore - Lucide icons accept className dynamically */}
               <social.icon
+                // @ts-ignore
                 className={`w-4 h-4 ${
                   isLight ? 'text-ls-red' : 'text-ls-cyan'
                 } group-hover:text-ls-red group-hover:text-ls-cyan transition-colors`}
