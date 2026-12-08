@@ -133,7 +133,7 @@ const BrandSignatureZone: React.FC<{ theme: 'light' | 'dark' }> = ({
     <div className="w-full mb-8 sm:mb-12">
       <div className="flex items-center gap-2 mb-2">
         <Link to="/" className="flex items-center gap-2 group cursor-pointer border-none">
-          <Logo size={18} theme={theme} instance="repeat" />
+          <Logo size={24} theme={theme} instance="repeat" />
         </Link>
         <div>
           <span className={`text-xl font-bold tracking-widest uppercase font-sans ${
