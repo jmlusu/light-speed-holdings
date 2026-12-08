@@ -540,10 +540,26 @@
     {
       "id": "content-footer-cinematic-background",
       "path": "/assets/images/footer_futuristic_waterfront_cityscape_at_twilight.avif",
+      "kind": "missing",
+      "origin": "Unknown; the AVIF variant was expected to be generated from src/assets/images/footer_futuristic_waterfront_cityscape_at_twilight.png by scripts/maintenance/generate-media-variants.mjs but the output file is not present in public/.",
+      "licence": "Owned by LightSpeed Holdings Limited",
+      "disclosure": "AVIF variant expected from source raster; not present in public/ output."
+    }
+    {
+      "id": "glyph-memory",
+      "path": "/assets/diagrams/micro-illustrations/glyph-memory.svg",
+      "kind": "illustration",
+      "origin": "Authored SVG in repo (public/assets/diagrams/micro-illustrations/glyph-memory.svg): hand-authored 64x64 line-art paths, no embedded raster and no editor metadata; data/media/registry.ts records attribution 'LightSpeed Holdings Design Team' and honestyTier 'proven-in-house'.",
+      "licence": "Owned by LightSpeed Holdings Limited",
+      "disclosure": "none"
+    },
+    {
+      "id": "content-who-we-are-hero",
+      "path": "/assets/images/who_we_are_hero_1793818055715.avif",
       "kind": "ai-generated",
-      "origin": "AVIF variant generated from the committed source raster src/assets/images/footer_futuristic_waterfront_cityscape_at_twilight.png by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
-      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
-      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
+      "origin": "AI-generated hero image for the About page; exported from design tools and committed to the repo. Used to showcase LightSpeed's corporate identity and visual language.",
+      "licence": "Owned by LightSpeed Holdings Limited",
+      "disclosure": "AI-generated imagery produced in-house for LightSpeed Holdings Limited. No third-party stock licence applies."
     }
   ]
 }
