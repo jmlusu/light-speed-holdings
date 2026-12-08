@@ -159,7 +159,7 @@ const collectReferences = (): {
 };
 
 describe('site media registry', () => {
-  it('registers exactly 67 assets (pinned)', () => {
+  it('registers exactly 69 assets (pinned)', () => {
     // 65 = 61 prior assets plus 4 newly published AVIF variants used by the
     // Phase 1 homepage art-direction redesign (orchestration lattice, governance
     // control room, mission-vision leapfrog, HAOMTGV pillars).
@@ -167,9 +167,9 @@ describe('site media registry', () => {
     // Breakdown by kind: 51 ai-generated, 8 illustration, 8 logo, 1 missing.
     expect(
       registry.assets.length,
-      `media-registry.json should hold exactly 67 assets; found ${registry.assets.length}. ` +
+      `media-registry.json should hold exactly 69 assets; found ${registry.assets.length}. ` +
         'Update the registry and this pinned count together.',
-    ).toBe(67);
+    ).toBe(69);
   });
 
   it('covers every image path referenced by site source and index.html', () => {
