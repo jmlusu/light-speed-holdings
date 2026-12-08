@@ -57,7 +57,7 @@ const NAVIGATION_COLUMNS = [
     ],
   },
   {
-    heading: 'RESEARCH & COMPANY',
+    heading: 'Company',
     links: [
       { name: 'About Us', to: '/about' },
       { name: 'Contact Us', to: '/contact' },
