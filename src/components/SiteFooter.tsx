@@ -392,9 +392,6 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
         {/* Zone A: Brand Signature */}
         <BrandSignatureZone theme={theme} />
 
-        {/* Zone B: North Star Statement */}
-        <NorthStarZone theme={theme} />
-
         {/* Zone C: Navigation and Social */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4">
           {NAVIGATION_COLUMNS.map((col) => (
@@ -404,11 +401,10 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
               theme={theme}
             />
           ))}
-
-          {/* CONNECT area: heading + social icons aligned inline on desktop */}
           <div className="col-span-1 sm:col-span-2 lg:col-span-3">
             <SocialIconsAligned theme={theme} />
           </div>
+          <NorthStarZone theme={theme} />
         </div>
 
         {/* Zone D: Legal and Closing Signature */}
