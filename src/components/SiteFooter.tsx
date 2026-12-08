@@ -88,7 +88,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                   <h2 className="text-sm sm:text-base font-bold tracking-[0.16em] uppercase text-white leading-none">
                     LightSpeed Holdings Limited
                   </h2>
-                  <p className="text-[11px] font-mono tracking-[0.14em] text-[#00BFFF] mt-1.5">
+                  <p className="text-[11px] tracking-[0.14em] text-[#00BFFF] mt-1.5">
                     Lilongwe, Malawi // Aspire. Act. Achieve.
                   </p>
                 </div>
@@ -101,10 +101,10 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
 
             <div className="relative pl-3.5 py-2.5 pr-4 rounded-r-md bg-white/[0.03] border-l-2 border-[#00BFFF] border-y border-r border-white/[0.07] max-w-md">
               <div className="flex items-center justify-between gap-2 mb-0.5">
-                <span className="text-[10px] font-mono font-semibold tracking-[0.2em] uppercase text-[#00BFFF]">
+                <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#00BFFF]">
                   North Star
                 </span>
-                <span className="text-[10px] font-mono tracking-[0.12em] uppercase text-slate-400">
+                <span className="text-[10px] tracking-[0.12em] uppercase text-slate-400">
                   HAOMTGV // Human Accountability
                 </span>
               </div>
@@ -160,7 +160,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
             © {new Date().getFullYear()} LightSpeed Holdings Limited. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase">
+          <div className="flex items-center gap-2 text-[10px] sm:text-[11px] tracking-[0.14em] uppercase">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00BFFF]" aria-hidden="true" />
             <span className="text-[#00BFFF]">Governed Operating Model</span>
             <span className="text-white/25">|</span>
