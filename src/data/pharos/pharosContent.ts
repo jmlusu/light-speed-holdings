@@ -30,7 +30,7 @@ export const PHAROS_LIBRARY: PharosLibraryCategory[] = [
     description:
       'Original essays, expert commentary and strategic analysis of the developments reshaping industries, institutions and the practice of leadership.',
     formats: ['Essays', 'Commentary', 'Strategic analysis'],
-    href: '/insights',
+    href: '#latest',
     cta: 'Browse articles',
   },
   {
@@ -60,7 +60,7 @@ export const PHAROS_LIBRARY: PharosLibraryCategory[] = [
     description:
       'Concise, decision-oriented briefings on emerging technologies, market shifts, policy changes and strategic opportunities.',
     formats: ['Briefings', 'Policy notes', 'Executive summaries'],
-    href: '/insights',
+    href: '#latest',
     cta: 'Read briefings',
   },
 ];
@@ -215,6 +215,58 @@ export const PHAROS_PUBLICATIONS: PharosPublication[] = [
   },
 ];
 
+export interface PharosFeaturedWhitepaper {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  readTime: string;
+  date: string;
+  image: string;
+  abstract: string;
+  content: string[];
+}
+
+/**
+ * Section 06 — published whitepapers, absorbed from the retired /insights
+ * index. The full text is delivered in the on-page reader (PharosReaderModal);
+ * no download is offered because no PDF is published.
+ */
+export const PHAROS_FEATURED_WHITEPAPERS: PharosFeaturedWhitepaper[] = [
+  {
+    id: 'w1',
+    title: 'Agentic Enterprise Architecture & Governance v1.1',
+    subtitle: 'A Strategic Blueprint for Autonomous Operations',
+    category: 'Research Whitepaper',
+    readTime: '12 min read',
+    date: 'October 2026',
+    image: '/assets/images/whitepaper_a_cover_clean_1793817703115.avif',
+    abstract:
+      'This whitepaper defines a framework for deploying deterministic agent workflows in complex enterprises while retaining human decision authority.',
+    content: [
+      'As you move from passive software tools to autonomous agents, governance becomes the central design problem. LightSpeed Holdings developed HAOMTGV to keep agent actions bounded, auditable, and aligned with human intent.',
+      'Our in-house benchmarks and pilot workflows show how workflow compression can reduce process steps while preserving compliance and data residency controls. These are internal results, not a promise of identical client outcomes.',
+      'The five-tier approval matrix escalates strategic decisions to named executives, keeping accountability with human decision-makers.',
+    ],
+  },
+  {
+    id: 'w2',
+    title: 'Self-Service Market Intelligence & SADC Economic Dynamics',
+    subtitle: 'Data Residency and Regional Scale',
+    category: 'Geostrategic Analysis',
+    readTime: '9 min read',
+    date: 'September 2026',
+    image: '/assets/images/whitepaper_b_cover_clean_1793817739118.avif',
+    abstract:
+      'This analysis examines cross-border data residency requirements, economic integration, and self-service intelligence platforms in developing markets.',
+    content: [
+      'Regional deployments need local intelligence infrastructure that respects data governance requirements and uses suitable machine-learning models.',
+      'Pharos compares centralized hyperscale models with distributed edge deployments in resource-constrained environments.',
+      'Our analysis favors hybrid architectures with open-weight models for cost efficiency and regulatory compliance. Treat this as a deployment-dependent finding; validate it against your workload, jurisdiction, and quality requirements.',
+    ],
+  },
+];
+
 export interface PharosTopic {
   label: string;
   href: string;
@@ -225,16 +277,16 @@ export interface PharosTopic {
  * link resolves to the existing research library rather than a dead route.
  */
 export const PHAROS_ALL_TOPICS: PharosTopic[] = [
-  { label: 'Agentic AI', href: '/insights' },
-  { label: 'AI Strategy', href: '/insights' },
-  { label: 'AI Governance & Policy', href: '/insights' },
-  { label: 'Intelligent Organizations', href: '/insights' },
-  { label: 'AI-Native Enterprises', href: '/insights' },
-  { label: 'Digital & Intelligent Transformation', href: '/insights' },
-  { label: 'Emerging Technologies', href: '/insights' },
-  { label: 'Africa & Innovation', href: '/insights' },
-  { label: 'Future of Work', href: '/insights' },
-  { label: 'Business Model Innovation', href: '/insights' },
+  { label: 'Agentic AI', href: '#latest' },
+  { label: 'AI Strategy', href: '#latest' },
+  { label: 'AI Governance & Policy', href: '#latest' },
+  { label: 'Intelligent Organizations', href: '#latest' },
+  { label: 'AI-Native Enterprises', href: '#latest' },
+  { label: 'Digital & Intelligent Transformation', href: '#latest' },
+  { label: 'Emerging Technologies', href: '#latest' },
+  { label: 'Africa & Innovation', href: '#latest' },
+  { label: 'Future of Work', href: '#latest' },
+  { label: 'Business Model Innovation', href: '#latest' },
 ];
 
 export interface PharosPerspectivePillar {

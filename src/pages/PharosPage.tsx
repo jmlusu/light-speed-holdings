@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
@@ -7,13 +7,17 @@ import frameworkPillars from '../assets/images/haomtgv_pillars_pure_179381703787
 import closingHorizon from '../assets/images/pharos_closing_cta_1793817798908.jpg';
 
 import { PharosImage } from '../components/pharos/PharosImage';
-import {
-  PHAROS_FEATURED_ARTICLE,
-  PHAROS_LATEST_ARTICLES,
-} from '../components/home/sections/pharosInsightsData';
+import { PharosReaderModal } from '../components/PharosReaderModal';
+import { RelatedLinks } from '../components/site/RelatedLinks';
+import { CtaBand } from '../components/site/CtaBand';
+import { PHAROS_FEATURED_ARTICLE } from '../components/home/sections/pharosInsightsData';
+import { formatInsightDate, insightArticles } from '../data/insights';
+import { insightCategories } from '../data/siteContent';
+import { trackJourneyEvent } from '../hooks/useJourneyEvents';
 import {
   HAOMTGV_DIMENSIONS,
   PHAROS_ALL_TOPICS,
+  PHAROS_FEATURED_WHITEPAPERS,
   PHAROS_FRAMEWORK_PIPELINE,
   PHAROS_FRAMEWORKS,
   PHAROS_LIBRARY,
@@ -26,9 +30,6 @@ interface PharosPageProps {
   theme: 'light' | 'dark';
   onRequestBriefing?: (summary?: string) => void;
 }
-
-/** The four published analyses, with the lead essay first. */
-const ARTICLE_INDEX = [PHAROS_FEATURED_ARTICLE, ...PHAROS_LATEST_ARTICLES];
 
 const HERO_INDEX = [
   { index: '01', label: 'Featured research', href: '#featured-research' },
@@ -45,12 +46,33 @@ const HERO_INDEX = [
  * to how we build AI-native companies — and how we think about the future of AI
  * governance, economics, and deployment in African contexts.
  *
- * Article destinations live in the existing /insights library; nothing here
- * invents a publication, download or route. Proposed material is labelled
- * "Forthcoming" and image slots reserve their ratio until artwork exists.
+ * The published article library and the featured whitepapers were merged in
+ * from the retired /insights index: /insights now redirects here, while the
+ * /insights/:slug article routes remain canonical. Proposed material is
+ * labelled "Forthcoming" and image slots reserve their ratio until artwork
+ * exists.
  */
 export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing }) => {
   const isLight = theme === 'light';
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [activeWhitepaper, setActiveWhitepaper] =
+    useState<(typeof PHAROS_FEATURED_WHITEPAPERS)[number] | null>(null);
+
+  useEffect(() => {
+    trackJourneyEvent({
+      eventType: 'insight_view',
+      contentType: 'index',
+      journeyStage: 'consideration',
+    });
+  }, []);
+
+  const filteredArticles =
+    selectedCategory === 'All'
+      ? insightArticles
+      : insightArticles.filter(
+          (article) =>
+            article.topic === selectedCategory || article.category === selectedCategory,
+        );
 
   return (
     <div className="pharos-page" data-theme={theme}>
@@ -405,11 +427,50 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
               </h2>
             </div>
             <p className="ph-head-lead">
-              Three publications are currently in development. Covers shown here are
-              placeholders; nothing is available to download until publication.
+              Two whitepapers are published and readable in full on this page. Three
+              further publications are in development; their covers are placeholders
+              and nothing is available to download until publication.
             </p>
           </header>
 
+          <h3 className="ph-subhead">Published whitepapers</h3>
+          <div className="ph-whitepapers">
+            {PHAROS_FEATURED_WHITEPAPERS.map((whitepaper) => (
+              <article className="ph-whitepaper" key={whitepaper.id}>
+                <div className="ph-whitepaper-cover">
+                  <img
+                    src={whitepaper.image}
+                    alt={`${whitepaper.title} publication cover`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="ph-tag">Published</span>
+                </div>
+                <div className="ph-whitepaper-body">
+                  <p className="ph-meta">
+                    <span>{whitepaper.category}</span>
+                    <span aria-hidden="true">/</span>
+                    <span>{whitepaper.date}</span>
+                    <span aria-hidden="true">/</span>
+                    <span>{whitepaper.readTime}</span>
+                  </p>
+                  <h4 className="ph-whitepaper-title">{whitepaper.title}</h4>
+                  <p className="ph-whitepaper-subtitle">{whitepaper.subtitle}</p>
+                  <p className="ph-whitepaper-abstract">{whitepaper.abstract}</p>
+                  <button
+                    type="button"
+                    className="ph-btn ph-btn--red ph-whitepaper-cta"
+                    onClick={() => setActiveWhitepaper(whitepaper)}
+                  >
+                    <span>Read whitepaper</span>
+                    <ArrowRight aria-hidden="true" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <h3 className="ph-subhead">In preparation</h3>
           <div className="ph-publications">
             {PHAROS_PUBLICATIONS.map((publication) => (
               <article className="ph-publication" key={publication.id}>
@@ -451,43 +512,73 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
               </h2>
             </div>
             <p className="ph-head-lead">
-              Four recent pieces from the Pharos desk, each grounded in first-party
-              operating experience and published in the research library.
+              The full research library now lives here: {insightArticles.length} published
+              pieces from the Pharos desk, each grounded in first-party operating
+              experience. Filter by research pillar, then open the analysis.
             </p>
           </header>
 
-          <ol className="ph-article-index">
-            {ARTICLE_INDEX.map((article, position) => (
-              <li key={article.id}>
-                <Link className="ph-article-row" to={article.href}>
-                  <span className="ph-index">{String(position + 1).padStart(2, '0')}</span>
+          <div className="ph-filters" role="group" aria-label="Filter articles by research pillar">
+            {['All', ...insightCategories].map((category) => {
+              const isSelected = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={isSelected}
+                  className={`ph-filter${isSelected ? ' ph-filter--active' : ''}`}
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  {category === 'All' ? 'All topics' : category}
+                </button>
+              );
+            })}
+          </div>
 
-                  <span className="ph-article-main">
-                    <span className="ph-article-meta">
-                      {article.category}
-                      <span aria-hidden="true"> · </span>
-                      {article.date}
-                      <span aria-hidden="true"> · </span>
-                      {article.readTime}
-                      {position === 0 && (
-                        <span className="ph-tag ph-tag--inline">Lead essay</span>
-                      )}
+          {filteredArticles.length === 0 ? (
+            <div className="ph-empty">
+              <p>No articles are currently published under this category.</p>
+              <button
+                type="button"
+                className="ph-btn ph-btn--red"
+                onClick={() => setSelectedCategory('All')}
+              >
+                <span>Reset filter</span>
+              </button>
+            </div>
+          ) : (
+            <ol className="ph-article-index">
+              {filteredArticles.map((article, position) => (
+                <li key={article.slug}>
+                  <Link className="ph-article-row" to={`/insights/${article.slug}`}>
+                    <span className="ph-index">{String(position + 1).padStart(2, '0')}</span>
+
+                    <span className="ph-article-main">
+                      <span className="ph-article-meta">
+                        {article.category}
+                        <span aria-hidden="true"> · </span>
+                        {formatInsightDate(article.publishedAt)}
+                        <span aria-hidden="true"> · </span>
+                        {article.readMins} MIN
+                        {position === 0 && selectedCategory === 'All' && (
+                          <span className="ph-tag ph-tag--inline">Lead essay</span>
+                        )}
+                      </span>
+                      <span className="ph-article-title">{article.title}</span>
                     </span>
-                    <span className="ph-article-title">{article.title}</span>
-                  </span>
 
-                  <span className="ph-article-excerpt">{article.excerpt}</span>
-                  <ArrowUpRight className="ph-article-arrow" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ol>
+                    <span className="ph-article-excerpt">{article.dek}</span>
+                    <ArrowUpRight className="ph-article-arrow" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          )}
 
           <div className="ph-section-foot">
-            <Link className="ph-link" to="/insights">
-              <span>Browse the full research library</span>
-              <ArrowRight aria-hidden="true" />
-            </Link>
+            <p className="ph-count">
+              Showing {filteredArticles.length} of {insightArticles.length} publications
+            </p>
           </div>
         </div>
       </section>
@@ -585,13 +676,35 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
               <span>Request a briefing</span>
               <ArrowRight aria-hidden="true" />
             </button>
-            <Link className="ph-btn ph-btn--ghost" to="/insights">
+            <a className="ph-btn ph-btn--ghost" href="#latest">
               <span>Read the research</span>
               <ArrowRight aria-hidden="true" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
+
+      {/* ── 11 · Related sections ───────────────────────────────────── */}
+      <RelatedLinks
+        theme={theme}
+        links={[
+          { to: '/what-we-do', label: 'What We Do' },
+          { to: '/haomtgv', label: 'HAOMTGV Architecture' },
+          { to: '/solutions', label: 'Solutions' },
+          { to: '/sectors', label: 'Sectors' },
+        ]}
+      />
+
+      {/* ── 12 · Closing CTA band ───────────────────────────────────── */}
+      <CtaBand theme={theme} onRequestBriefing={onRequestBriefing} />
+
+      {/* ── Reader modal ────────────────────────────────────────────── */}
+      <PharosReaderModal
+        publication={activeWhitepaper}
+        isOpen={!!activeWhitepaper}
+        onClose={() => setActiveWhitepaper(null)}
+        theme={theme}
+      />
     </div>
   );
 };

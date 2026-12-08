@@ -1,7 +1,8 @@
 /// <reference types="vitest" />
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, within, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { PharosPage } from '../PharosPage';
+import { PHAROS_FEATURED_WHITEPAPERS } from '../../data/pharos/pharosContent';
 import { insightArticles } from '../../data/insights';
 
 const renderPage = (theme: 'light' | 'dark' = 'light') =>
@@ -48,7 +49,7 @@ describe('PharosPage', () => {
     });
   });
 
-  it('renders the four existing articles and links each to a published slug', () => {
+  it('renders every published article and links each to a published slug', () => {
     renderPage();
     const knownSlugs = new Set(insightArticles.map((article) => article.slug));
 
@@ -57,9 +58,61 @@ describe('PharosPage', () => {
       .filter((link) => link.getAttribute('href')?.startsWith('/insights/'));
 
     const articleSlugs = articleLinks.map((link) => link.getAttribute('href')!.split('/').pop()!);
+    const articleSlugSet = new Set(articleSlugs);
 
-    expect(new Set(articleSlugs).size).toBe(4);
-    articleSlugs.forEach((slug) => expect(knownSlugs.has(slug)).toBe(true));
+    expect(articleSlugSet.size).toBe(insightArticles.length);
+    articleSlugSet.forEach((slug) => expect(knownSlugs.has(slug)).toBe(true));
+  });
+
+  it('renders published whitepapers and opens the on-page reader', () => {
+    renderPage();
+
+    expect(
+      screen.getByRole('heading', { level: 4, name: /Agentic Enterprise Architecture & Governance v1\.1/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 4, name: /Self-Service Market Intelligence/i }),
+    ).toBeInTheDocument();
+
+    const readButtons = screen.getAllByRole('button', { name: /read whitepaper/i });
+    expect(readButtons).toHaveLength(PHAROS_FEATURED_WHITEPAPERS.length);
+
+    fireEvent.click(readButtons[0]);
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Agentic Enterprise Architecture & Governance v1\.1/i }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /close reader/i }));
+    expect(
+      screen.queryByRole('heading', { level: 2, name: /Agentic Enterprise Architecture & Governance v1\.1/i }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('filters the article index by research pillar and resets', () => {
+    renderPage();
+    const latestRegion = () =>
+      screen.getByRole('heading', { name: /Published analysis/ }).closest('.ph-band') as HTMLElement;
+
+    const articleLinksInRegion = () =>
+      within(latestRegion())
+        .getAllByRole('link')
+        .filter((link) => link.getAttribute('href')?.startsWith('/insights/'));
+
+    const category = 'AI Governance';
+    const expectedCount = insightArticles.filter(
+      (article) => article.topic === category || article.category === category,
+    ).length;
+    expect(expectedCount).toBeGreaterThan(0);
+    expect(expectedCount).toBeLessThan(insightArticles.length);
+
+    expect(articleLinksInRegion()).toHaveLength(insightArticles.length);
+
+    fireEvent.click(screen.getByRole('button', { name: category }));
+    expect(articleLinksInRegion()).toHaveLength(expectedCount);
+
+    // Nothing outside the selected pillar remains; reset restores everything.
+    fireEvent.click(screen.getByRole('button', { name: /all topics/i }));
+    expect(articleLinksInRegion()).toHaveLength(insightArticles.length);
   });
 
   it('does not link to the retired /pharos/framework or /pharos/partner paths', () => {
