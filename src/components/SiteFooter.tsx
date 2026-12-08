@@ -86,7 +86,7 @@ const FooterBackground: React.FC<{
       } relative overflow-hidden`}
       style={{
         backgroundImage: isLight
-          ? 'url("/src/assets/images/footer_futuristic_waterfront_cityscape_at_twilight.png")'
+          ? 'url("/assets/images/footer_futuristic_waterfront_cityscape_at_twilight.avif")'
           : 'none',
         backgroundSize: 'cover',
         backgroundPosition: 'right top',
