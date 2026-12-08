@@ -53,16 +53,15 @@ const NAVIGATION_COLUMNS = [
     links: [
       { name: 'What We Do', to: '/what-we-do' },
       { name: 'HAOMTGV Framework', to: '/haomtgv' },
-      { name: 'AI Assessment', to: '/ai-assessment' },
-      { name: 'Contact Us', to: '/contact' },
+	  { name: 'Pharos', to: '/insights' },
+	  { name: 'FAQ', to: '/faq' },
     ],
   },
   {
     heading: 'RESEARCH & COMPANY',
     links: [
-      { name: 'Pharos', to: '/insights' },
       { name: 'About Us', to: '/about' },
-      { name: 'FAQ', to: '/faq' },
+      { name: 'Contact Us', to: '/contact' },
       { name: 'Privacy Policy', to: '/legal/privacy' },
       { name: 'Terms of Service', to: '/legal/terms' },
     ],
@@ -149,40 +148,10 @@ const BrandSignatureZone: React.FC<{ theme: 'light' | 'dark' }> = ({
       <p className={`text-[12px] leading-relaxed font-sans max-w-lg ${
         isLight ? 'text-slate-600' : 'text-[#9CA3AF]'
       }`}>
-        LightSpeed Holdings is an AI-native strategy, venture-building, and technology company. We design governed agentic systems for organisations.
+        LightSpeed Holdings is an AI-native strategy, venture-building, and technology company.
       </p>
 
       <div className={`h-px ${isLight ? 'bg-slate-300/60' : 'bg-white/10'} margin-y-4`}></div>
-    </div>
-  );
-};
-
-/**
- * Zone B: North Star Statement - elegant brand statement
- * Tightened spacing for compact footer.
- */
-const NorthStarZone: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
-  const isLight = theme === 'light';
-
-  return (
-    <div className="mb-6 sm:mb-8">
-      <div className={`flex items-baseline gap-1 text-xs font-bold uppercase tracking-widest ${
-        isLight ? 'text-ls-red' : 'text-ls-cyan'
-      }`}>
-        NORTH STAR
-      </div>
-
-      <h2 className={`text-xl sm:text-2xl font-bold leading-[1.1] font-sans tracking-[0.02em] ${
-        isLight ? 'text-[#070A40]' : 'text-white'
-      } mb-1`}>
-        We build AI-native companies.
-      </h2>
-
-      <p className={`text-[10px] font-body tabular-nums ${
-        isLight ? 'text-slate-500' : 'text-white/70'
-      }`}>
-        FRAMEWORK: HAOMTGV // HUMAN ACCOUNTABILITY
-      </p>
     </div>
   );
 };
@@ -258,44 +227,37 @@ const NavigationColumns: React.FC<{ theme: 'light' | 'dark' }> = ({
 };
 
 /**
- * Zone C: Social icons aligned with CONNECT heading.
- * Rendered inline with the CONNECT label.
+ * Zone C: Social icons aligned.
+ * Rendered inline with the social links.
  */
 const SocialIconsAligned: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
   const isLight = theme === 'light';
 
   return (
-    <div className="flex items-center gap-2">
-      <span className={`font-bold tracking-[0.28em] uppercase text-ls-red`}>
-        CONNECT
-      </span>
-      <div className="flex items-center gap-1.5">
-        {SOCIAL_LINKS.map((social) => {
-          return (
-            <a
-              key={social.label}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`group flex items-center justify-center w-8 h-8 ${
-                isLight
-                  ? 'bg-white/80 rounded-full border border-slate-300/60 hover:bg-ls-red hover:text-ls-navy transition-colors'
-                  : 'bg-[#070A40]/80 rounded-full border border-ls-cyan/30 hover:bg-ls-cyan hover:text-white transition-colors'
-              }`}
-              aria-label={social.label}
-            >
-              {/* @ts-ignore - Lucide icons accept className dynamically */}
-              <social.icon
-                // @ts-ignore
-                className={`w-4 h-4 ${
-                  isLight ? 'text-ls-red' : 'text-ls-cyan'
-                } group-hover:text-ls-red group-hover:text-ls-cyan transition-colors`}
-                aria-hidden="true"
-              />
-            </a>
-          );
-        })}
-      </div>
+    <div className="flex items-center gap-1.5">
+      {SOCIAL_LINKS.map((social) => (
+        <a
+          key={social.label}
+          href={social.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`group flex items-center justify-center w-8 h-8 ${
+            isLight
+              ? 'bg-white/80 rounded-full border border-slate-300/60 hover:bg-ls-red hover:text-ls-navy transition-colors'
+              : 'bg-[#070A40]/80 rounded-full border border-ls-cyan/30 hover:bg-ls-cyan hover:text-white transition-colors'
+          }`}
+          aria-label={social.label}
+        >
+          {/* @ts-ignore - Lucide icons accept className dynamically */}
+          <social.icon
+            // @ts-ignore
+            className={`w-4 h-4 ${
+              isLight ? 'text-ls-red' : 'text-ls-cyan'
+            } group-hover:text-ls-red group-hover:text-ls-cyan transition-colors`}
+            aria-hidden="true"
+          />
+        </a>
+      ))}
     </div>
   );
 };
@@ -432,18 +394,18 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
         <BrandSignatureZone theme={theme} />
 
         {/* Zone C: Navigation and Social */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 pt-4">
           {NAVIGATION_COLUMNS.map((col) => (
             <NavigationColumn
+              key={col.heading}
               heading={col.heading}
               links={col.links}
               theme={theme}
             />
           ))}
-          <div className="col-span-1 sm:col-span-2 lg:col-span-3">
+          <div className="col-span-1 sm:col-span-2 lg:col-span-2">
             <SocialIconsAligned theme={theme} />
           </div>
-          <NorthStarZone theme={theme} />
         </div>
 
         {/* Zone D: Legal and Closing Signature */}
