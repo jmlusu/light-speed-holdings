@@ -10,7 +10,7 @@ interface SiteFooterProps {
 
 /**
  * Social link configuration using existing configured URLs.
- * Do not invent profile URLs - use what is already configured.
+ * Do not invent profile URLs and use only what is already configured.
  */
 interface SocialLink {
   icon: React.ComponentType;
@@ -52,7 +52,7 @@ const NAVIGATION_COLUMNS = [
     links: [
       { name: 'What We Do', to: '/what-we-do' },
       { name: 'HAOMTGV Framework', to: '/haomtgv' },
-	  { name: 'Pharos', to: '/insights' },
+      { name: 'Pharos', to: '/insights' },
       { name: 'FAQ', to: '/faq' },
     ],
   },
@@ -69,8 +69,8 @@ const NAVIGATION_COLUMNS = [
 
 /**
  * Footer background image integration.
- * Integrates the cinematic footer background image with navy overlay
- * for text legibility, using the existing design token conventions.
+ * Integrates the cinematic footer background image with a navy overlay
+ * for text legibility using the existing design token conventions.
  */
 const FooterBackground: React.FC<{
   theme: 'light' | 'dark';
@@ -92,7 +92,7 @@ const FooterBackground: React.FC<{
       }}
       data-image="footer-background"
     >
-      {/* Navy overlay for text legibility - preserves image visibility */}
+      {/* Navy overlay for text legibility while preserving image visibility */}
       <div
         style={{
           position: 'absolute',
@@ -104,7 +104,7 @@ const FooterBackground: React.FC<{
           pointerEvents: 'none',
         }}
       />
-      {/* Subtle left-to-right gradient for text depth */}
+      {/* Subtle left to right gradient for text depth */}
       <div
         style={{
           position: 'absolute',
@@ -121,8 +121,7 @@ const FooterBackground: React.FC<{
 };
 
 /**
- * Zone A: Brand Signature - prominent brand identity area
- * Tightened spacing for compact footer.
+ * Zone A: Brand Signature sets up a compact brand identity area.
  */
 const BrandSignatureZone: React.FC<{ theme: 'light' | 'dark' }> = ({
   theme,
@@ -130,10 +129,10 @@ const BrandSignatureZone: React.FC<{ theme: 'light' | 'dark' }> = ({
   const isLight = theme === 'light';
 
   return (
-    <div className="w-full mb-8 sm:mb-12">
+    <div className="w-full mb-2 sm:mb-3">
       <div className="flex items-center gap-2 mb-2">
         <Link to="/" className="flex items-center gap-2 group cursor-pointer border-none">
-          <Logo size={24} theme={theme} instance="repeat" />
+          <Logo size={36} theme={theme} instance="repeat" />
         </Link>
         <div>
           <span className={`text-xl font-bold tracking-widest uppercase font-sans ${
@@ -150,14 +149,13 @@ const BrandSignatureZone: React.FC<{ theme: 'light' | 'dark' }> = ({
         LightSpeed Holdings is an AI-native strategy, venture-building, and technology company.
       </p>
 
-      <div className={`h-px ${isLight ? 'bg-slate-300/60' : 'bg-white/10'} margin-y-4`}></div>
+      <div className={`h-px ${isLight ? 'bg-slate-300/60' : 'bg-white/10'} mt-3`}></div>
     </div>
   );
 };
 
 /**
- * Zone C: Navigation column
- * Tightened padding for compact footer.
+ * Zone C: Navigation column uses tight padding for a compact footer.
  */
 const NavigationColumn: React.FC<{
   heading: string;
@@ -169,45 +167,45 @@ const NavigationColumn: React.FC<{
   return (
     <nav
       aria-label={heading}
-      className={`space-y-1 ${isLight ? 'border-t border-slate-200/60 border-b border-slate-200/60' : 'border-b border-white/10'} py-1 sm:py-0.5`}>
-        <h4 className={`text-xs font-bold tracking-[0.28em] uppercase text-ls-red font-sans mb-1`}>
-          {heading}
-        </h4>
+      className={`space-y-1 ${isLight ? 'border-t border-slate-200/60 border-b border-slate-200/60' : 'border-b border-white/10'} py-1 sm:py-0.5`}
+    >
+      <h4 className={`text-xs font-bold tracking-[0.28em] uppercase text-ls-red font-sans mb-1`}>
+        {heading}
+      </h4>
 
-        <ul className="space-y-0.25 text-xs">
-          {links.map((link) => (
-            <li key={link.name}>
-              {link.external ? (
-                <a
-                  href={link.to}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`transition-colors cursor-pointer ${
-                    isLight ? 'text-slate-600 hover:text-ls-red' : 'text-[#9CA3AF] hover:text-ls-cyan'
-                  }`}
-                >
-                  {link.name}
-                </a>
-              ) : (
-                <Link
-                  to={link.to}
-                  className={`transition-colors cursor-pointer ${
-                    isLight ? 'text-slate-600 hover:text-ls-red' : 'text-[#9CA3AF] hover:text-ls-cyan'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              )}
-            </li>
-          ))}
-        </ul>
+      <ul className="space-y-0.25 text-xs">
+        {links.map((link) => (
+          <li key={link.name}>
+            {link.external ? (
+              <a
+                href={link.to}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`transition-colors cursor-pointer ${
+                  isLight ? 'text-slate-600 hover:text-ls-red' : 'text-[#9CA3AF] hover:text-ls-cyan'
+                }`}
+              >
+                {link.name}
+              </a>
+            ) : (
+              <Link
+                to={link.to}
+                className={`transition-colors cursor-pointer ${
+                  isLight ? 'text-slate-600 hover:text-ls-red' : 'text-[#9CA3AF] hover:text-ls-cyan'
+                }`}
+              >
+                {link.name}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 };
 
 /**
- * Zone C: Navigation columns wrapper
- * Tightened vertical spacing for compact footer.
+ * Zone C: Navigation columns wrapper keeps vertical spacing tight.
  */
 const NavigationColumns: React.FC<{ theme: 'light' | 'dark' }> = ({
   theme,
@@ -227,14 +225,13 @@ const NavigationColumns: React.FC<{ theme: 'light' | 'dark' }> = ({
 };
 
 /**
- * Zone C: Social icons aligned.
- * Rendered inline with the social links.
+ * Zone C: Social icons render inline with social links.
  */
 const SocialIconsAligned: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
   const isLight = theme === 'light';
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center gap-1.5 mb-[1px]">
       {SOCIAL_LINKS.map((social) => (
         <a
           key={social.label}
@@ -255,7 +252,7 @@ const SocialIconsAligned: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) =>
               isLight ? 'text-ls-red' : 'text-ls-cyan'
             } group-hover:text-ls-red group-hover:text-ls-cyan transition-colors`}
             aria-hidden="true"
-        />
+          />
         </a>
       ))}
     </div>
@@ -263,18 +260,17 @@ const SocialIconsAligned: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) =>
 };
 
 /**
- * Zone D: Legal and Closing Signature
- * Tightened padding.
+ * Zone D: Legal and Closing Signature uses tight vertical padding.
  */
 const LegalFooterZone: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
   const isLight = theme === 'light';
 
   return (
-    <div className="pt-3 pb-2 border-t ${
+    <div className={`pt-3 pb-2 border-t ${
       isLight ? 'border-slate-300/60' : 'border-white/10'
-    }">
+    }`}>
       <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span className={`text-xs font-body uppercase tracking-widest ${
+        <span className={`text-[6px] font-body uppercase tracking-widest ${
           isLight ? 'text-slate-500' : 'text-slate-400'
         }`}>
           {new Date().getFullYear()} LightSpeed Holdings Limited. All rights reserved.
@@ -297,7 +293,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
         <BrandSignatureZone theme={theme} />
 
         {/* Zone C: Navigation and Social */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 pt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 pt-1">
           {NAVIGATION_COLUMNS.map((col) => (
             <NavigationColumn
               key={col.heading}
