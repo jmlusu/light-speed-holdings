@@ -82,7 +82,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                   aria-label="LightSpeed Holdings Limited Home"
                   className="shrink-0 transition-opacity hover:opacity-90"
                 >
-                  <Logo size={42} theme={theme} instance="footer-brand" />
+                  <Logo size={42} theme={theme} instance="repeat" />
                 </Link>
                 <div>
                   <h2 className="text-sm sm:text-base font-bold tracking-[0.16em] uppercase text-white leading-none">
