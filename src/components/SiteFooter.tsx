@@ -157,6 +157,7 @@ const BrandSignatureZone: React.FC<{ theme: 'light' | 'dark' }> = ({
 
 /**
  * Zone C: Navigation column
+ * Tightened padding for compact footer.
  */
 const NavigationColumn: React.FC<{
   heading: string;
@@ -168,12 +169,12 @@ const NavigationColumn: React.FC<{
   return (
     <nav
       aria-label={heading}
-      className={`space-y-1.5 ${isLight ? 'border-t border-slate-200/60 border-b border-slate-200/60' : 'border-b border-white/10'} py-2 sm:py-1`}>
+      className={`space-y-1 ${isLight ? 'border-t border-slate-200/60 border-b border-slate-200/60' : 'border-b border-white/10'} py-1 sm:py-0.5`}>
         <h4 className={`text-xs font-bold tracking-[0.28em] uppercase text-ls-red font-sans mb-1`}>
           {heading}
         </h4>
 
-        <ul className="space-y-0.5 text-xs">
+        <ul className="space-y-0.25 text-xs">
           {links.map((link) => (
             <li key={link.name}>
               {link.external ? (
@@ -206,13 +207,13 @@ const NavigationColumn: React.FC<{
 
 /**
  * Zone C: Navigation columns wrapper
- * Tightened vertical spacing.
+ * Tightened vertical spacing for compact footer.
  */
 const NavigationColumns: React.FC<{ theme: 'light' | 'dark' }> = ({
   theme,
 }) => {
   return (
-    <div className="space-y-6 sm:space-y-4">
+    <div className="space-y-4 sm:space-y-2">
       {NAVIGATION_COLUMNS.map((col) => (
         <NavigationColumn
           key={col.heading}
