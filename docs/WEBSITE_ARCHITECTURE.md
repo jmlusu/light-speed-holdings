@@ -141,7 +141,7 @@ src/
 | `/use-cases/:slug` | `UseCaseDetailPage` | **NEW** | Detail pages per directive §11 |
 | `/sectors` | `SectorsPage` | **REBUILD** | Expand to 10 sectors (directive §12) |
 | `/sectors/:slug` | `SectorDetailPage` | **NEW** | Sector detail pages |
-| `/insights` | `InsightsPage` | **REBUILD** | Pharos branding (directive §13) |
+| `/insights` | `PharosPage` (merged; `/insights` redirects to `/pharos`; `/insights/:slug` stays) | **REBUILD** | Pharos branding (directive §13) |
 | `/insights/:slug` | `InsightArticlePage` | **REBUILD** | Pharos visual language |
 | `/about` | `AboutPage` | **REBUILD** | New structure |
 | `/contact` | `ContactPage` | **REBUILD** | With AI Assessment CTA |

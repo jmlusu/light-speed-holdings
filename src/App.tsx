@@ -11,7 +11,6 @@ import { WhatWeDoPage } from './pages/WhatWeDoPage';
 import { AiAssessmentPage } from './pages/AiAssessmentPage';
 import { FaqPage } from './pages/FaqPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { InsightsPage } from './pages/InsightsPage';
 import { InsightArticlePage } from './pages/InsightArticlePage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
@@ -25,7 +24,6 @@ const HomePageRoute = withSite(HomePage);
 const WhatWeDoPageRoute = withSite(WhatWeDoPage);
 const AiAssessmentPageRoute = withSite(AiAssessmentPage);
 const FaqPageRoute = withSite(FaqPage);
-const InsightsPageRoute = withSite(InsightsPage);
 const InsightArticlePageRoute = withSite(InsightArticlePage);
 const AboutPageRoute = withSite(AboutPage);
 const ContactPageRoute = withSite(ContactPage);
@@ -103,7 +101,7 @@ export const App: React.FC = () => {
           { path: 'haomtgv', element: <HaomtgvPageRoute /> },
           { path: 'ai-assessment', element: <AiAssessmentPageRoute /> },
           { path: 'faq', element: <FaqPageRoute /> },
-          { path: 'insights', element: <InsightsPageRoute /> },
+          { path: 'insights', element: <LegacyRedirect to="/pharos" label="Pharos" /> },
           { path: 'insights/:slug', element: <InsightArticlePageRoute /> },
           { path: 'about', element: <AboutPageRoute /> },
           { path: 'contact', element: <ContactPageRoute /> },
