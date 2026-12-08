@@ -57,7 +57,12 @@ export const JourneySection: React.FC<JourneySectionProps> = ({ theme }) => (
       </Reveal>
 
       <Stagger className="hpx-journey-list">
-        {HOMEPAGE_JOURNEY.map((destination) => (
+        {HOMEPAGE_JOURNEY
+          .filter(
+            (destination) =>
+              destination.id !== 'insights' && destination.id !== 'contact',
+          )
+          .map((destination) => (
           <Link
             key={destination.id}
             to={destination.href}
