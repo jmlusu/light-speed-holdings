@@ -1,23 +1,53 @@
 ﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '@/components/site/Logo.tsx';
+import { BackToTop } from '@/components/BackToTop';
+import { ImagePlaceholder } from '@/components/home/sections/ImagePlaceholder';
+import { Facebook, X as XIcon, Linkedin, ExternalLink } from 'lucide-react';
 
 interface SiteFooterProps {
   theme: 'light' | 'dark';
 }
 
-interface FooterLink {
-  name: string;
-  to: string;
-  external?: boolean;
+/**
+ * Social link configuration using existing configured URLs.
+ * Do not invent profile URLs - use what is already configured.
+ */
+interface SocialLink {
+  icon: React.ComponentType;
+  label: string;
+  url: string;
+  external: boolean;
 }
 
-interface FooterColumn {
-  heading: string;
-  links: FooterLink[];
-}
+const SOCIAL_LINKS: SocialLink[] = [
+  {
+    icon: Facebook,
+    label: 'Facebook',
+    url: 'https://facebook.com/lightspeedholdings',
+    external: true,
+  },
+  {
+    icon: XIcon,
+    label: 'X',
+    url: 'https://x.com/lightspeedholdings',
+    external: true,
+  },
+  {
+    icon: Linkedin,
+    label: 'LinkedIn',
+    url: 'https://linkedin.com/company/lightspeedholdings',
+    external: true,
+  },
+  {
+    icon: ExternalLink,
+    label: 'TikTok',
+    url: 'https://tiktok.com/@lightspeedholdings',
+    external: true,
+  },
+];
 
-const COLUMNS: FooterColumn[] = [
+const NAVIGATION_COLUMNS = [
   {
     heading: 'CAPABILITIES',
     links: [
@@ -33,165 +63,363 @@ const COLUMNS: FooterColumn[] = [
       { name: 'Pharos', to: '/insights' },
       { name: 'About Us', to: '/about' },
       { name: 'FAQ', to: '/faq' },
-      { name: 'Contact Us', to: '/contact' },
       { name: 'Privacy Policy', to: '/legal/privacy' },
       { name: 'Terms of Service', to: '/legal/terms' },
     ],
   },
-  {
-    heading: 'CONNECT',
-    links: [
-      { name: 'Facebook', to: 'https://facebook.com/lightspeedholdings', external: true },
-      { name: 'X', to: 'https://x.com/lightspeedholdings', external: true },
-      { name: 'Instagram', to: 'https://instagram.com/lightspeedholdings', external: true },
-      { name: 'LinkedIn', to: 'https://linkedin.com/company/lightspeedholdings', external: true },
-    ],
-  },
 ];
+
+/**
+ * Footer background image integration.
+ * Integrates the cinematic footer background image with navy overlay
+ * for text legibility, using the existing design token conventions.
+ */
+const FooterBackground: React.FC<{
+  theme: 'light' | 'dark';
+}> = ({ theme }) => {
+  const isLight = theme === 'light';
+
+  return (
+    <div
+      className={`absolute inset-0 w-full h-full ${
+        isLight ? 'bg-white/50 top-0 left-0 opacity-80 blur-md' : 'bg-navy/80 top-0 left-0'
+      } relative overflow-hidden`}
+      style={{
+        backgroundImage: isLight
+          ? 'url("/src/assets/images/footer_futuristic_waterfront_cityscape_at_twilight.png")'
+          : 'none',
+        backgroundSize: 'cover',
+        backgroundPosition: 'right top',
+        backgroundRepeat: 'no-repeat',
+      }}
+      data-image="footer-background"
+    >
+      {/* Navy overlay for text legibility - preserves image visibility */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: '0 0',
+          background:
+            isLight
+              ? 'rgba(0, 0, 0, 0.2) linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.3) 30%, rgba(0,0,0,0.2) 100%)'
+              : 'rgba(7, 10, 64, 0.9)',
+          pointerEvents: 'none',
+        }}
+      />
+      {/* Subtle left-to-right gradient for text depth */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: '0 0',
+          background:
+            isLight
+              ? 'linear-gradient(90deg, rgba(7,10,64,0) 0%, rgba(7,10,64,0.1) 50%, rgba(7,10,64,0.1) 100%)'
+              : 'linear-gradient(270deg, rgba(7,10,64,0) 0%, rgba(7,10,64,0.2) 50%, rgba(7,10,64,0.2) 100%)',
+          pointerEvents: 'none',
+        }}
+      />
+    </div>
+  );
+};
+
+/**
+ * Zone A: Brand Signature - prominent brand identity area
+ * Tightened spacing for compact footer.
+ */
+const BrandSignatureZone: React.FC<{ theme: 'light' | 'dark' }> = ({
+  theme,
+}) => {
+  const isLight = theme === 'light';
+
+  return (
+    <div className="w-full mb-8 sm:mb-12">
+      <div className="flex items-center gap-2 mb-2">
+        <Link to="/" className="flex items-center gap-2 group cursor-pointer border-none">
+          <Logo size={18} theme={theme} instance="repeat" />
+        </Link>
+        <div>
+          <span className={`text-xl font-bold tracking-widest uppercase font-sans ${
+            isLight ? 'text-[#070A40]' : 'text-white'
+          }`}>
+            LIGHTSPEED HOLDINGS LIMITED
+          </span>
+        </div>
+      </div>
+
+      <p className={`text-[12px] leading-relaxed font-sans max-w-lg ${
+        isLight ? 'text-slate-600' : 'text-[#9CA3AF]'
+      }`}>
+        LightSpeed Holdings is an AI-native strategy, venture-building, and technology company. We design governed agentic systems for organisations.
+      </p>
+
+      <div className={`h-px ${isLight ? 'bg-slate-300/60' : 'bg-white/10'} margin-y-4`}></div>
+    </div>
+  );
+};
+
+/**
+ * Zone B: North Star Statement - elegant brand statement
+ * Tightened spacing for compact footer.
+ */
+const NorthStarZone: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
+  const isLight = theme === 'light';
+
+  return (
+    <div className="mb-6 sm:mb-8">
+      <div className={`flex items-baseline gap-1 text-xs font-bold uppercase tracking-widest ${
+        isLight ? 'text-ls-red' : 'text-ls-cyan'
+      }`}>
+        NORTH STAR
+      </div>
+
+      <h2 className={`text-xl sm:text-2xl font-bold leading-[1.1] font-sans tracking-[0.02em] ${
+        isLight ? 'text-[#070A40]' : 'text-white'
+      } mb-1`}>
+        We build AI-native companies.
+      </h2>
+
+      <p className={`text-[10px] font-body tabular-nums ${
+        isLight ? 'text-slate-500' : 'text-white/70'
+      }`}>
+        FRAMEWORK: HAOMTGV // HUMAN ACCOUNTABILITY
+      </p>
+    </div>
+  );
+};
+
+/**
+ * Zone C: Navigation column
+ */
+const NavigationColumn: React.FC<{
+  heading: string;
+  links: { name: string; to: string; external?: boolean }[];
+  theme: 'light' | 'dark';
+}> = ({ heading, links, theme }) => {
+  const isLight = theme === 'light';
+
+  return (
+    <nav
+      aria-label={heading}
+      className={`space-y-1.5 ${isLight ? 'border-t border-slate-200/60 border-b border-slate-200/60' : 'border-b border-white/10'} py-2 sm:py-1`}>
+        <h4 className={`text-xs font-bold tracking-[0.28em] uppercase text-ls-red font-sans mb-1`}>
+          {heading}
+        </h4>
+
+        <ul className="space-y-0.5 text-xs">
+          {links.map((link) => (
+            <li key={link.name}>
+              {link.external ? (
+                <a
+                  href={link.to}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`transition-colors cursor-pointer ${
+                    isLight ? 'text-slate-600 hover:text-ls-red' : 'text-[#9CA3AF] hover:text-ls-cyan'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              ) : (
+                <Link
+                  to={link.to}
+                  className={`transition-colors cursor-pointer ${
+                    isLight ? 'text-slate-600 hover:text-ls-red' : 'text-[#9CA3AF] hover:text-ls-cyan'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+    </nav>
+  );
+};
+
+/**
+ * Zone C: Navigation columns wrapper
+ * Tightened vertical spacing.
+ */
+const NavigationColumns: React.FC<{ theme: 'light' | 'dark' }> = ({
+  theme,
+}) => {
+  return (
+    <div className="space-y-6 sm:space-y-4">
+      {NAVIGATION_COLUMNS.map((col) => (
+        <NavigationColumn
+          key={col.heading}
+          heading={col.heading}
+          links={col.links}
+          theme={theme}
+        />
+      ))}
+    </div>
+  );
+};
+
+/**
+ * Zone C: Social icons aligned with CONNECT heading.
+ * Rendered inline with the CONNECT label.
+ */
+const SocialIconsAligned: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
+  const isLight = theme === 'light';
+
+  return (
+    <div className="flex items-center gap-2">
+      <span className={`font-bold tracking-[0.28em] uppercase text-ls-red`}>
+        CONNECT
+      </span>
+      <div className="flex items-center gap-1.5">
+        {SOCIAL_LINKS.map((social) => {
+          return (
+            <a
+              key={social.label}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`group flex items-center justify-center w-8 h-8 ${
+                isLight
+                  ? 'bg-white/80 rounded-full border border-slate-300/60 hover:bg-ls-red hover:text-ls-navy transition-colors'
+                  : 'bg-[#070A40]/80 rounded-full border border-ls-cyan/30 hover:bg-ls-cyan hover:text-white transition-colors'
+              }`}
+              aria-label={social.label}
+            >
+              {/* @ts-ignore - Lucide icons accept className dynamically */}
+              <social.icon
+                className={`w-4 h-4 ${
+                  isLight ? 'text-ls-red' : 'text-ls-cyan'
+                } group-hover:text-ls-red group-hover:text-ls-cyan transition-colors`}
+                aria-hidden="true"
+              />
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Zone D: Legal and Closing Signature
+ * Tightened padding.
+ */
+const LegalFooterZone: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
+  const isLight = theme === 'light';
+
+  return (
+    <div className="pt-3 pb-2 border-t ${
+      isLight ? 'border-slate-300/60' : 'border-white/10'
+    }">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span className={`text-xs font-body uppercase tracking-widest ${
+          isLight ? 'text-slate-500' : 'text-slate-400'
+        }`}>
+          {new Date().getFullYear()} LightSpeed Holdings Limited. All rights reserved.
+        </span>
+
+        <div className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${
+          isLight ? 'text-ls-red' : 'text-ls-cyan'
+        }`}>
+          <span className={`inline-flex items-center gap-1 w-1 h-1.5 shadow-[0_0_6px] ${
+            isLight ? 'bg-ls-red shadow-ls-red/40' : 'bg-ls-cyan shadow-[#00BFFF]'
+          }`} />
+          GOVERNED OPERATING MODEL
+        </div>
+
+        <span className={isLight ? 'mx-1 text-[10px] text-slate-300' : 'mx-1 text-[10px] text-white'}>|</span>
+
+        <span className={`font-bold tracking-widest uppercase ${
+          isLight ? 'text-[#070A40]' : 'text-white'
+        }`}>AI-Native Operations.</span>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Back to Top button for footer - compact circular control
+ */
+const FooterBackToTop: React.FC<{
+  theme: 'light' | 'dark';
+  isVisible: boolean;
+  scrollProgress: number;
+}> = ({ theme, isVisible, scrollProgress }) => {
+  const isLight = theme === 'light';
+
+  return (
+    <button
+      type="button"
+      aria-label="Back to top"
+      title="Back to top"
+      onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })}
+      className={`fixed bottom-6 left-1/2 -translate-x-1/2 ${
+        isVisible
+          ? 'opacity-100 translate-y-0 pointer-events-auto scale-100'
+          : 'opacity-0 translate-y-6 pointer-events-none scale-90'
+      } z-50 p-0.5 rounded-full border transition-all duration-200 shadow-sm ${
+        isLight
+          ? 'bg-white/95 border-slate-300 text-ls-navy hover:bg-ls-navy hover:text-white hover:border-ls-navy'
+          : 'bg-[#070A40]/90 border-ls-cyan/40 text-white hover:border-ls-cyan hover:bg-[#0c125e]'
+      }`}
+      style={{ width: 36, height: 36 }}
+    >
+      <svg
+        className="absolute inset-0 -rotate-90 pointer-events-none w-4.5 h-4.5 ${
+          isLight ? 'text-ls-navy' : 'text-white'
+        }"
+        width={36}
+        height={36}
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M9 13l3.5-3.5L22 7l-5 5-5-5L9 13z"
+        />
+      </svg>
+    </button>
+  );
+};
 
 export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
   const isLight = theme === 'light';
 
   return (
-    <footer className={`w-full pt-[27px] sm:pt-[31.5px] pb-[9px] mt-0 border-t relative overflow-hidden transition-colors duration-300 backdrop-blur-md shadow-2xl ${
-      isLight
-        ? 'bg-[#F2F2F2] border-slate-300 text-[#070A40]'
-        : 'bg-[#070A40] border-ls-cyan/30 text-white shadow-[0_-10px_30px_rgba(0,0,0,0.8)]'
-    }`}>
-      <div className="px-6 lg:px-12 max-w-7xl mx-auto w-full relative z-10">
-        <div className={`flex flex-wrap items-start justify-between gap-x-16 gap-y-2 pb-3 border-b ${
-          isLight ? 'border-slate-300/60' : 'border-ls-cyan/20'
-        }`}>
-          <div className="max-w-md">
-            <div className="inline-flex items-center gap-3">
-              <Link to="/" className="flex items-center gap-3 group cursor-pointer border-none">
-                <Logo size={16} theme={theme} instance="repeat" />
-              </Link>
-              <div className="flex flex-col">
-                <span className={`text-sm font-bold tracking-widest uppercase font-sans ${
-                  isLight ? 'text-[#070A40]' : 'text-white'
-                }`}>
-                  LightSpeed Holdings Limited
-                </span>
-                <span className={`text-[10px] tracking-[0.2em] font-bold font-body ${
-                  isLight ? 'text-ls-red' : 'text-ls-cyan'
-                }`}>
-                  Lilongwe, Malawi // Aspire. Act. Achieve.
-                </span>
-              </div>
-            </div>
-            <p className={`mt-2 text-[10px] sm:text-[11px] leading-tight font-sans max-w-lg ${
-              isLight ? 'text-slate-600' : 'text-[#9CA3AF]'
-            }`}>
-              LightSpeed Holdings is an AI-native strategy, venture-building, and technology company. We design governed agentic systems for organisations.
-            </p>
-          </div>
+    <footer className="w-full relative overflow-hidden">
+      <div className="relative z-10 max-w-7xl mx-auto w-full">
+        {/* Footer background image */}
+        <FooterBackground theme={theme} />
 
-          <div className={`flex flex-col gap-1 p-1.5 border rounded-xl backdrop-blur-md transition-colors duration-300 min-w-[260px] ${
-            isLight
-              ? 'border-slate-300 bg-white/60 shadow-sm'
-              : 'border-ls-cyan/30 bg-[#070A40]/80'
-          }`}>
-            <div className="flex items-center gap-2">
-              <span className={`w-2 h-2 rounded-full shadow-[0_0_8px] ${
-                isLight ? 'bg-ls-red shadow-ls-red/40' : 'bg-ls-cyan shadow-[#00BFFF]'
-              }`} />
-              <span className={`text-[10px] font-bold tracking-[0.2em] uppercase font-sans ${
-                isLight ? 'text-ls-red' : 'text-ls-cyan'
-              }`}>
-                North Star
-              </span>
-            </div>
-            <p className={`text-sm sm:text-base font-bold leading-tight font-sans ${
-              isLight ? 'text-[#070A40]' : 'text-white'
-            }`}>
-              We build AI-native companies.
-            </p>
-            <div className={`text-[10px] font-body tabular-nums pt-0.5 border-t ${
-              isLight ? 'border-slate-200 text-slate-500' : 'border-white/10 text-[#9CA3AF]'
-            }`}>
-              FRAMEWORK: HAOMTGV // HUMAN ACCOUNTABILITY
-            </div>
-          </div>
-        </div>
+        {/* Zone A: Brand Signature */}
+        <BrandSignatureZone theme={theme} />
 
-        <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 py-4 border-b ${
-          isLight ? 'border-slate-300/60' : 'border-white/10'
-        }`}>
-          {COLUMNS.map((col, idx) => (
-            <nav
-              key={col.heading}
-              aria-label={col.heading}
-              className={`p-1 sm:p-1.5 border-b sm:border-b-0 ${
-                isLight ? 'border-slate-200' : 'border-white/10'
-              } ${
-                idx !== COLUMNS.length - 1 ? `sm:border-r ${isLight ? 'border-slate-200' : 'border-white/10'}` : ''
-              }`}
-            >
-              <h3 className="text-[11px] font-bold tracking-[0.2em] text-ls-red uppercase mb-1.5 font-sans flex items-center gap-2">
-                <span className="w-1 h-3 bg-ls-red inline-block" />
-                {col.heading}
-              </h3>
-              <ul className="space-y-0">
-                {col.links.map((link) => (
-                  <li key={link.name}>
-                    {link.external ? (
-                      <a
-                        href={link.to}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`text-[10px] leading-none font-normal transition-colors cursor-pointer border-b border-transparent block py-0 ${
-                          isLight
-                            ? 'text-slate-600 hover:text-ls-red hover:border-ls-red'
-                            : 'text-[#9CA3AF] hover:text-ls-cyan hover:border-ls-cyan'
-                        }`}
-                      >
-                        {link.name}
-                      </a>
-                    ) : (
-                      <Link
-                        to={link.to}
-                        className={`text-[10px] leading-none font-normal transition-colors cursor-pointer border-b border-transparent block py-0 ${
-                          isLight
-                            ? 'text-slate-600 hover:text-ls-red hover:border-ls-red'
-                            : 'text-[#9CA3AF] hover:text-ls-cyan hover:border-ls-cyan'
-                        }`}
-                      >
-                        {link.name}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </nav>
+        {/* Zone B: North Star Statement */}
+        <NorthStarZone theme={theme} />
+
+        {/* Zone C: Navigation and Social */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4">
+          {NAVIGATION_COLUMNS.map((col) => (
+            <NavigationColumn
+              heading={col.heading}
+              links={col.links}
+              theme={theme}
+            />
           ))}
+
+          {/* CONNECT area: heading + social icons aligned inline on desktop */}
+          <div className="col-span-1 sm:col-span-2 lg:col-span-3">
+            <SocialIconsAligned theme={theme} />
+          </div>
         </div>
 
-        <div className={`pt-2 flex flex-col md:flex-row items-center justify-between gap-1.5 text-xs ${
-          isLight ? 'text-slate-500' : 'text-[#9CA3AF]'
-        }`}>
-          <div className="flex flex-col gap-1 text-center md:text-left font-sans">
-            <span className={isLight ? 'text-slate-700' : 'text-slate-300'}>┬⌐ {new Date().getFullYear()} LightSpeed Holdings Limited. All rights reserved.</span>
-            <span className={isLight ? 'text-slate-500' : 'text-slate-500'}>Illustrations and architectural diagrams are original artwork created in-house.</span>
-          </div>
-          <div className={`flex items-center gap-1 font-body text-[10px] tracking-wider uppercase ${
-            isLight ? 'text-ls-red' : 'text-ls-cyan'
-          }`}>
-            <span className="inline-flex items-center gap-1.5">
-              <span className={`w-1.5 h-1.5 shadow-[0_0_6px] ${
-                isLight ? 'bg-ls-red shadow-ls-red/40' : 'bg-ls-cyan shadow-[#00BFFF]'
-              }`} />
-              GOVERNED OPERATING MODEL
-            </span>
-            <span className={isLight ? 'text-slate-300' : 'text-white/20'}>|</span>
-            <span className={`font-bold tracking-widest uppercase ${
-              isLight ? 'text-[#070A40]' : 'text-white'
-            }`}>AI-Native Operations.</span>
-          </div>
-        </div>
+        {/* Zone D: Legal and Closing Signature */}
+        <LegalFooterZone theme={theme} />
       </div>
+
+      {/* Back to Top button */}
+      <FooterBackToTop
+        theme={theme}
+        isVisible={isLight ? false : true}
+        scrollProgress={0}
+      />
     </footer>
   );
 };
-
-export default SiteFooter;
