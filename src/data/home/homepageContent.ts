@@ -1,12 +1,14 @@
 /**
- * Homepage content registry — journey destinations and the six-slide
- * cinematic overture.
+ * Homepage content registry — the three editorial destination cards and the
+ * six-slide cinematic overture.
  *
  * This is the single source of truth for the homepage's editorial sequence.
  * Components import from here rather than hard-coding copy or image paths.
- * All imagery is existing LightSpeed artwork, optimised into the
- * `homepage-carousel-*` files; each slot keeps its intrinsic dimensions so
- * the frame can reserve space before the image loads.
+ *
+ * Replacing a card image: swap its `image.src` import below — the frame, alt
+ * text, ratio and dimensions stay in place. A missing or failed file
+ * resolves to the designed placeholder plate through
+ * `HomepageImagePlaceholder`, never a broken image.
  */
 
 import africaOrbit from '../../assets/images/homepage-carousel-01-africa-orbit.webp';
@@ -16,17 +18,37 @@ import humanAiCollaboration from '../../assets/images/homepage-carousel-04-human
 import africanInfrastructure from '../../assets/images/homepage-carousel-05-african-infrastructure.webp';
 import pharosLighthouse from '../../assets/images/homepage-carousel-06-pharos-lighthouse.webp';
 
-export interface HomepageJourneyDestination {
-  /** Stable section id for tests and anchor links. */
+import whatWeBuildHero from '../../assets/images/what-we-build-hero.webp';
+import whoWeAreArchitecture from '../../assets/images/who_hero_pure_arch_1793818071154.jpg';
+import pharosLighthouseCard from '../../assets/images/homepage-editorial-03-pharos.jpg';
+
+export interface HomepageEditorialImage {
+  /** Vite-resolved image URL. */
+  src: string;
+  /** Semantic alt text — describes the scene, not the layout. */
+  alt: string;
+  /** Display ratio intent for the reserved slot, e.g. "16 / 9". */
+  ratio: string;
+  width: number;
+  height: number;
+}
+
+export interface HomepageEditorialCard {
+  /** Stable card id for tests, anchors, and data attributes. */
   id: string;
   /** Two-digit editorial index. */
   number: string;
-  /** One-word orientation label shown above the destination title. */
+  /** Orientation label shown beside the index (uppercased in CSS). */
   orientation: string;
+  /** Destination page name. */
   title: string;
+  /** Editorial statement beneath the title. */
+  headline: string;
   description: string;
+  /** Existing route only — never a new path. */
   href: string;
-  linkLabel: string;
+  ctaLabel: string;
+  image: HomepageEditorialImage;
 }
 
 export interface HomepageCarouselImage {
@@ -45,60 +67,65 @@ export interface HomepageCarouselSlide {
 }
 
 /**
- * The five destinations in the customer journey. Copy describes what each
+ * The three editorial gateways on the homepage. Copy describes what each
  * surface contains; it does not claim client results, partnerships, or
- * performance outcomes.
+ * performance outcomes. The first entry renders as the large feature card
+ * in the asymmetric grid.
  */
-export const HOMEPAGE_JOURNEY: readonly HomepageJourneyDestination[] = [
+export const HOMEPAGE_EDITORIAL_CARDS: readonly HomepageEditorialCard[] = [
   {
     id: 'what-we-do',
     number: '01',
     orientation: 'Build',
     title: 'What We Do',
+    headline: 'We Build What Comes Next.',
     description:
-      'AI Company Builder, AI Venture Studios, and AI-native business operations — from strategy and architecture through implementation.',
+      'AI Company Builder, AI Venture Studios, and AI-native business operations. From strategy and architecture to implementation and intelligent execution.',
     href: '/what-we-do',
-    linkLabel: 'Explore what we build',
-  },
-  {
-    id: 'pharos',
-    number: '02',
-    orientation: 'Research',
-    title: 'Pharos',
-    description:
-      'Research, intelligence, governance, and strategic foresight from LightSpeed’s in-house thought-leadership practice.',
-    href: '/pharos',
-    linkLabel: 'Enter Pharos',
+    ctaLabel: 'Explore what we build',
+    image: {
+      src: whatWeBuildHero,
+      alt: 'Monumental enterprise campus at night, traced with cyan light and digital infrastructure',
+      ratio: '16 / 9',
+      width: 1916,
+      height: 821,
+    },
   },
   {
     id: 'who-we-are',
-    number: '03',
+    number: '02',
     orientation: 'Identity',
     title: 'Who We Are',
+    headline: 'Human Intent. Intelligent Execution.',
     description:
-      'Leadership, philosophy, people, and the operating model behind the work — including Calm Intelligence and human decision authority.',
+      'Discover the leadership, philosophy, principles, and operating architecture behind LightSpeed Holdings, including Calm Intelligence and human decision authority.',
     href: '/about',
-    linkLabel: 'Understand who we are',
+    ctaLabel: 'Understand who we are',
+    image: {
+      src: whoWeAreArchitecture,
+      alt: 'Symmetrical contemporary institutional campus at dusk, reflected in still water',
+      ratio: '16 / 9',
+      width: 1376,
+      height: 768,
+    },
   },
   {
-    id: 'insights',
-    number: '04',
-    orientation: 'Publish',
-    title: 'Insights',
+    id: 'pharos',
+    number: '03',
+    orientation: 'Research & Foresight',
+    title: 'Pharos',
+    headline: 'Intelligence. Perspective. Foresight.',
     description:
-      'Published research, perspectives, and field notes on governed agentic AI, intelligent organisations, and African AI economics.',
-    href: '/insights',
-    linkLabel: 'Read the research',
-  },
-  {
-    id: 'contact',
-    number: '05',
-    orientation: 'Converse',
-    title: 'Contact',
-    description:
-      'Start a qualifying conversation about building, governing, or scaling an AI-native capability.',
-    href: '/contact',
-    linkLabel: 'Start a conversation',
+      'Research, intelligence, governance, and strategic foresight exploring governed agentic AI, intelligent organisations, and the future of African enterprise.',
+    href: '/pharos',
+    ctaLabel: 'Explore Pharos',
+    image: {
+      src: pharosLighthouseCard,
+      alt: 'Digital lighthouse on a rocky coast at dusk, its beam crossing a networked sky',
+      ratio: '16 / 9',
+      width: 1672,
+      height: 941,
+    },
   },
 ] as const;
 

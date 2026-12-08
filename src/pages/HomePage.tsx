@@ -16,7 +16,7 @@ interface HomePageProps {
  * HomePage — three strategic sections in reading order:
  *
  *   01 Introduction       → Hero (executive introduction)
- *   02 The Journey        → JourneySection (cinematic carousel + five destinations)
+ *   02 The Journey        → JourneySection (cinematic overture + three editorial destination cards)
  *   03 Begin a Conversation → ClosingCTA (conversion frame)
  *
  * The outer <main id="main-content"> lives in SiteLayout; this page must not

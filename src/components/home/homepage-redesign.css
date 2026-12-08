@@ -181,101 +181,365 @@ html.js-ready .hpx-home .hp-hero-foot.hpx-hero-enter { animation-delay: 780ms; }
   opacity: 0.82;
 }
 
-/* ---------- Destination index ---------- */
-
-.hpx-journey-list {
-  display: flex;
-  flex-direction: column;
+/* The redesigned section head draws its own hairline on reveal instead of
+   carrying a static border, so the divider reads as a fine editorial line. */
+.hpx-editorial-head {
+  position: relative;
+  border-bottom: none;
 }
 
-.hpx-destination {
+.hpx-editorial-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--hpx-rule);
+  transform-origin: left;
+  transition: transform 900ms var(--hpx-ease) 180ms;
+}
+
+html.js-ready .hpx-editorial-head::after {
+  transform: scaleX(0);
+}
+
+html.js-ready .hpx-editorial-head.is-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Editorial destination cards — three image-led gateways ---------- */
+
+.hpx-editorial-grid {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 22px;
-  align-items: start;
-  padding-block: clamp(24px, 3vw, 38px);
-  border-bottom: 1px solid var(--hpx-rule);
-  text-decoration: none;
-  color: inherit;
-  transition: background-color 280ms var(--hpx-ease);
+  gap: clamp(14px, 1.6vw, 24px);
+  grid-template-columns: 1fr;
+  margin-top: clamp(34px, 4.5vw, 60px);
 }
 
-.hpx-destination:hover,
-.hpx-destination:focus-visible {
-  background: rgba(0, 191, 255, 0.05);
+/* Tablet: the feature becomes a full-width banner over two half cards. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hpx-editorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hpx-card-slot:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
-.hpx-destination-number {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--hp-cyan);
-  padding-top: 6px;
+/* Desktop: asymmetric editorial grid — one large feature, two mediums. */
+@media (min-width: 1024px) {
+  .hpx-editorial-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .hpx-card-slot:first-child {
+    grid-row: 1 / -1;
+  }
 }
 
-.hpx-destination-body {
+.hpx-card-slot {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
   min-width: 0;
 }
 
-.hpx-destination-orientation {
+.hpx-card {
+  --hpx-card-accent: var(--hp-cyan);
+
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: clamp(380px, 104vw, 470px);
+  padding: clamp(22px, 2.4vw, 40px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0 !important;
+  background: var(--hp-navy);
+  color: var(--hp-white);
+  text-decoration: none;
+  isolation: isolate;
+  transition: border-color 320ms var(--hpx-ease);
+}
+
+/* Fine editorial hairline that draws across the top edge on reveal. */
+.hpx-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 3;
+  background: var(--hpx-card-accent);
+  opacity: 0.6;
+  transform-origin: left;
+  transition: transform 760ms var(--hpx-ease) 260ms, opacity 300ms var(--hpx-ease);
+  pointer-events: none;
+}
+
+html.js-ready .hpx-card-slot .hpx-card::before {
+  transform: scaleX(0);
+}
+
+html.js-ready .hpx-card-slot.is-visible .hpx-card::before {
+  transform: scaleX(1);
+}
+
+/* Image plate: reserved, clipped, and wiped in behind the text. */
+.hpx-card-media {
+  z-index: 0;
+  transition: clip-path 900ms var(--hpx-ease);
+}
+
+html.js-ready .hpx-card-slot .hpx-card-media {
+  clip-path: inset(0 100% 0 0);
+}
+
+html.js-ready .hpx-card-slot.is-visible .hpx-card-media {
+  clip-path: inset(0 0 0 0);
+  transition-delay: 160ms;
+}
+
+.hpx-card-media img {
+  transform: scale(1);
+  transition: transform 900ms var(--hpx-ease);
+}
+
+/* Navy scrim — tuned per destination so each card has its own atmosphere. */
+.hpx-card-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 420ms var(--hpx-ease);
+}
+
+.hpx-card[data-card='what-we-do'] .hpx-card-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(7, 10, 64, 0.94) 0%,
+    rgba(7, 10, 64, 0.6) 40%,
+    rgba(7, 10, 64, 0.2) 72%,
+    rgba(7, 10, 64, 0.46) 100%
+  );
+}
+
+.hpx-card[data-card='who-we-are'] {
+  --hpx-card-accent: var(--hp-red);
+}
+
+.hpx-card[data-card='who-we-are'] .hpx-card-scrim {
+  background:
+    linear-gradient(120deg, rgba(7, 10, 64, 0.4), rgba(7, 10, 64, 0) 62%),
+    linear-gradient(
+      to top,
+      rgba(7, 10, 64, 0.92) 0%,
+      rgba(7, 10, 64, 0.52) 44%,
+      rgba(7, 10, 64, 0.14) 78%,
+      rgba(7, 10, 64, 0.42) 100%
+    );
+}
+
+.hpx-card[data-card='pharos'] .hpx-card-scrim {
+  background:
+    radial-gradient(120% 90% at 85% 8%, rgba(0, 191, 255, 0.18), rgba(7, 10, 64, 0) 55%),
+    linear-gradient(
+      to top,
+      rgba(7, 10, 64, 0.93) 0%,
+      rgba(7, 10, 64, 0.55) 42%,
+      rgba(7, 10, 64, 0.2) 74%,
+      rgba(7, 10, 64, 0.5) 100%
+    );
+}
+
+.hpx-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.5vw, 22px);
+  width: 100%;
+}
+
+.hpx-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hpx-card-number {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.62);
+  transition: color 300ms var(--hpx-ease);
+}
+
+.hpx-card-rule {
+  flex: 0 0 clamp(26px, 4vw, 54px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.32);
+  transform-origin: left;
+  transition: transform 700ms var(--hpx-ease) 420ms, background-color 300ms var(--hpx-ease);
+}
+
+html.js-ready .hpx-card-slot .hpx-card-rule {
+  transform: scaleX(0);
+}
+
+html.js-ready .hpx-card-slot.is-visible .hpx-card-rule {
+  transform: scaleX(1);
+}
+
+.hpx-card-orientation {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--hpx-ink-soft);
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 300ms var(--hpx-ease);
 }
 
-.hpx-destination-title {
-  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+.hpx-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hpx-card-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.4vw, 2.5rem);
   font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.06;
-  color: var(--hpx-ink);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: var(--hp-white);
+  transition: transform 420ms var(--hpx-ease);
 }
 
-.hpx-destination-description {
-  max-width: 56ch;
-  font-size: 0.9875rem;
-  line-height: 1.6;
-  color: var(--hpx-ink-soft);
+.hpx-card-headline {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.25vw, 1.3125rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.92);
 }
 
-.hpx-destination-action {
-  grid-column: 2;
+.hpx-card-description {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.78);
+  opacity: 0.86;
+  transition: opacity 320ms var(--hpx-ease);
+}
+
+.hpx-card-cta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 6px;
+  margin-top: 4px;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--hp-cyan);
 }
 
-.hpx-destination-arrow {
-  width: 15px;
-  height: 15px;
-  transition: transform 280ms var(--hpx-ease);
+.hpx-card-arrow {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform 320ms var(--hpx-ease);
 }
 
-.hpx-destination:hover .hpx-destination-arrow,
-.hpx-destination:focus-visible .hpx-destination-arrow {
-  transform: translate(3px, -3px);
+/* ---------- Hover / keyboard-focus: the same restrained treatment ---------- */
+
+.hpx-card:hover,
+.hpx-card:focus-visible {
+  border-color: rgba(0, 191, 255, 0.5);
 }
 
-@media (min-width: 900px) {
-  .hpx-destination {
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 0 34px;
+.hpx-card:hover::before,
+.hpx-card:focus-visible::before {
+  opacity: 1;
+}
+
+.hpx-card:hover .hpx-card-media img,
+.hpx-card:focus-visible .hpx-card-media img {
+  transform: scale(1.05);
+}
+
+.hpx-card:hover .hpx-card-scrim,
+.hpx-card:focus-visible .hpx-card-scrim {
+  opacity: 0.88;
+}
+
+.hpx-card:hover .hpx-card-title,
+.hpx-card:focus-visible .hpx-card-title {
+  transform: translateY(-4px);
+}
+
+.hpx-card:hover .hpx-card-arrow,
+.hpx-card:focus-visible .hpx-card-arrow {
+  transform: translateX(5px);
+}
+
+.hpx-card:hover .hpx-card-number,
+.hpx-card:focus-visible .hpx-card-number {
+  color: var(--hpx-card-accent);
+}
+
+.hpx-card:hover .hpx-card-rule,
+.hpx-card:focus-visible .hpx-card-rule {
+  background: var(--hpx-card-accent);
+}
+
+.hpx-card:hover .hpx-card-orientation,
+.hpx-card:focus-visible .hpx-card-orientation {
+  color: var(--hp-white);
+}
+
+.hpx-card:hover .hpx-card-description,
+.hpx-card:focus-visible .hpx-card-description {
+  opacity: 1;
+}
+
+/* ---------- Card heights and feature type per breakpoint ---------- */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hpx-card {
+    min-height: clamp(340px, 44vw, 420px);
   }
-  .hpx-destination-action {
-    grid-column: 3;
-    margin-top: 0;
+
+  .hpx-card-slot:first-child .hpx-card {
+    min-height: clamp(360px, 48vw, 460px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hpx-card {
+    min-height: clamp(300px, 24vw, 380px);
+  }
+
+  .hpx-card-slot:first-child .hpx-card-title {
+    font-size: clamp(2.2rem, 3.2vw, 3.4rem);
+  }
+
+  .hpx-card-slot:first-child .hpx-card-headline {
+    font-size: clamp(1.1875rem, 1.5vw, 1.5rem);
+  }
+
+  .hpx-card-slot:first-child .hpx-card-description {
+    font-size: 1rem;
+    max-width: 42ch;
   }
 }
 
@@ -614,10 +878,6 @@ html.js-ready .hpx-home .hp-hero-foot.hpx-hero-enter { animation-delay: 780ms; }
     display: none;
   }
 
-  .hpx-destination {
-    grid-template-columns: auto 1fr;
-  }
-
   .hpx-journey-head {
     padding-bottom: 30px;
   }
@@ -655,14 +915,43 @@ html.js-ready .hpx-home .hp-hero-foot.hpx-hero-enter { animation-delay: 780ms; }
     transition: none;
   }
 
-  .hpx-destination,
-  .hpx-destination-arrow,
+  .hpx-card,
+  .hpx-card::before,
+  .hpx-card-media,
+  .hpx-card-media img,
+  .hpx-card-scrim,
+  .hpx-card-title,
+  .hpx-card-number,
+  .hpx-card-rule,
+  .hpx-card-orientation,
+  .hpx-card-description,
+  .hpx-card-arrow,
+  .hpx-editorial-head::after,
   .hpx-scrollnav-link,
   .hpx-scrollnav-tick,
   .hpx-carousel-indicator,
   .hpx-carousel-indicator::after,
   .hpx-carousel-control {
     transition: none;
+  }
+
+  /* Reveal states resolve instantly: no image wipe, no line draw, and no
+     hover-driven motion on the editorial cards. */
+  html.js-ready .hpx-card-slot .hpx-card-media,
+  html.js-ready .hpx-card-slot .hpx-card-rule,
+  html.js-ready .hpx-card-slot .hpx-card::before,
+  html.js-ready .hpx-editorial-head::after {
+    clip-path: none !important;
+    transform: none !important;
+  }
+
+  .hpx-card:hover .hpx-card-media img,
+  .hpx-card:focus-visible .hpx-card-media img,
+  .hpx-card:hover .hpx-card-title,
+  .hpx-card:focus-visible .hpx-card-title,
+  .hpx-card:hover .hpx-card-arrow,
+  .hpx-card:focus-visible .hpx-card-arrow {
+    transform: none !important;
   }
 }
 
