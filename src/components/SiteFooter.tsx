@@ -1,7 +1,6 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '@/components/site/Logo.tsx';
-import { BackToTop } from '@/components/BackToTop';
 import { ImagePlaceholder } from '@/components/home/sections/ImagePlaceholder';
 import { Facebook, X as XIcon, Linkedin, ExternalLink } from 'lucide-react';
 
@@ -54,7 +53,7 @@ const NAVIGATION_COLUMNS = [
       { name: 'What We Do', to: '/what-we-do' },
       { name: 'HAOMTGV Framework', to: '/haomtgv' },
 	  { name: 'Pharos', to: '/insights' },
-	  { name: 'FAQ', to: '/faq' },
+      { name: 'FAQ', to: '/faq' },
     ],
   },
   {
@@ -255,7 +254,7 @@ const SocialIconsAligned: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) =>
               isLight ? 'text-ls-red' : 'text-ls-cyan'
             } group-hover:text-ls-red group-hover:text-ls-cyan transition-colors`}
             aria-hidden="true"
-          />
+        />
         </a>
       ))}
     </div>
@@ -279,105 +278,8 @@ const LegalFooterZone: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
         }`}>
           {new Date().getFullYear()} LightSpeed Holdings Limited. All rights reserved.
         </span>
-
-        <div className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${
-          isLight ? 'text-ls-red' : 'text-ls-cyan'
-        }`}>
-          <span className={`inline-flex items-center gap-1 w-1 h-1.5 shadow-[0_0_6px] ${
-            isLight ? 'bg-ls-red shadow-ls-red/40' : 'bg-ls-cyan shadow-[#00BFFF]'
-          }`} />
-          GOVERNED OPERATING MODEL
-        </div>
-
-        <span className={isLight ? 'mx-1 text-[10px] text-slate-300' : 'mx-1 text-[10px] text-white'}>|</span>
-
-        <span className={`font-bold tracking-widest uppercase ${
-          isLight ? 'text-[#070A40]' : 'text-white'
-        }`}>AI-Native Operations.</span>
       </div>
     </div>
-  );
-};
-
-/**
- * Back to Top button with circular progress indicator for footer - compact circular control
- */
-const FooterBackToTop: React.FC<{
-  theme: 'light' | 'dark';
-  isVisible: boolean;
-  scrollProgress: number;
-}> = ({ theme, isVisible, scrollProgress }) => {
-  const isLight = theme === 'light';
-
-  // Circular progress parameters (compact footer size)
-  const size = 36;
-  const strokeWidth = 3;
-  const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const normalizedProgress = isVisible ? scrollProgress / 100 : 0;
-  const strokeDashoffset = circumference - normalizedProgress * circumference;
-
-  return (
-    <button
-      type="button"
-      aria-label="Back to top"
-      title="Back to top"
-      onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }) }
-      className={`fixed bottom-6 left-1/2 -translate-x-1/2 ${
-        isVisible
-          ? 'opacity-100 translate-y-0 pointer-events-auto scale-100'
-          : 'opacity-0 translate-y-6 pointer-events-none scale-90'
-      } z-50 p-0.5 rounded-full border transition-all duration-200 shadow-sm ${
-        isLight
-          ? 'bg-white/95 border-slate-300 text-ls-navy hover:bg-ls-navy hover:text-white hover:border-ls-navy'
-          : 'bg-[#070A40]/90 border-ls-cyan/40 text-white hover:border-ls-cyan hover:bg-[#0c125e]'
-      }`}
-      style={{ width: size, height: size }}
-    >
-      {/* Circular Progress Track and Fill */}
-      <svg
-        className="absolute inset-0 -rotate-90 pointer-events-none w-full h-full"
-        width={size}
-        height={size}
-        viewBox="0 0 36 36"
-      >
-        {/* Background track circle */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke={isLight ? 'rgba(7, 10, 64, 0.1)' : 'rgba(255, 255, 255, 0.12)'}
-          strokeWidth={strokeWidth}
-        />
-        {/* Animated Progress circle */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke={isLight ? '#070A40' : '#00BFFF'}
-          strokeWidth={strokeWidth}
-          strokeDasharray={circumference}
-          strokeDashoffset={strokeDashoffset}
-          strokeLinecap="round"
-        />
-      </svg>
-
-      {/* Center Arrow Icon */}
-      <svg
-        className="absolute inset-0 -rotate-90 pointer-events-none w-4 h-4 ${
-          isLight ? 'text-ls-navy' : 'text-white'
-        }"
-        width={24}
-        height={24}
-        viewBox="0 0 24 24"
-      >
-        <path
-          d="M9 13l3.5-3.5L22 7l-5 5-5-5L9 13z"
-        />
-      </svg>
-    </button>
   );
 };
 
@@ -411,13 +313,6 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
         {/* Zone D: Legal and Closing Signature */}
         <LegalFooterZone theme={theme} />
       </div>
-
-      {/* Back to Top button */}
-      <FooterBackToTop
-        theme={theme}
-        isVisible={isLight ? false : true}
-        scrollProgress={0}
-      />
     </footer>
   );
 };
