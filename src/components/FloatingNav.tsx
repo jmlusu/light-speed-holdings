@@ -12,12 +12,17 @@ interface FloatingNavProps {
 export const NAV_LINKS = [
   { name: 'Home', href: '/' },
   { name: 'What We Do', href: '/what-we-do' },
-  { name: 'Pharos', href: '/insights' },
+  { name: 'Pharos', href: '/pharos' },
   { name: 'Who We Are', href: '/about' },
 ] as const;
 
 const isActivePath = (pathname: string, href: string): boolean =>
-  href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+  href === '/'
+    ? pathname === '/'
+    : pathname === href ||
+      pathname.startsWith(`${href}/`) ||
+      // Pharos owns the research library at /insights and /insights/:slug too.
+      (href === '/pharos' && (pathname === '/insights' || pathname.startsWith('/insights/')));
 
 export const FloatingNav: React.FC<FloatingNavProps> = ({
   theme = 'dark',
