@@ -25,7 +25,7 @@ Router: `createBrowserRouter` (react-router-dom ^7.18.3), root `SiteLayout`, chi
 | `/solutions/:slug` | `SolutionDetailPage` | Solution detail (from `siteContent.solutions`) |
 | `/industries/:slug` | `IndustryDetailPage` | Industry detail (from `siteContent.industries`) |
 | `/technology` | `TechnologyPage` | Stack / governance |
-| `/insights` | `InsightsPage` | Pharos content |
+| `/insights` | `PharosPage` (merged; `/insights` redirects to `/pharos`) | Pharos content |
 | `/about` | `AboutPage` | Company |
 | `/ai-company-builder` | `AiCompanyBuilderPage` | **Product surface — keep** |
 | `/ask` | `AskLightSpeed` | **Product surface (component route) — keep** |

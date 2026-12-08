@@ -198,7 +198,12 @@ def test_velocity_net_of_pauses(project: Path, monkeypatch: pytest.MonkeyPatch) 
 
 def test_correction_ratio_measurement_only(project: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _write_tracker(project, _base_tracker())
-    now = "2026-11-07T12:00:00+00:00"
+    # The collector filters audit events to the trailing 30d from wall-clock
+    # now, so the timestamp must be relative — a fixed date silently falls out
+    # of the window and the KPI degrades to no_data.
+    from datetime import datetime, timedelta, timezone
+
+    now = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
     events = [_audit_event("tool_call", now) for _ in range(10)]
     events.append(_audit_event("hitl_denied", now))
     _stub_audit(monkeypatch, events)
