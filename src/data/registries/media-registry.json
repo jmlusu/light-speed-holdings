@@ -544,7 +544,7 @@
       "origin": "Unknown; the AVIF variant was expected to be generated from src/assets/images/footer_futuristic_waterfront_cityscape_at_twilight.png by scripts/maintenance/generate-media-variants.mjs but the output file is not present in public/.",
       "licence": "Owned by LightSpeed Holdings Limited",
       "disclosure": "AVIF variant expected from source raster; not present in public/ output."
-    }
+    },
     {
       "id": "glyph-memory",
       "path": "/assets/diagrams/micro-illustrations/glyph-memory.svg",
