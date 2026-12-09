@@ -73,7 +73,7 @@ function LeftColumn({ activeIndex }: { activeIndex: number | null }) {
         OPERATING FRAMEWORK
       </p>
       <h1
-        id="haomtgv-title"
+        id="haomtgv-blueprint-title"
         className="mt-4 font-display text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-6xl xl:text-7xl"
         style={{
           animation: 'ls-hero-drop-text 0.7s ease-out backwards',

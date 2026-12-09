@@ -4,7 +4,6 @@ import { WhatWeDoHero } from '../components/whatwedo/WhatWeDoHero';
 import { CompanyBuilderSection } from '../components/whatwedo/CompanyBuilderSection';
 import { DeliverablesSection } from '../components/whatwedo/DeliverablesSection';
 import { TransformationSection } from '../components/whatwedo/TransformationSection';
-import { SixCapabilitiesSection } from '../components/whatwedo/SixCapabilitiesSection';
 import { DeliveryPathwaySection } from '../components/whatwedo/DeliveryPathwaySection';
 import { UseCasePreviews } from '../components/whatwedo/UseCasePreviews';
 import { AudienceSection } from '../components/whatwedo/AudienceSection';
@@ -32,10 +31,6 @@ export const WhatWeDoPage: React.FC<WhatWeDoPageProps> = ({ theme, onRequestBrie
       <DeliverablesSection theme={theme} />
       <TransformationSection theme={theme} />
 
-      <div id="integrated-capabilities" className="wwd-anchor">
-        <SixCapabilitiesSection theme={theme} />
-      </div>
-
       <DeliveryPathwaySection theme={theme} />
       <UseCasePreviews theme={theme} />
       <AudienceSection theme={theme} />
@@ -48,7 +43,6 @@ export const WhatWeDoPage: React.FC<WhatWeDoPageProps> = ({ theme, onRequestBrie
         primaryActionHref="/contact"
         secondaryActionText="Explore Pharos"
         secondaryActionHref="/insights"
-        editorial
       />
     </div>
   </div>

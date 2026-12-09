@@ -1,5 +1,6 @@
 import React from 'react';
 
+import audienceFoundersImage from '../../assets/images/audience_founders_entrepreneurs.jpeg';
 import { PlacedMedia } from './PlacedMedia';
 
 interface AudienceSectionProps {
@@ -20,6 +21,10 @@ const AUDIENCES: Audience[] = [
     title: 'Founders and entrepreneurs',
     value:
       'Turn a venture thesis into an operating company — with the strategy, product and agent workforce to launch.',
+    image: {
+      src: audienceFoundersImage,
+      alt: 'Founders and entrepreneurs building an AI-native venture: early team, product direction and operating model taking shape.',
+    },
     slot: 'audience-founders',
     subject:
       'Founders and entrepreneurs building an AI-native venture: early team, product direction and operating model taking shape.',
@@ -72,9 +77,8 @@ const AUDIENCES: Audience[] = [
 ];
 
 /**
- * Section 8 — who we work with. Retains the approved audience photography
- * where it fits and uses one deliberate placeholder where no approved asset
- * exists yet.
+ * Section 8 — who we work with. Uses the approved audience photography for
+ * every card.
  */
 export const AudienceSection: React.FC<AudienceSectionProps> = ({ theme }) => {
   const tone = theme === 'light' ? 'light' : 'dark';

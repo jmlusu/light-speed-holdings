@@ -4,16 +4,8 @@ import '@testing-library/jest-dom';
 import { MemoryRouter } from 'react-router-dom';
 import { HaomtgvPage } from '../../pages/HAOMTGVPage';
 
-/**
- * HAOMTGV framework page contract.
- *
- * The prototype redesign replaced the old seven-pillar card grid with a hero +
- * four narrative sections (paradigm, dimensions explorer, governance matrix,
- * closed-loop execution) + a closing CTA. These assertions cover the page's
- * semantic structure and its links, not its decorative Tailwind tokens.
- */
-
 const mockOnRequestBriefing = vi.fn();
+const PILLAR_LABELS = ['Select Human Authority', 'Select Agents', 'Select Orchestration', 'Select Memory', 'Select Tools', 'Select Governance', 'Select Value'];
 
 const renderPage = (theme: 'light' | 'dark' = 'dark') =>
   render(
@@ -23,123 +15,72 @@ const renderPage = (theme: 'light' | 'dark' = 'dark') =>
   );
 
 describe('HaomtgvPage', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
+  beforeEach(() => vi.clearAllMocks());
 
-  it('renders the hero eyebrow "OPERATING ARCHITECTURE" in red', () => {
-    renderPage('dark');
-    const eyebrow = screen.getByText('OPERATING ARCHITECTURE');
-    expect(eyebrow.parentElement).toHaveClass('text-ls-red');
-  });
-
-  it('renders the page H1 with id="haomtgv-title"', () => {
-    renderPage('light');
-    const h1 = screen.getByRole('heading', { level: 1 });
-    expect(h1).toHaveAttribute('id', 'haomtgv-title');
-    expect(h1).toHaveTextContent('H-A-O-M-T-G-V');
-  });
-
-  it('renders the hero subtitle naming human authority and measured value', () => {
-    renderPage('dark');
-    expect(
-      screen.getByText('Human Authority. Governed Agents. Measured Value.'),
-    ).toBeInTheDocument();
-  });
-
-  it('renders the official tagline badge', () => {
-    renderPage('dark');
+  it('renders the redesigned hero and canonical proposition', () => {
+    renderPage();
+    expect(screen.getByText('Operating Architecture')).toHaveClass('text-ls-cyan');
+    expect(screen.getByRole('heading', { level: 1, name: /Architecture Behind AI-Native Companies/i })).toHaveAttribute('id', 'haomtgv-title');
+    expect(screen.getByText('Human Authority. Governed Agents. Measured Value.')).toBeInTheDocument();
     expect(screen.getByText('ASPIRE. ACT. ACHIEVE.')).toBeInTheDocument();
   });
 
-  it('renders a three-segment brand bar at the top and bottom of the page', () => {
+  it('renders the architectural thesis and integrated system sections', () => {
+    renderPage();
+    expect(screen.getByRole('heading', { name: 'AI Executes. Humans Decide.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'An Integrated System. Not Seven Isolated Components.' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Relationship between human authority, governed execution, and measurable value')).toBeInTheDocument();
+  });
+
+  it('renders seven canonical dimensions in order', () => {
+    renderPage();
+    const buttons = PILLAR_LABELS.map((label) => screen.getByRole('button', { name: new RegExp(label, 'i') }));
+    expect(buttons.map((button) => button.textContent?.trim().charAt(0))).toEqual(['H', 'A', 'O', 'M', 'T', 'G', 'V']);
+    expect(document.getElementById('dimensions-explorer')).toBeInTheDocument();
+  });
+
+  it('updates the dimension detail panel when a dimension is selected', () => {
+    renderPage();
+    const governance = screen.getByRole('button', { name: /Select Governance/i });
+    fireEvent.click(governance);
+    expect(governance).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByRole('heading', { level: 3, name: 'Governance' }).length).toBeGreaterThan(0);
+    expect(screen.getByText('How do we control agents?')).toBeInTheDocument();
+    expect(screen.getByText('No control plane; agents run unchecked.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Select Human Authority' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('keeps governance and execution content functional', () => {
     renderPage('light');
-    const bars = document.querySelectorAll('div[style*="background-color"]');
-    // 3 segments in the hero + 3 in the closing brand bar.
-    expect(bars.length).toBe(6);
+    expect(document.getElementById('governance-matrix')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Autonomy Without Losing Control.' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: /five-tier human approval matrix/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'From Human Intent to Measurable Outcomes.' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Closed-Loop AI Pipeline Diagram/i })).toBeInTheDocument();
   });
 
-  it('renders the hero action buttons and anchors', () => {
-    renderPage('dark');
-    expect(
-      screen.getByRole('button', { name: /Request Architecture Briefing/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Explore 7 Dimensions/i })).toHaveAttribute(
-      'href',
-      '#dimensions-explorer',
-    );
-    expect(screen.getByRole('link', { name: /Approval Matrix/i })).toHaveAttribute(
-      'href',
-      '#governance-matrix',
-    );
+  it('opens the briefing flow from both page CTAs', () => {
+    renderPage();
+    const ctas = screen.getAllByRole('button', { name: /Request an Architecture Briefing/i });
+    fireEvent.click(ctas[0]);
+    fireEvent.click(ctas[1]);
+    expect(mockOnRequestBriefing).toHaveBeenCalledTimes(2);
+    expect(mockOnRequestBriefing).toHaveBeenLastCalledWith(expect.stringContaining('HAOMTGV Operating Architecture Briefing'));
   });
 
-  it('requests an architecture briefing from the hero CTA', () => {
-    renderPage('dark');
-    fireEvent.click(screen.getByRole('button', { name: /Request Architecture Briefing/i }));
-    expect(mockOnRequestBriefing).toHaveBeenCalledTimes(1);
-    expect(mockOnRequestBriefing).toHaveBeenCalledWith(
-      expect.stringContaining('HAOMTGV Operating Architecture Briefing'),
-    );
+  it('provides stable navigation anchors and enterprise links', () => {
+    renderPage();
+    expect(screen.getByRole('link', { name: /Explore the Architecture/i })).toHaveAttribute('href', '#dimensions-explorer');
+    expect(screen.getByRole('link', { name: /^What We Do$/i })).toHaveAttribute('href', '/what-we-do');
+    expect(screen.getByRole('link', { name: /AI Assessment/i })).toHaveAttribute('href', '/ai-assessment');
+    expect(screen.getByRole('link', { name: /Pharos/i })).toHaveAttribute('href', '/pharos');
+    expect(screen.getByRole('link', { name: /Explore What We Do/i })).toHaveAttribute('href', '/what-we-do');
   });
 
-  it('renders the architectural paradigm section', () => {
-    renderPage('dark');
-    expect(screen.getByText('ARCHITECTURE PRINCIPLES')).toBeInTheDocument();
-    expect(
-      screen.getByText('Governed Enterprise Execution'),
-    ).toBeInTheDocument();
-  });
-
-  it('renders the seven-dimensions explorer anchor target', () => {
-    renderPage('dark');
-    expect(screen.getByText('THE SEVEN DIMENSIONS')).toBeInTheDocument();
-    expect(screen.getByText('Unified Operating Architecture')).toBeInTheDocument();
-    expect(document.getElementById('dimensions-explorer')).not.toBeNull();
-  });
-
-  it('renders the five-tier governance matrix anchor target', () => {
-    renderPage('dark');
-    expect(screen.getByText('CONTINUOUS GOVERNANCE')).toBeInTheDocument();
-    expect(screen.getByText('The Five-Tier Human Approval Matrix')).toBeInTheDocument();
-    expect(document.getElementById('governance-matrix')).not.toBeNull();
-  });
-
-  it('renders the closed-loop execution section', () => {
-    renderPage('light');
-    expect(screen.getByText('CLOSED-LOOP EXECUTION')).toBeInTheDocument();
-    expect(screen.getByText('How the Architecture Executes Work')).toBeInTheDocument();
-  });
-
-  it('renders the closing CTA with the canonical primary label', () => {
-    renderPage('dark');
-    expect(screen.getByText('ENTERPRISE DEPLOYMENT')).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'Ready to Deploy Governed AI in Your Organization?',
-      }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Contact Us/i })).toBeInTheDocument();
-  });
-
-  it('renders the related architectural links', () => {
-    renderPage('dark');
-    expect(screen.getByRole('link', { name: /Sectors/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Solutions/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /What We Do/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Pharos/i })).toBeInTheDocument();
-  });
-
-  it('applies the light theme hero gradient', () => {
-    renderPage('light');
-    const hero = screen.getByRole('heading', { level: 1 }).closest('section');
-    expect(hero).toHaveClass('from-ls-navy');
-  });
-
-  it('applies the dark theme hero gradient', () => {
-    renderPage('dark');
-    const hero = screen.getByRole('heading', { level: 1 }).closest('section');
-    expect(hero).toHaveClass('from-ls-navy-dark');
+  it('uses the correct theme surface classes', () => {
+    const { container, rerender } = renderPage('light');
+    expect(container.querySelector('main')).toHaveClass('bg-ls-grey-light');
+    rerender(<MemoryRouter><HaomtgvPage theme="dark" onRequestBriefing={mockOnRequestBriefing} /></MemoryRouter>);
+    expect(container.querySelector('main')).toHaveClass('bg-[#050B1A]');
   });
 });
