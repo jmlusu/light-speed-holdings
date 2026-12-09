@@ -482,6 +482,14 @@
       "disclosure": "none"
     },
     {
+      "id": "logo-full-transparent",
+      "path": "/brand/logo/logo-full-transparent.png",
+      "kind": "logo",
+      "origin": "Authored brand logo committed to the repo at public/brand/logo/logo-full-transparent.png; the mark is governed by src/docs/design/LIGHTSPEED_ORGANIZATION_DESIGN_SYSTEM.md.",
+      "licence": "Owned by LightSpeed Holdings Limited",
+      "disclosure": "none"
+    },
+    {
       "id": "content-founder-portrait",
       "path": "/assets/images/jack_mlusu_placeholder.jpg",
       "kind": "missing",
