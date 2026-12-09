@@ -164,12 +164,13 @@ describe('site media registry', () => {
     // Phase 1 homepage art-direction redesign (orchestration lattice, governance
     // control room, mission-vision leapfrog, HAOMTGV pillars).
     // Plus 2 additional entries (glyph-memory, content-who-we-are-hero).
-    // Breakdown by kind: 51 ai-generated, 8 illustration, 8 logo, 1 missing.
+    // Plus 1 additional entry (logo-full-transparent, homepage carousel brand stamp).
+    // Breakdown by kind: 51 ai-generated, 9 logo, 8 illustration, 1 missing.
     expect(
       registry.assets.length,
-      `media-registry.json should hold exactly 69 assets; found ${registry.assets.length}. ` +
+      `media-registry.json should hold exactly 70 assets; found ${registry.assets.length}. ` +
         'Update the registry and this pinned count together.',
-    ).toBe(69);
+    ).toBe(70);
   });
 
   it('covers every image path referenced by site source and index.html', () => {
