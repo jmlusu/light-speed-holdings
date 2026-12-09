@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import {
+  HOMEPAGE_CAROUSEL_LOGO,
   HOMEPAGE_CAROUSEL_SLIDES,
   type HomepageCarouselSlide,
 } from '../../data/home/homepageContent';
@@ -41,7 +42,7 @@ const useReducedMotion = (): boolean => {
  * visitor explicitly resumes it. Reduced-motion visitors get a manual-only
  * carousel with instant transitions.
  *
- * The six image sources live in `src/data/home/homepageContent.ts`; this
+ * The image sources live in `src/data/home/homepageContent.ts`; this
  * component only positions them. Every slot resolves through
  * `HomepageImagePlaceholder`, so removing an image degrades to a designed
  * plate rather than a broken frame.
@@ -161,7 +162,7 @@ export const HomepageCarousel: React.FC<HomepageCarouselProps> = ({
       data-theme={theme}
       role="region"
       aria-roledescription="carousel"
-      aria-label="LightSpeed Holdings in six images"
+      aria-label={`LightSpeed Holdings in ${slideCount} images`}
       tabIndex={0}
       onKeyDown={onKeyDown}
       onMouseEnter={() => setHovered(true)}
@@ -204,6 +205,20 @@ export const HomepageCarousel: React.FC<HomepageCarouselProps> = ({
               />
 
               <div className="hpx-carousel-scrim" aria-hidden="true" />
+
+              {/* Brand stamp overlaid on every slide. Decorative — the carousel
+                  region and each slide already carry their own accessible names. */}
+              <img
+                className="hpx-carousel-logo"
+                src={HOMEPAGE_CAROUSEL_LOGO}
+                alt=""
+                aria-hidden="true"
+                width={1024}
+                height={1024}
+                loading={slideIndex < 2 ? 'eager' : 'lazy'}
+                decoding="async"
+                draggable={false}
+              />
 
               <figcaption className="hpx-carousel-caption">
                 <p className="hpx-carousel-kicker">

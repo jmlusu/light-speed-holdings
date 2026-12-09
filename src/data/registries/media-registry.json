@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "description": "Registry of every image the public site renders, with origin, licence and disclosure status.",
-  "lastUpdated": "2026-11-13",
+  "lastUpdated": "2026-12-09",
   "assets": [
     {
       "id": "content-agent-network-topology",

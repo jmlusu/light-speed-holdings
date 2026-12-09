@@ -619,6 +619,21 @@ html.js-ready .hpx-card-slot.is-visible .hpx-card-rule {
     linear-gradient(to right, rgba(7, 10, 64, 0.5), rgba(7, 10, 64, 0) 55%);
 }
 
+/* Brand stamp carried by every slide: the full LightSpeed logo on
+   transparency. The artwork fills ~70% of its canvas, so the box is sized
+   (>=172 px) to keep the visible mark at or above the brand minimum of 120 px
+   wide. Kept clear of the caption (bottom-left) and the kicker, and rendered
+   without effects on the mark itself (design system §4.2). */
+.hpx-carousel-logo {
+  position: absolute;
+  top: clamp(20px, 3vw, 44px);
+  right: clamp(20px, 3vw, 44px);
+  z-index: 3;
+  width: clamp(172px, 15vw, 240px);
+  height: auto;
+  pointer-events: none;
+}
+
 .hpx-carousel-caption {
   position: absolute;
   left: 0;
