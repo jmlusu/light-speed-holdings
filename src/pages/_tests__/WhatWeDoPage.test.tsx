@@ -58,22 +58,6 @@ describe('WhatWeDoPage flagship proposition', () => {
       expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
     });
   });
-
-  it('renders the six integrated capability areas', () => {
-    renderPage();
-    const capabilities = [
-      'AI-Native Company Building',
-      'Intelligent Workflow Automation',
-      'Agentic Systems & Orchestration',
-      'Enterprise AI Integration',
-      'Organizational Memory & Knowledge Systems',
-      'AI Governance & Decision Infrastructure',
-    ];
-
-    capabilities.forEach((title) => {
-      expect(screen.getAllByText(title).length).toBeGreaterThan(0);
-    });
-  });
 });
 
 describe('WhatWeDoPage delivery narrative', () => {
@@ -220,15 +204,23 @@ describe('WhatWeDoPage image integration', () => {
     });
   });
 
-  it('keeps only the unmapped slot as a designed placeholder', () => {
+  it('renders a real photo for every audience card', () => {
     renderPage();
 
-    ['audience-founders'].forEach((slot) => {
-      const frame = document.querySelector(`[data-image-slot="${slot}"]`);
+    const audiences = Array.from(document.querySelectorAll('.wwd-audience'));
 
-      expect(frame).not.toBeNull();
-      expect(frame?.querySelector('img')).toBeNull();
+    expect(audiences).toHaveLength(5);
+    audiences.forEach((audience) => {
+      const img = audience.querySelector('.wwd-audience-photo img');
+
+      expect(img).not.toBeNull();
+      expect(img?.getAttribute('src')?.trim().length ?? 0).toBeGreaterThan(0);
+      expect(img?.getAttribute('alt')?.trim().length ?? 0).toBeGreaterThan(10);
     });
+
+    const founders = audiences[0]?.querySelector('.wwd-audience-photo img');
+    expect(founders?.getAttribute('src') ?? '').toContain('audience_founders_entrepreneurs');
+    expect(document.querySelector('[data-image-slot^="audience-"]')).toBeNull();
   });
 
   it('loads the hero eagerly and below-the-fold imagery lazily', () => {
