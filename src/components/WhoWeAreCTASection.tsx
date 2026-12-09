@@ -23,7 +23,11 @@ export const WhoWeAreCTASection: React.FC<WhoWeAreCTASectionProps> = ({ theme })
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
         <div className="lg:col-span-7">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] text-ls-red">
+          <span
+            className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] ${
+              isLight ? 'text-ls-red-ink' : 'text-ls-red-bright'
+            }`}
+          >
             <span className="w-2 h-2 bg-ls-red" aria-hidden="true" />
             Partner With LightSpeed
           </span>
@@ -40,7 +44,7 @@ export const WhoWeAreCTASection: React.FC<WhoWeAreCTASectionProps> = ({ theme })
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2.5 px-8 py-4 bg-ls-red text-white font-bold text-xs tracking-[0.2em] uppercase transition-all hover:bg-ls-navy hover:text-white"
+            className="inline-flex items-center gap-2.5 px-8 py-4 bg-ls-red-cta text-white font-bold text-xs tracking-[0.2em] uppercase transition-colors hover:bg-ls-navy hover:text-white"
           >
             <span>Contact Us</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

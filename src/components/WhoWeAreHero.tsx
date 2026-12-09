@@ -25,7 +25,11 @@ export const WhoWeAreHero: React.FC<WhoWeAreHeroProps> = ({ theme }) => {
         <div className="lg:col-span-7 space-y-8">
           <div className="inline-flex items-center gap-3">
             <span className="w-2 h-2 bg-ls-red" aria-hidden="true" />
-            <span className="text-xs font-bold uppercase tracking-[0.28em] text-ls-red">
+            <span
+              className={`text-xs font-bold uppercase tracking-[0.28em] ${
+                isLight ? 'text-ls-red-ink' : 'text-ls-red-bright'
+              }`}
+            >
               The AI-Native Company Builder
             </span>
           </div>
@@ -49,7 +53,11 @@ export const WhoWeAreHero: React.FC<WhoWeAreHeroProps> = ({ theme }) => {
           <div className="flex flex-wrap items-center gap-6 pt-2">
             <a
               href="#founder"
-              className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase text-ls-cyan border-b border-ls-cyan/40 pb-1.5 hover:gap-4 transition-all"
+              className={`inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase border-b pb-1.5 hover:gap-4 transition-all ${
+                isLight
+                  ? 'text-ls-cyan-ink border-ls-cyan-ink/40'
+                  : 'text-ls-cyan border-ls-cyan/40'
+              }`}
             >
               Our story
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -68,15 +76,11 @@ export const WhoWeAreHero: React.FC<WhoWeAreHeroProps> = ({ theme }) => {
             />
             <div
               className={`absolute inset-0 bg-gradient-to-t ${
-                isLight ? 'from-ls-navy/40 to-transparent' : 'from-ls-navy/70 to-transparent'
+                isLight ? 'from-ls-navy/75 to-transparent' : 'from-ls-navy/70 to-transparent'
               }`}
               aria-hidden="true"
             />
-            <figcaption
-              className={`absolute bottom-4 left-4 right-4 flex justify-between text-[10px] font-bold tracking-[0.24em] uppercase ${
-                isLight ? 'text-white' : 'text-white'
-              }`}
-            >
+            <figcaption className="absolute bottom-4 left-4 right-4 flex justify-between gap-4 text-[10px] font-bold tracking-[0.24em] uppercase text-white">
               <span>Lilongwe, Malawi</span>
               <span>AI-Native</span>
             </figcaption>

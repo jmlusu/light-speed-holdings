@@ -12,6 +12,14 @@
       "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
     },
     {
+      "id": "content-aspire-act-achieve-progression",
+      "path": "/assets/images/aspire_act_achieve_progression_1793818085912.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/aspire_act_achieve_progression_1793818085912.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
+    },
+    {
       "id": "content-audience-business-leaders",
       "path": "/assets/images/audience_business_leaders_1793515174408.avif",
       "kind": "ai-generated",
@@ -560,6 +568,14 @@
       "origin": "Authored SVG in repo (public/assets/diagrams/micro-illustrations/glyph-memory.svg): hand-authored 64x64 line-art paths, no embedded raster and no editor metadata; data/media/registry.ts records attribution 'LightSpeed Holdings Design Team' and honestyTier 'proven-in-house'.",
       "licence": "Owned by LightSpeed Holdings Limited",
       "disclosure": "none"
+    },
+    {
+      "id": "content-who-hero-pure-arch",
+      "path": "/assets/images/who_hero_pure_arch_1793818071154.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/who_hero_pure_arch_1793818071154.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified. It is used on the About page as labelled abstract architecture, not as a portrait of any person."
     },
     {
       "id": "content-who-we-are-hero",
