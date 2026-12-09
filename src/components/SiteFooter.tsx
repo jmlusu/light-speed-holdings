@@ -95,7 +95,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
               </div>
 
               <p className="text-xs sm:text-[13px] text-slate-300/85 leading-relaxed max-w-md">
-                AI-native strategy, venture-building, and technology company designing governed agentic systems for organisations.
+                AI-native strategy, venture-building, and technology company.
               </p>
             </div>
 
