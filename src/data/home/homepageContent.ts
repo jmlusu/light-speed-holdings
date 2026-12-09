@@ -17,10 +17,14 @@ import enterpriseArchitecture from '../../assets/images/homepage-carousel-03-ent
 import humanAiCollaboration from '../../assets/images/homepage-carousel-04-human-ai-collaboration.webp';
 import africanInfrastructure from '../../assets/images/homepage-carousel-05-african-infrastructure.webp';
 import pharosLighthouse from '../../assets/images/homepage-carousel-06-pharos-lighthouse.webp';
+import fullLogo from '../../assets/images/Full_logo.png';
 
 import whatWeBuildHero from '../../assets/images/what-we-build-hero.webp';
 import whoWeAreArchitecture from '../../assets/images/who_hero_pure_arch_1793818071154.jpg';
 import pharosLighthouseCard from '../../assets/images/homepage-editorial-03-pharos.jpg';
+
+/** Brand stamp overlaid on every cinematic overture slide (slides 1–6). */
+export const HOMEPAGE_CAROUSEL_LOGO = fullLogo;
 
 export interface HomepageEditorialImage {
   /** Vite-resolved image URL. */
@@ -52,7 +56,9 @@ export interface HomepageEditorialCard {
 }
 
 export interface HomepageCarouselImage {
+  /** Vite-resolved image URL. */
   src: string;
+  /** Semantic alt text — describes the scene, not the layout. */
   alt: string;
   width: number;
   height: number;
