@@ -14,6 +14,7 @@ export const MissionVisionValuesSection: React.FC<MissionVisionValuesSectionProp
   const isLight = theme === 'light';
   const bodyText = isLight ? 'text-ls-grey-dark' : 'text-slate-300';
   const headingInk = isLight ? 'text-ls-navy' : 'text-white';
+  const accentInk = isLight ? 'text-ls-red-ink' : 'text-ls-red-bright';
 
   return (
     <section
@@ -22,7 +23,7 @@ export const MissionVisionValuesSection: React.FC<MissionVisionValuesSectionProp
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-4">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] text-ls-red">
+          <span className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] ${accentInk}`}>
             <span className="w-2 h-2 bg-ls-red" aria-hidden="true" />
             Our Foundation
           </span>
@@ -88,6 +89,24 @@ export const MissionVisionValuesSection: React.FC<MissionVisionValuesSectionProp
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-14 lg:mt-20">
+        <figure className="relative overflow-hidden aspect-[16/7]">
+          <img
+            src="/assets/images/mission_vision_leapfrog_1793818114075.avif"
+            alt="Abstract leapfrog composition of ascending forms — decorative imagery"
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-ls-navy/75 via-transparent to-transparent"
+            aria-hidden="true"
+          />
+          <figcaption className="absolute bottom-5 left-5 right-5 text-[10px] font-bold tracking-[0.24em] uppercase text-white sm:text-xs">
+            Mission sets the constraint. Vision sets the direction.
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

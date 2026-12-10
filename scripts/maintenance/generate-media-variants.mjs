@@ -39,8 +39,8 @@ const DRY = process.argv.includes("--dry-run");
 const FORCE = process.argv.includes("--force");
 
 /**
- * Per-variant ceiling in KB. These 35 images are full-width section and card
- * imagery, so they sit under the hero budget rather than the thumbnail one.
+ * Per-variant ceiling in KB. These committed sources are full-width section and
+ * card imagery, so they sit under the hero budget rather than the thumbnail one.
  * A variant above this fails the run: raise it only with a documented reason,
  * because the ceiling is the whole point of publishing derivatives.
  */
@@ -57,6 +57,7 @@ const AVIF = { quality: 50, effort: 4 };
  */
 const SOURCES = [
   "agent_network_topology_1793816821318",
+  "aspire_act_achieve_progression_1793818085912",
   "audience_business_leaders_1793515174408",
   "audience_partners_1793515174751",
   "audience_policy_makers_1793515176396",
@@ -91,6 +92,7 @@ const SOURCES = [
   "val_prop_bg_night_1793997847272",
   "whitepaper_a_cover_clean_1793817703115",
   "whitepaper_b_cover_clean_1793817739118",
+  "who_hero_pure_arch_1793818071154",
 ];
 
 const kb = (bytes) => bytes / 1024;

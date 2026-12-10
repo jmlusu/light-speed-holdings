@@ -1,13 +1,14 @@
 import React from 'react';
 import { WhoWeAreHero } from '../components/WhoWeAreHero';
 import { FounderSection } from '../components/FounderSection';
+import { ConsultingDisciplineSection } from '../components/ConsultingDisciplineSection';
 import { OperatingModelSection } from '../components/OperatingModelSection';
 import { WhyMalawiSadcSection } from '../components/WhyMalawiSadcSection';
+import { PhilosophySection } from '../components/PhilosophySection';
 import { MissionVisionValuesSection } from '../components/MissionVisionValuesSection';
 import { WhoWeAreCTASection } from '../components/WhoWeAreCTASection';
 import { BigImageSection } from '../components/site/BigImageSection';
 import { Reveal } from '../motion';
-import { humanAuthorityStatement } from '../data/shipped/company';
 import './about.css';
 
 interface AboutPageProps {
@@ -18,44 +19,36 @@ interface AboutPageProps {
 /**
  * /about — identity, philosophy, and trust.
  *
- * Establishes confidence in the company behind the work. Articulates
- * ASPIRE. ACT. ACHIEVE. meaningfully, explains Calm Intelligence in
- * operational terms, and makes the principle "AI executes. Humans decide."
- * explicit.
+ * Establishes confidence in the company behind the work by first establishing
+ * the record behind the founder: the Accenture years in Washington, D.C., the
+ * named Fortune 500 and public-sector engagements, the engineering education,
+ * and the research discipline that preceded both. Then the operating model,
+ * the regional argument, the Calm Intelligence philosophy ("AI executes.
+ * Humans decide." is rendered from the canonical statement, not retyped), and
+ * mission, vision and values.
  *
- * Honour: canonical data from company-registry.yaml, data/shipped/company.ts,
- * and registries. No invented credentials or outcomes.
+ * Honour: founder facts come from `data/shipped/founder.ts`, which cites the
+ * master resume and biography; company facts come from company-registry.yaml
+ * and data/shipped/company.ts. No invented credentials or outcomes.
  */
 export const AboutPage: React.FC<AboutPageProps> = ({ theme, onRequestBriefing }) => {
   return (
     <div className="about-page">
-      <Reveal variant="fade"><BigImageSection theme={theme} src="/assets/images/who_we_are_hero_1793818055715.avif" alt="LightSpeed corporate identity" caption="ASPIRE. ACT. ACHIEVE." cinematic /></Reveal>
+      <Reveal variant="fade">
+        <BigImageSection
+          theme={theme}
+          src="/assets/images/who_we_are_hero_1793818055715.avif"
+          alt="LightSpeed corporate identity"
+          caption="ASPIRE. ACT. ACHIEVE."
+          cinematic
+        />
+      </Reveal>
       <Reveal><WhoWeAreHero theme={theme} /></Reveal>
       <Reveal><FounderSection theme={theme} /></Reveal>
+      <Reveal><ConsultingDisciplineSection theme={theme} /></Reveal>
       <Reveal><OperatingModelSection theme={theme} /></Reveal>
       <Reveal><WhyMalawiSadcSection theme={theme} /></Reveal>
-
-      {/* Philosophy section — ASPIRE. ACT. ACHIEVE. and Calm Intelligence */}
-      <Reveal>
-        <section className="hp-section hp-light" style={{ marginTop: '48px' }} aria-labelledby="hp-philosophy-title">
-          <div className="hp-wrap">
-            <div className="hp-kicker-row">
-              <span className="hp-dot" aria-hidden="true" />
-              <span className="hp-kicker hp-cyan">Philosophy</span>
-            </div>
-            <h2 id="hp-philosophy-title" className="hp-h2">Calm Intelligence: Human-Directed Governance</h2>
-            <p className="hp-body-lg">
-              Calm Intelligence is our operating philosophy: AI executes. Humans decide.
-              Every agent action operates within human-set boundaries. The Human CEO
-              owns operational intent and final decision authority. No client-facing
-              deliverable ships without human sign-off. Governance is not a brake on
-              adoption — it is the precondition that makes adoption safe, accountable,
-              and sustainable from Malawi to SADC and beyond.
-            </p>
-          </div>
-        </section>
-      </Reveal>
-
+      <Reveal><PhilosophySection theme={theme} /></Reveal>
       <Reveal><MissionVisionValuesSection theme={theme} /></Reveal>
       <Reveal><WhoWeAreCTASection theme={theme} /></Reveal>
     </div>

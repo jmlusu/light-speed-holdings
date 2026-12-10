@@ -9,7 +9,7 @@ const STATS = [
   { value: `${companyIdentity.totalRoles}+`, label: 'Operating Roles' },
   { value: '7', label: 'HAOMTGV Layers' },
   { value: '5', label: 'Human Approval Tiers' },
-  { value: '181', label: 'Engagements Delivered' },
+  { value: `${companyIdentity.departmentCount}`, label: 'Departments' },
 ];
 
 /**
@@ -21,6 +21,7 @@ export const OperatingModelSection: React.FC<OperatingModelSectionProps> = ({ th
   const isLight = theme === 'light';
   const statInk = isLight ? 'text-ls-navy' : 'text-white';
   const secondaryText = isLight ? 'text-ls-grey-dark' : 'text-slate-300';
+  const accentInk = isLight ? 'text-ls-red-ink' : 'text-ls-red-bright';
 
   return (
     <section
@@ -31,7 +32,7 @@ export const OperatingModelSection: React.FC<OperatingModelSectionProps> = ({ th
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-5 space-y-6">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] text-ls-red">
+          <span className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] ${accentInk}`}>
             <span className="w-2 h-2 bg-ls-red" aria-hidden="true" />
             Operating Model
           </span>
@@ -39,8 +40,8 @@ export const OperatingModelSection: React.FC<OperatingModelSectionProps> = ({ th
             Built to scale.
           </h2>
           <p className={`text-base md:text-lg leading-relaxed max-w-md ${secondaryText}`}>
-            A governed, autonomous operating model with measurable roles, layers, tiers and
-            delivered engagements.
+            A governed, autonomous operating model with measurable roles, layers, approval tiers
+            and departments — every number sourced from the company registry, not from a pitch.
           </p>
         </div>
 

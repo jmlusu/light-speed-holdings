@@ -135,14 +135,14 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                           href={item.to}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 hover:text-[#00BFFF] transition-colors duration-150"
+                          className="inline-flex items-center gap-1 text-slate-300/85 hover:text-[#00BFFF] transition-colors duration-150"
                         >
                           {item.name}
                         </a>
                       ) : (
                         <Link
                           to={item.to}
-                          className="inline-block hover:text-[#00BFFF] transition-colors duration-150"
+                          className="inline-block text-slate-300/85 hover:text-[#00BFFF] transition-colors duration-150"
                         >
                           {item.name}
                         </Link>
