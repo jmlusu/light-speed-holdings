@@ -139,12 +139,6 @@ export const UseCasePreviews: React.FC<UseCasePreviewsProps> = () => {
           </p>
         </header>
 
-        <p className="wwd-notice">
-          All examples below are editorial previews. No client names, testimonials, performance
-          statistics or completed projects are implied. Editorial illustrations accompany five
-          previews; the remaining image slots are reserved for approved case-study imagery.
-        </p>
-
         <div className="wwd-usecases">
           {USE_CASES.map((useCase, index) => (
             <article
@@ -167,7 +161,6 @@ export const UseCasePreviews: React.FC<UseCasePreviewsProps> = () => {
                   <span className="wwd-index" aria-hidden="true">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="wwd-label">Editorial preview</span>
                 </div>
                 <h3
                   id={`wwd-usecase-${useCase.slot}-title`}
