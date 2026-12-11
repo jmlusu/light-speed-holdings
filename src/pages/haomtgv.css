@@ -519,13 +519,29 @@
 }
 
 /* ---------- Hero ---------- */
+/* Fixed navy stage in both themes — same token block as .hgv-band--ink, so
+   headline/body colour never follows the page theme onto a navy ground. */
 .haomtgv-page .hgv-hero {
+  --hgv-fg: var(--hgv-white);
+  --hgv-muted: rgba(255, 255, 255, 0.82);
+  --hgv-rule: rgba(255, 255, 255, 0.16);
+  --hgv-kicker: var(--hgv-cyan);
+  --hgv-accent: var(--hgv-cyan);
+  --hgv-opposite: var(--hgv-navy);
   position: relative;
   padding-top: 112px;
   padding-bottom: 0;
   background: var(--hgv-navy);
   color: var(--hgv-white);
   overflow: hidden;
+}
+
+/* Headings inside the fixed navy stage are white in both themes. */
+.dark .haomtgv-page .hgv-hero h1,
+.haomtgv-page .hgv-hero h1,
+.haomtgv-page .hgv-hero h2,
+.haomtgv-page .hgv-hero h3 {
+  color: var(--hgv-white);
 }
 
 .haomtgv-page .hgv-hero > .hgv-wrap:first-child {
@@ -601,9 +617,21 @@
     position: absolute;
     inset: 0;
     z-index: 1;
+    /* Hold near-solid navy across the full text measure (which reaches ~62%
+       at 1440 and ~76% at 1080) and only clear where the plate should read.
+       The previous stops fell to 0.52 by 58%, which let the bright buildings
+       sit directly behind the headline. */
     background:
-      linear-gradient(90deg, #070a40 0%, rgba(7, 10, 64, 0.94) 34%, rgba(7, 10, 64, 0.52) 58%, rgba(7, 10, 64, 0.08) 100%),
-      linear-gradient(0deg, rgba(7, 10, 64, 0.55) 0%, transparent 42%);
+      linear-gradient(
+        90deg,
+        #070a40 0%,
+        #070a40 50%,
+        rgba(7, 10, 64, 0.97) 68%,
+        rgba(7, 10, 64, 0.82) 78%,
+        rgba(7, 10, 64, 0.4) 89%,
+        rgba(7, 10, 64, 0.05) 100%
+      ),
+      linear-gradient(0deg, rgba(7, 10, 64, 0.78) 0%, rgba(7, 10, 64, 0.3) 26%, transparent 52%);
     pointer-events: none;
   }
 
@@ -632,7 +660,7 @@
   max-width: 40rem;
   font-size: 1rem;
   line-height: 1.72;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .haomtgv-page .hgv-tagline {
