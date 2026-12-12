@@ -163,7 +163,7 @@ describe('HaomtgvPage', () => {
     expect(
       within(governance).getByText('Canonical seven-tool boundary'),
     ).toBeInTheDocument();
-    expect(within(governance).getRole('region', { name: /one worked example/i })).toBeInTheDocument();
+    expect(within(governance).getByRole('region', { name: /one worked example/i })).toBeInTheDocument();
     // The live walkthrough component is mounted from the page
     expect(screen.getByRole('region', { name: /five-tier approval/i })).toBeInTheDocument();
   });
