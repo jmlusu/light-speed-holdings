@@ -1682,12 +1682,29 @@
   stroke-width: 1.6;
 }
 
-.haomtgv-page .hgv-life-label {
-  fill: var(--hgv-muted);
-  font-size: 9px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 700;
+/* Light-mode: ensure node labels have sufficient contrast against white surfaces */
+.haomtgv-page[data-theme='light'] .hgv-life-label {
+  fill: var(--hgv-navy) !important;
+  font-weight: 700 !important;
+}
+
+.haomtgv-page[data-theme='light'] .hgv-life-node--human .hgv-life-label {
+  fill: var(--hgv-red) !important;
+}
+
+/* Improve legibility of station names and details inside the lifecycle nodes */
+.haomtgv-page[data-theme='light'] .hgv-life-node .hgv-sys-node-name {
+  fill: var(--hgv-navy) !important;
+  font-weight: 700 !important;
+}
+
+.haomtgv-page[data-theme='light'] .hgv-life-node .hgv-sys-node-role {
+  fill: var(--hgv-muted) !important;
+}
+
+/* Human nodes: use red for label contrast */
+.haomtgv-page[data-theme='light'] .hgv-life-node--human .hgv-sys-node-name {
+  fill: var(--hgv-red) !important;
 }
 
 /* ---------- Business outcomes (section 08) ---------- */

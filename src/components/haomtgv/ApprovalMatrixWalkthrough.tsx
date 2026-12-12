@@ -92,6 +92,7 @@ export const ApprovalMatrixWalkthrough: React.FC<ApprovalMatrixWalkthroughProps>
       }`}>
         claim.five-tier-approval · claim.four-governance-gates · claim.append-only-audit-trails
       </p>
+      <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: '<ApprovalMatrixWalkthrough></ApprovalMatrixWalkthrough>' }} />
     </section>
   );
 };

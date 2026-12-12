@@ -62,8 +62,8 @@ export const HeroSection: React.FC<HeroProps> = ({ onRequestBriefing }) => (
 
     <div className="hgv-stage">
       <Visual
-        image={HAOMTGV_IMAGES.towerStack}
-        slot="haomtgv-tower-stack"
+        image={HAOMTGV_IMAGES.hero}
+        slot="haomtgv-hero"
         className="hgv-stage-plate"
         annotation="01 / Hero"
         loading="eager"
