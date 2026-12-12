@@ -743,7 +743,7 @@
   }
 }
 
-/* ---------- Thesis (section 02) ---------- */
+/* ---------- Operating philosophy (section 02) ---------- */
 .haomtgv-page .hgv-thesis {
   margin-top: 64px;
   display: grid;
@@ -805,8 +805,10 @@
 }
 
 /* ---------- Dimensions (section 03) ---------- */
+/* The branded tower plate is square; cap it so it never dominates the row. */
 .haomtgv-page .hgv-dims-overview {
   margin-top: 48px;
+  max-width: 720px;
 }
 
 .haomtgv-page .hgv-dims-overview .hgv-visual-caption {
@@ -833,12 +835,13 @@
     padding-block: 52px;
   }
 
-  /* Alternate the letterform side without inventing a second layout. */
-  .haomtgv-page .hgv-dim:nth-child(even) .hgv-dim-figure {
+  /* Alternate the letterform side without inventing a second layout. Each
+     card is wrapped in a reveal div, so match through the wrapper. */
+  .haomtgv-page .hgv-dims > *:nth-child(even) .hgv-dim-figure {
     order: 2;
   }
 
-  .haomtgv-page .hgv-dim:nth-child(even) .hgv-dim-body {
+  .haomtgv-page .hgv-dims > *:nth-child(even) .hgv-dim-body {
     order: 1;
   }
 }
@@ -925,6 +928,28 @@
   color: var(--hgv-muted);
 }
 
+/* How the dimension connects to the other six — never in isolation. */
+.haomtgv-page .hgv-dim-rel {
+  margin: 16px 0 0;
+  max-width: 44rem;
+  padding-left: 14px;
+  border-left: 1px solid var(--hgv-rule);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--hgv-muted);
+}
+
+.haomtgv-page .hgv-dim-rel-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hgv-kicker);
+}
+
 /* ---------- Diagrams ---------- */
 .haomtgv-page .hgv-diagram {
   width: 100%;
@@ -940,19 +965,14 @@
 }
 
 @media (min-width: 760px) {
-  /* Relationship lists stay visible beside the diagram: they carry the
-     explicit statements the SVG only labels. */
-  .haomtgv-page .hgv-diagram--mobile:not(.hgv-roles) {
+  /* The SVG diagrams carry the full model from the tablet breakpoint up;
+     the ordered lists are the phone fallback so labels stay legible. */
+  .haomtgv-page .hgv-diagram--mobile {
     display: none;
   }
 
   .haomtgv-page .hgv-diagram--desktop {
     display: block;
-  }
-
-  .haomtgv-page .hgv-roles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 40px;
   }
 }
 
@@ -1122,6 +1142,96 @@
   font-weight: 700;
 }
 
+/* Category eyebrow printed inside every system node. */
+.haomtgv-page .hgv-sys-cat {
+  fill: var(--hgv-kicker);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* Memory band: shared context that feeds the stages above it. */
+.haomtgv-page .hgv-sys-band rect {
+  fill: var(--hgv-surface);
+  stroke: var(--hgv-rule);
+  stroke-width: 1;
+}
+
+.haomtgv-page .hgv-sys-node--governance rect {
+  stroke: var(--hgv-red);
+  stroke-width: 1.6;
+}
+
+/* Dotted cyan = shared organisational context. */
+.haomtgv-page .hgv-sys-path--context {
+  stroke: var(--hgv-cyan);
+  stroke-width: 1.3;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+/* Solid red = a transition governance controls. */
+.haomtgv-page .hgv-sys-path--accent {
+  stroke: var(--hgv-red);
+  stroke-width: 1.4;
+}
+
+.haomtgv-page .hgv-sys-path-label--accent {
+  fill: var(--hgv-red);
+}
+
+.haomtgv-page .hgv-key--context {
+  background: repeating-linear-gradient(90deg, var(--hgv-cyan) 0 2px, transparent 2px 7px);
+}
+
+/* The fixed light band keeps diagram plates white so navy labels hold
+   contrast in both themes (the theme surface would be navy in dark mode). */
+.haomtgv-page .hgv-band--paper .hgv-thesis-diagram {
+  background: var(--hgv-white);
+}
+
+.haomtgv-page .hgv-band--paper .hgv-sys-node rect,
+.haomtgv-page .hgv-band--paper .hgv-sys-band rect,
+.haomtgv-page .hgv-band--paper .hgv-auth-node rect,
+.haomtgv-page .hgv-band--paper .hgv-auth-card rect,
+.haomtgv-page .hgv-band--paper .hgv-auth-strip {
+  fill: var(--hgv-white);
+}
+
+/* Restrained diagram motion: dashed feedback connectors march, and nodes
+   activate in sequence, only while their diagram is on screen — and only
+   when the visitor has not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .haomtgv-page .ls-reveal.is-visible .hgv-sys-path--flow {
+    animation: hgv-march 1.6s linear infinite;
+  }
+
+  .haomtgv-page .ls-reveal.is-visible .hgv-svg .hgv-sys-node,
+  .haomtgv-page .ls-reveal.is-visible .hgv-svg .hgv-sys-band,
+  .haomtgv-page .ls-reveal.is-visible .hgv-svg .hgv-auth-node,
+  .haomtgv-page .ls-reveal.is-visible .hgv-svg .hgv-auth-card,
+  .haomtgv-page .ls-reveal.is-visible .hgv-svg .hgv-gov-station,
+  .haomtgv-page .ls-reveal.is-visible .hgv-svg .hgv-life-node {
+    animation: hgv-node-in 460ms ease both;
+  }
+}
+
+@keyframes hgv-march {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes hgv-node-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* Closed-loop diagram */
 .haomtgv-page .hgv-loop-track {
   fill: none;
@@ -1209,6 +1319,16 @@
   color: var(--hgv-kicker);
 }
 
+.haomtgv-page .hgv-roles-cat {
+  display: block;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hgv-kicker);
+}
+
 .haomtgv-page .hgv-roles-name,
 .haomtgv-page .hgv-steps-title {
   display: block;
@@ -1291,7 +1411,130 @@
   fill: var(--hgv-cyan);
 }
 
-/* ---------- Governance (section 05) ---------- */
+/* ---------- Human authority (section 05) ---------- */
+.haomtgv-page .hgv-mandate {
+  margin-top: 56px;
+  display: grid;
+  gap: 44px;
+}
+
+@media (min-width: 1024px) {
+  .haomtgv-page .hgv-mandate {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 64px;
+  }
+}
+
+.haomtgv-page .hgv-mandate-figure {
+  position: relative;
+}
+
+.haomtgv-page .hgv-mandate-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-mandate-item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px 0 20px;
+  border-bottom: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-mandate-index {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--hgv-kicker);
+  padding-top: 4px;
+}
+
+.haomtgv-page .hgv-mandate-item h3 {
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  color: var(--hgv-fg);
+}
+
+.haomtgv-page .hgv-mandate-item p {
+  margin: 7px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--hgv-muted);
+}
+
+/* Authority diagram: human column, delegated-mandate boundary, personas. */
+.haomtgv-page .hgv-auth-node rect,
+.haomtgv-page .hgv-auth-card rect,
+.haomtgv-page .hgv-auth-strip {
+  fill: var(--hgv-surface);
+  stroke: var(--hgv-rule);
+  stroke-width: 1;
+}
+
+.haomtgv-page .hgv-auth-name {
+  fill: var(--hgv-fg);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.haomtgv-page .hgv-auth-boundary {
+  fill: none;
+  stroke: var(--hgv-red);
+  stroke-width: 1.2;
+  stroke-dasharray: 7 6;
+  opacity: 0.85;
+}
+
+.haomtgv-page .hgv-auth-boundary-label {
+  fill: var(--hgv-red);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.haomtgv-page .hgv-auth-path {
+  fill: none;
+  stroke: var(--hgv-cyan);
+  stroke-width: 1.4;
+}
+
+.haomtgv-page .hgv-auth-path--escalate {
+  stroke: var(--hgv-red);
+  stroke-dasharray: 6 4;
+}
+
+.haomtgv-page .hgv-auth-path--reject {
+  stroke: var(--hgv-red);
+  stroke-dasharray: 3 4;
+}
+
+.haomtgv-page .hgv-auth-junction {
+  fill: var(--hgv-cyan);
+}
+
+.haomtgv-page .hgv-auth-gate-label {
+  fill: var(--hgv-red);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.haomtgv-page .hgv-auth-note {
+  fill: var(--hgv-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* ---------- Governance (section 06) ---------- */
 .haomtgv-page .hgv-gov {
   margin-top: 56px;
   display: grid;
@@ -1349,12 +1592,68 @@
   color: var(--hgv-muted);
 }
 
+/* Governance diagram: control rails across the track, evidence bus below. */
+.haomtgv-page .hgv-gov-banner {
+  fill: var(--hgv-kicker);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.haomtgv-page .hgv-gov-rail-label {
+  fill: var(--hgv-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.haomtgv-page .hgv-gov-track {
+  fill: none;
+  stroke: var(--hgv-rule);
+  stroke-width: 2;
+}
+
+/* Red dashed rail = policy applied at every transition. */
+.haomtgv-page .hgv-gov-rail {
+  fill: none;
+  stroke: var(--hgv-red);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+  opacity: 0.9;
+}
+
+.haomtgv-page .hgv-gov-station--human {
+  stroke: var(--hgv-red);
+  stroke-width: 1.6;
+}
+
+.haomtgv-page .hgv-gov-sub {
+  fill: var(--hgv-muted);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+/* Every stage taps down into the append-only evidence bus. */
+.haomtgv-page .hgv-gov-drop {
+  fill: none;
+  stroke: var(--hgv-cyan);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  opacity: 0.75;
+}
+
+.haomtgv-page .hgv-gov-bus {
+  fill: none;
+  stroke: var(--hgv-cyan);
+  stroke-width: 1.5;
+}
+
 /* The walkthrough is its own band edge; give it air without a card. */
 .haomtgv-page .hgv-gov-walkthrough {
   margin-top: 56px;
 }
 
-/* ---------- Execution (section 06) ---------- */
+/* ---------- Operating lifecycle (section 07) ---------- */
 .haomtgv-page .hgv-exec-note {
   margin-top: 22px;
   max-width: 52rem;
@@ -1365,30 +1664,56 @@
   color: var(--hgv-muted);
 }
 
-/* ---------- Enterprise (section 07) ---------- */
-.haomtgv-page .hgv-ent {
+/* Lifecycle diagram: a closed rectangular circuit of seven stations. */
+.haomtgv-page .hgv-life-track {
+  fill: none;
+  stroke: var(--hgv-rule);
+  stroke-width: 1.5;
+}
+
+.haomtgv-page .hgv-life-node rect {
+  fill: var(--hgv-surface);
+  stroke: var(--hgv-rule);
+  stroke-width: 1;
+}
+
+.haomtgv-page .hgv-life-node--human rect {
+  stroke: var(--hgv-red);
+  stroke-width: 1.6;
+}
+
+.haomtgv-page .hgv-life-label {
+  fill: var(--hgv-muted);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* ---------- Business outcomes (section 08) ---------- */
+.haomtgv-page .hgv-outcomes {
   margin-top: 56px;
   display: grid;
   gap: 44px;
 }
 
 @media (min-width: 1024px) {
-  .haomtgv-page .hgv-ent {
+  .haomtgv-page .hgv-outcomes {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: start;
     gap: 60px;
   }
 
-  .haomtgv-page .hgv-ent-figure {
+  .haomtgv-page .hgv-outcomes-figure {
     order: 2;
   }
 
-  .haomtgv-page .hgv-ent-body {
+  .haomtgv-page .hgv-outcomes-body {
     order: 1;
   }
 }
 
-.haomtgv-page .hgv-cap-list {
+.haomtgv-page .hgv-outcome-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1397,18 +1722,18 @@
 }
 
 @media (min-width: 700px) {
-  .haomtgv-page .hgv-cap-list {
+  .haomtgv-page .hgv-outcome-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 40px;
   }
 }
 
-.haomtgv-page .hgv-cap {
+.haomtgv-page .hgv-outcome {
   padding: 20px 0 22px;
   border-bottom: 1px solid var(--hgv-rule);
 }
 
-.haomtgv-page .hgv-cap-name {
+.haomtgv-page .hgv-outcome-name {
   display: flex;
   align-items: baseline;
   gap: 10px;
@@ -1418,7 +1743,7 @@
   color: var(--hgv-fg);
 }
 
-.haomtgv-page .hgv-cap-name::before {
+.haomtgv-page .hgv-outcome-name::before {
   content: '';
   width: 7px;
   height: 7px;
@@ -1427,14 +1752,14 @@
   transform: translateY(-2px);
 }
 
-.haomtgv-page .hgv-cap-detail {
+.haomtgv-page .hgv-outcome-detail {
   margin: 7px 0 0 17px;
   font-size: 0.86rem;
   line-height: 1.55;
   color: var(--hgv-muted);
 }
 
-.haomtgv-page .hgv-ent-links {
+.haomtgv-page .hgv-outcome-links {
   margin-top: 30px;
   display: flex;
   flex-wrap: wrap;
@@ -1443,7 +1768,7 @@
   border-top: 1px solid var(--hgv-rule);
 }
 
-.haomtgv-page .hgv-ent-link {
+.haomtgv-page .hgv-outcome-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1458,19 +1783,19 @@
   transition: border-color 180ms ease, color 180ms ease;
 }
 
-.haomtgv-page .hgv-ent-link svg {
+.haomtgv-page .hgv-outcome-link svg {
   width: 13px;
   height: 13px;
   flex: none;
   color: var(--hgv-kicker);
 }
 
-.haomtgv-page .hgv-ent-link:hover,
-.haomtgv-page .hgv-ent-link:focus-visible {
+.haomtgv-page .hgv-outcome-link:hover,
+.haomtgv-page .hgv-outcome-link:focus-visible {
   border-bottom-color: var(--hgv-kicker);
 }
 
-/* ---------- Closing (section 08) ---------- */
+/* ---------- Closing (section 09) ---------- */
 .haomtgv-page .hgv-closing {
   position: relative;
   padding-bottom: 0;
@@ -1519,6 +1844,8 @@
   .haomtgv-page *::before,
   .haomtgv-page *::after {
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
   }
 }
