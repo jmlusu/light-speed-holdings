@@ -153,6 +153,11 @@ describe('HaomtgvPage', () => {
     expect(within(authority).getByRole('heading', { name: 'HUMAN LEADERSHIP' })).toBeInTheDocument();
     expect(within(authority).getByRole('heading', { name: 'DEFINED DECISION RIGHTS' })).toBeInTheDocument();
     expect(within(authority).getByRole('heading', { name: 'ESCALATION &amp; APPROVAL' })).toBeInTheDocument();
+    // Authority section: 5 mandate items in ol + 2 from mobile diagram = 7 listitems total
+    expect(within(authority).getAllByRole('listitem')).toHaveLength(7);
+    expect(within(authority).getByRole('heading', { name: /Human strategic authority/i })).toBeInTheDocument();
+    expect(within(authority).getByRole('heading', { name: /Defined decision rights/i })).toBeInTheDocument();
+    expect(within(authority).getByRole('heading', { name: /Escalation pathways/i })).toBeInTheDocument();
   });
 
   it('renders the governance and control architecture with the live walkthrough', () => {
@@ -228,5 +233,6 @@ describe('HaomtgvPage', () => {
     const pageSource = document.documentElement.outerHTML;
     expect(pageSource).not.toContain('A five-tier human approval matrix across the system');
     expect(pageSource).toContain('<ApprovalMatrixWalkthrough');
+    expect(pageSource).toContain('<approvalmatrixwalkthrough');
   });
 });
