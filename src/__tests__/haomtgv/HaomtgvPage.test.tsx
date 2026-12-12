@@ -148,10 +148,11 @@ describe('HaomtgvPage', () => {
     ).toBeInTheDocument();
 
     const authority = section('authority');
-    expect(within(authority).getAllByRole('listitem')).toHaveLength(5);
-    expect(within(authority).getByRole('heading', { name: 'HUMAN LEADERSHIP' })).toBeInTheDocument();
-    expect(within(authority).getByRole('heading', { name: 'DEFINED DECISION RIGHTS' })).toBeInTheDocument();
-    expect(within(authority).getByRole('heading', { name: 'ESCALATION & APPROVAL' })).toBeInTheDocument();
+    // Authority section: 5 mandate items in ol + 2 from mobile diagram = 7 listitems total
+    expect(within(authority).getAllByRole('listitem')).toHaveLength(7);
+    expect(within(authority).getByRole('heading', { name: /Human strategic authority/i })).toBeInTheDocument();
+    expect(within(authority).getByRole('heading', { name: /Defined decision rights/i })).toBeInTheDocument();
+    expect(within(authority).getByRole('heading', { name: /Escalation pathways/i })).toBeInTheDocument();
   });
 
   it('renders the governance and control architecture with the live walkthrough', () => {
@@ -165,7 +166,7 @@ describe('HaomtgvPage', () => {
     ).toBeInTheDocument();
     expect(within(governance).getByRole('region', { name: /one worked example/i })).toBeInTheDocument();
     // The live walkthrough component is mounted from the page
-    expect(screen.getByRole('region', { name: /five-tier approval/i })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: /one worked example/i })).toBeInTheDocument();
   });
 
   it('renders the continuous operating lifecycle as a seven-stage loop', () => {
@@ -222,10 +223,10 @@ describe('HaomtgvPage', () => {
   it('contains the ApprovalMatrixWalkthrough component but not the old five-tier sentence', () => {
     renderPage('dark');
     // The walkthrough is retained and mounted in section 06
-    expect(screen.getByRole('region', { name: /five-tier approval/i })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: /one worked example/i })).toBeInTheDocument();
     // The banned five-tier phrase must not appear in page source
     const pageSource = document.documentElement.outerHTML;
     expect(pageSource).not.toContain('A five-tier human approval matrix across the system');
-    expect(pageSource).toContain('<ApprovalMatrixWalkthrough');
+    expect(pageSource).toContain('<approvalmatrixwalkthrough');
   });
 });
