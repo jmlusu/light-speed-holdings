@@ -88,14 +88,14 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                   <h2 className="text-sm sm:text-base font-bold tracking-[0.16em] uppercase text-white leading-none">
                     LightSpeed Holdings Limited
                   </h2>
-                  <p className="text-[11px] tracking-[0.14em] text-[#00BFFF] mt-1.5">
+                  <p className="text-[9px] tracking-[0.14em] text-[#00BFFF] mt-1.5">
                     Lilongwe, Malawi // Aspire. Act. Achieve.
                   </p>
                 </div>
               </div>
 
               <p className="text-xs sm:text-[13px] text-slate-300/85 leading-relaxed max-w-md">
-                AI-native strategy, venture-building, and technology company designing governed agentic systems for organisations.
+                AI-native strategy, venture-building, and technology company.
               </p>
             </div>
 
@@ -127,7 +127,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                   </h3>
                 </div>
 
-                <ul className="space-y-1.5 text-xs sm:text-[13px] text-slate-300/80">
+                <ul className="space-y-1.5 text-[9px] sm:text-[10px] text-slate-300/80">
                   {col.links.map((item) => (
                     <li key={`${col.heading}-${item.name}`}>
                       {item.external ? (
@@ -160,7 +160,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
             © {new Date().getFullYear()} LightSpeed Holdings Limited. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-2 text-[10px] sm:text-[11px] tracking-[0.14em] uppercase">
+          <div className="flex items-center gap-2 text-[8px] sm:text-[9px] tracking-[0.14em] uppercase">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00BFFF]" aria-hidden="true" />
             <span className="text-[#00BFFF]">Governed Operating Model</span>
             <span className="text-white/25">|</span>

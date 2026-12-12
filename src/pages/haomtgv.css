@@ -12,3 +12,1513 @@
   .haomtgv-page section { padding-block: 140px; }
 }
 .haomtgv-page img { border-radius: 0; aspect-ratio: auto; }
+
+/* ==========================================================================
+   /haomtgv — HAOMTGV operating architecture.
+   Scoped to .haomtgv-page so no other route inherits these rules.
+   Brand tokens only: navy / red / cyan / grey-light / white / grey-dark,
+   plus the existing accessible ink variants from brand-tokens.css.
+   ========================================================================== */
+
+.haomtgv-page {
+  --hgv-navy: #070a40;
+  --hgv-navy-lift: #0a0e52;
+  --hgv-red: #e63946;
+  --hgv-red-cta: #d62e3b;
+  --hgv-red-ink: #c42e3a;
+  --hgv-cyan: #00bfff;
+  --hgv-cyan-ink: #00688f;
+  --hgv-grey-light: #f2f2f2;
+  --hgv-white: #ffffff;
+  --hgv-grey-dark: #6b7280;
+  --hgv-grey-ink: #5f6673;
+  --hgv-grey-deep: #374151;
+
+  --hgv-pad: 22px;
+  --hgv-max: 1340px;
+
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background: var(--hgv-navy);
+  color: var(--hgv-white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Theme-aware defaults. Individual bands override these. */
+.haomtgv-page[data-theme='dark'] {
+  --hgv-canvas: var(--hgv-navy);
+  --hgv-surface: var(--hgv-navy-lift);
+  --hgv-fg: var(--hgv-white);
+  --hgv-muted: rgba(255, 255, 255, 0.72);
+  --hgv-rule: rgba(255, 255, 255, 0.16);
+  --hgv-kicker: var(--hgv-cyan);
+  --hgv-accent: var(--hgv-cyan);
+  --hgv-opposite: var(--hgv-navy);
+}
+
+.haomtgv-page[data-theme='light'] {
+  --hgv-canvas: var(--hgv-grey-light);
+  --hgv-surface: var(--hgv-white);
+  --hgv-fg: var(--hgv-navy);
+  --hgv-muted: var(--hgv-grey-ink);
+  --hgv-rule: rgba(7, 10, 64, 0.16);
+  --hgv-kicker: var(--hgv-red-ink);
+  --hgv-accent: var(--hgv-cyan-ink);
+  --hgv-opposite: var(--hgv-white);
+}
+
+.haomtgv-page .hgv-main {
+  position: relative;
+  width: 100%;
+}
+
+.haomtgv-page .hgv-wrap {
+  width: 100%;
+  max-width: var(--hgv-max);
+  margin-inline: auto;
+  padding-inline: var(--hgv-pad);
+}
+
+@media (min-width: 768px) {
+  .haomtgv-page {
+    --hgv-pad: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .haomtgv-page {
+    --hgv-pad: 56px;
+  }
+}
+
+/* ---------- Bands ---------- */
+.haomtgv-page .hgv-band {
+  position: relative;
+  scroll-margin-top: 104px;
+  padding-block: 84px;
+}
+
+@media (min-width: 768px) {
+  .haomtgv-page .hgv-band {
+    padding-block: 112px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .haomtgv-page .hgv-band {
+    padding-block: 144px;
+  }
+}
+
+.haomtgv-page .hgv-band--canvas {
+  background: var(--hgv-canvas);
+  color: var(--hgv-fg);
+}
+
+.haomtgv-page .hgv-band--raise {
+  --hgv-fg: var(--hgv-white);
+  --hgv-muted: rgba(255, 255, 255, 0.72);
+  --hgv-rule: rgba(255, 255, 255, 0.16);
+  --hgv-kicker: var(--hgv-cyan);
+  --hgv-accent: var(--hgv-cyan);
+  --hgv-opposite: var(--hgv-navy);
+  background: var(--hgv-navy-lift);
+  color: var(--hgv-white);
+}
+
+/* Fixed light paper band — intentional in both themes. */
+.haomtgv-page .hgv-band--paper {
+  --hgv-fg: var(--hgv-navy);
+  --hgv-muted: var(--hgv-grey-ink);
+  --hgv-rule: rgba(7, 10, 64, 0.16);
+  --hgv-kicker: var(--hgv-red-ink);
+  --hgv-accent: var(--hgv-cyan-ink);
+  --hgv-opposite: var(--hgv-white);
+  background: var(--hgv-grey-light);
+  color: var(--hgv-navy);
+}
+
+/* Fixed navy band — intentional in both themes. */
+.haomtgv-page .hgv-band--ink {
+  --hgv-fg: var(--hgv-white);
+  --hgv-muted: rgba(255, 255, 255, 0.72);
+  --hgv-rule: rgba(255, 255, 255, 0.16);
+  --hgv-kicker: var(--hgv-cyan);
+  --hgv-accent: var(--hgv-cyan);
+  --hgv-opposite: var(--hgv-navy);
+  background: var(--hgv-navy);
+  color: var(--hgv-white);
+}
+
+/* The global sheet forces white headings inside .dark; fixed light bands
+   must stay navy. */
+.dark .haomtgv-page .hgv-band--paper h1,
+.dark .haomtgv-page .hgv-band--paper h2,
+.dark .haomtgv-page .hgv-band--paper h3,
+.dark .haomtgv-page .hgv-band--paper h4,
+.dark .haomtgv-page .hgv-band--paper h5,
+.dark .haomtgv-page .hgv-band--paper h6 {
+  color: var(--hgv-navy);
+}
+
+.dark .haomtgv-page .hgv-band--paper a {
+  color: var(--hgv-navy);
+}
+
+/* Hairline that separates consecutive bands without a card edge. */
+.haomtgv-page .hgv-band--ruled {
+  border-top: 1px solid var(--hgv-rule);
+}
+
+/* ---------- Type ---------- */
+.haomtgv-page .hgv-display {
+  margin: 0;
+  font-size: clamp(2.6rem, 6.2vw, 5.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.042em;
+  font-weight: 700;
+  color: var(--hgv-fg);
+  text-wrap: balance;
+}
+
+.haomtgv-page .hgv-h2 {
+  margin: 0;
+  font-size: clamp(2.05rem, 4.2vw, 4.15rem);
+  line-height: 0.98;
+  letter-spacing: -0.038em;
+  font-weight: 700;
+  color: var(--hgv-fg);
+  text-wrap: balance;
+}
+
+.haomtgv-page .hgv-h3 {
+  margin: 0;
+  font-size: clamp(1.22rem, 1.7vw, 1.62rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--hgv-fg);
+}
+
+.haomtgv-page .hgv-h4 {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  color: var(--hgv-fg);
+}
+
+.haomtgv-page .hgv-lead {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.3vw, 1.24rem);
+  line-height: 1.6;
+  color: var(--hgv-muted);
+}
+
+.haomtgv-page .hgv-body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--hgv-muted);
+}
+
+.haomtgv-page .hgv-small {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--hgv-muted);
+}
+
+.haomtgv-page .hgv-caption {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hgv-muted);
+}
+
+/* Restrained uppercase label with generous tracking. */
+.haomtgv-page .hgv-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hgv-kicker);
+}
+
+.haomtgv-page .hgv-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  flex: none;
+}
+
+.haomtgv-page .hgv-label {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hgv-muted);
+}
+
+.haomtgv-page .hgv-index {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--hgv-kicker);
+}
+
+/* Section heading block */
+.haomtgv-page .hgv-head {
+  max-width: 62rem;
+}
+
+.haomtgv-page .hgv-head .hgv-h2 {
+  margin-top: 18px;
+}
+
+.haomtgv-page .hgv-head .hgv-lead {
+  margin-top: 22px;
+  max-width: 48rem;
+}
+
+@media (min-width: 1000px) {
+  .haomtgv-page .hgv-head--split {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 28px 52px;
+  }
+
+  .haomtgv-page .hgv-head--split .hgv-lead {
+    margin-top: 0;
+    max-width: none;
+    padding-bottom: 6px;
+  }
+}
+
+/* ---------- Links & buttons ---------- */
+.haomtgv-page .hgv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 15px 24px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.haomtgv-page .hgv-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.haomtgv-page .hgv-btn--primary {
+  background: var(--hgv-red-cta);
+  border-color: var(--hgv-red-cta);
+  color: var(--hgv-white);
+}
+
+.haomtgv-page .hgv-btn--primary:hover,
+.haomtgv-page .hgv-btn--primary:focus-visible {
+  background: var(--hgv-navy);
+  border-color: var(--hgv-cyan);
+  color: var(--hgv-white);
+}
+
+.haomtgv-page .hgv-btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.34);
+  color: var(--hgv-white);
+}
+
+.haomtgv-page .hgv-btn--ghost:hover,
+.haomtgv-page .hgv-btn--ghost:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--hgv-cyan);
+  color: var(--hgv-white);
+}
+
+.haomtgv-page .hgv-btn--ink {
+  background: transparent;
+  border-color: var(--hgv-rule);
+  color: var(--hgv-fg);
+}
+
+.haomtgv-page .hgv-btn--ink:hover,
+.haomtgv-page .hgv-btn--ink:focus-visible {
+  background: var(--hgv-fg);
+  border-color: var(--hgv-fg);
+  color: var(--hgv-opposite);
+}
+
+.haomtgv-page .hgv-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .haomtgv-page .hgv-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .haomtgv-page .hgv-cta-row .hgv-btn {
+    width: 100%;
+  }
+}
+
+.haomtgv-page a.hgv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--hgv-kicker);
+  transition: gap 180ms ease;
+}
+
+.haomtgv-page a.hgv-link svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.haomtgv-page a.hgv-link:hover,
+.haomtgv-page a.hgv-link:focus-visible {
+  gap: 15px;
+}
+
+.haomtgv-page .hgv-rule {
+  flex: 1;
+  min-width: 40px;
+  height: 1px;
+  background: var(--hgv-rule);
+}
+
+.haomtgv-page :focus-visible {
+  outline: 2px solid var(--hgv-cyan);
+  outline-offset: 3px;
+}
+
+/* ---------- Brand bar ---------- */
+.haomtgv-page .hgv-brandbar {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  height: 4px;
+  --hgv-brand-seg-1: var(--hgv-navy);
+}
+
+.haomtgv-page .hgv-band--ink .hgv-brandbar,
+.haomtgv-page .hgv-band--raise .hgv-brandbar,
+.haomtgv-page .hgv-hero .hgv-brandbar {
+  --hgv-brand-seg-1: #141a63;
+}
+
+.haomtgv-page .hgv-brandbar span {
+  flex: 1;
+}
+
+.haomtgv-page .hgv-brandbar span:nth-child(1) {
+  background: var(--hgv-brand-seg-1);
+}
+
+.haomtgv-page .hgv-brandbar span:nth-child(2) {
+  background: var(--hgv-red);
+}
+
+.haomtgv-page .hgv-brandbar span:nth-child(3) {
+  background: var(--hgv-cyan);
+}
+
+/* ---------- Media ---------- */
+.haomtgv-page .hgv-visual {
+  margin: 0;
+  width: 100%;
+}
+
+.haomtgv-page .hgv-visual-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--hgv-navy-lift);
+  border: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-visual-frame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+}
+
+.haomtgv-page .hgv-visual-annotation {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 1;
+  padding: 4px 7px;
+  background: rgba(7, 10, 64, 0.72);
+  border: 1px solid rgba(0, 191, 255, 0.4);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hgv-cyan);
+}
+
+.haomtgv-page .hgv-visual-caption {
+  margin-top: 12px;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hgv-muted);
+}
+
+/* ---------- Hero ---------- */
+/* Fixed navy stage in both themes — same token block as .hgv-band--ink, so
+   headline/body colour never follows the page theme onto a navy ground. */
+.haomtgv-page .hgv-hero {
+  --hgv-fg: var(--hgv-white);
+  --hgv-muted: rgba(255, 255, 255, 0.82);
+  --hgv-rule: rgba(255, 255, 255, 0.16);
+  --hgv-kicker: var(--hgv-cyan);
+  --hgv-accent: var(--hgv-cyan);
+  --hgv-opposite: var(--hgv-navy);
+  position: relative;
+  padding-top: 112px;
+  padding-bottom: 0;
+  background: var(--hgv-navy);
+  color: var(--hgv-white);
+  overflow: hidden;
+}
+
+/* Headings inside the fixed navy stage are white in both themes. */
+.dark .haomtgv-page .hgv-hero h1,
+.haomtgv-page .hgv-hero h1,
+.haomtgv-page .hgv-hero h2,
+.haomtgv-page .hgv-hero h3 {
+  color: var(--hgv-white);
+}
+
+.haomtgv-page .hgv-hero > .hgv-wrap:first-child {
+  position: relative;
+  z-index: 1;
+}
+
+.haomtgv-page .hgv-hero > .hgv-wrap:first-child .hgv-brandbar {
+  margin-bottom: 0;
+}
+
+/* ---------- Shared cinematic stage (hero + closing) ---------- */
+.haomtgv-page .hgv-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.haomtgv-page .hgv-stage-inner {
+  position: relative;
+  z-index: 2;
+  order: 1;
+  padding-block: 56px 34px;
+}
+
+/* Constrain the measure, not the wrap: the wrap must keep the page gutter. */
+.haomtgv-page .hgv-stage-inner > * {
+  max-width: 780px;
+}
+
+.haomtgv-page .hgv-stage-plate {
+  order: 2;
+}
+
+.haomtgv-page .hgv-stage-plate .hgv-visual-frame {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.haomtgv-page .hgv-stage-scrim {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .haomtgv-page .hgv-stage {
+    min-height: 640px;
+    justify-content: center;
+  }
+
+  /* Desktop: the plate is the stage, and the text sits in its negative space. */
+  .haomtgv-page .hgv-stage-plate {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    margin: 0;
+  }
+
+  .haomtgv-page .hgv-stage-plate .hgv-visual-frame,
+  .haomtgv-page .hgv-stage-plate .hgv-visual-frame img {
+    height: 100%;
+  }
+
+  .haomtgv-page .hgv-stage-plate .hgv-visual-frame {
+    border: 0;
+    background: var(--hgv-navy);
+  }
+
+  .haomtgv-page .hgv-stage-plate .hgv-visual-annotation {
+    display: none;
+  }
+
+  .haomtgv-page .hgv-stage-scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /* Hold near-solid navy across the full text measure (which reaches ~62%
+       at 1440 and ~76% at 1080) and only clear where the plate should read.
+       The previous stops fell to 0.52 by 58%, which let the bright buildings
+       sit directly behind the headline. */
+    background:
+      linear-gradient(
+        90deg,
+        #070a40 0%,
+        #070a40 50%,
+        rgba(7, 10, 64, 0.97) 68%,
+        rgba(7, 10, 64, 0.82) 78%,
+        rgba(7, 10, 64, 0.4) 89%,
+        rgba(7, 10, 64, 0.05) 100%
+      ),
+      linear-gradient(0deg, rgba(7, 10, 64, 0.78) 0%, rgba(7, 10, 64, 0.3) 26%, transparent 52%);
+    pointer-events: none;
+  }
+
+  .haomtgv-page .hgv-stage-inner {
+    padding-block: 104px;
+  }
+}
+
+.haomtgv-page .hgv-hero-text .hgv-eyebrow,
+.haomtgv-page .hgv-closing .hgv-eyebrow {
+  margin-bottom: 26px;
+}
+
+.haomtgv-page .hgv-hero-sub {
+  margin: 26px 0 0;
+  font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--hgv-cyan);
+  max-width: 34rem;
+}
+
+.haomtgv-page .hgv-hero-body {
+  margin: 22px 0 0;
+  max-width: 40rem;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.haomtgv-page .hgv-tagline {
+  margin: 26px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.haomtgv-page .hgv-tagline::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--hgv-red);
+  flex: none;
+}
+
+.haomtgv-page .hgv-hero-text .hgv-cta-row {
+  margin-top: 32px;
+}
+
+/* Dimension rail: navigation, not decoration. */
+.haomtgv-page .hgv-rail {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.haomtgv-page .hgv-rail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 6px 22px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  color: var(--hgv-white);
+  transition: background-color 180ms ease;
+}
+
+.haomtgv-page .hgv-rail-item:last-child {
+  border-right: 0;
+}
+
+.haomtgv-page .hgv-rail-item:hover,
+.haomtgv-page .hgv-rail-item:focus-visible {
+  background: rgba(0, 191, 255, 0.08);
+}
+
+.haomtgv-page .hgv-rail-letter {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--hgv-cyan);
+}
+
+.haomtgv-page .hgv-rail-name {
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+@media (min-width: 768px) {
+  .haomtgv-page .hgv-rail-item {
+    padding: 22px 16px 26px;
+  }
+
+  .haomtgv-page .hgv-rail-name {
+    font-size: 10px;
+  }
+}
+
+/* ---------- Thesis (section 02) ---------- */
+.haomtgv-page .hgv-thesis {
+  margin-top: 64px;
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .haomtgv-page .hgv-thesis {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 64px;
+    margin-top: 72px;
+  }
+}
+
+.haomtgv-page .hgv-thesis-figure {
+  position: relative;
+}
+
+.haomtgv-page .hgv-principles {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-principle {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 20px;
+  padding: 28px 0 30px;
+  border-bottom: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-principle-num {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--hgv-kicker);
+  padding-top: 6px;
+}
+
+.haomtgv-page .hgv-principle-body p {
+  margin: 10px 0 0;
+}
+
+/* Relationship diagram for the three principles. */
+.haomtgv-page .hgv-thesis-diagram {
+  margin-top: 36px;
+  padding: 26px 22px;
+  border: 1px solid var(--hgv-rule);
+  background: var(--hgv-surface);
+}
+
+@media (min-width: 1024px) {
+  .haomtgv-page .hgv-thesis-diagram {
+    margin-top: 40px;
+  }
+}
+
+/* ---------- Dimensions (section 03) ---------- */
+.haomtgv-page .hgv-dims-overview {
+  margin-top: 48px;
+}
+
+.haomtgv-page .hgv-dims-overview .hgv-visual-caption {
+  max-width: 60rem;
+}
+
+.haomtgv-page .hgv-dims {
+  margin-top: 56px;
+  border-top: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-dim {
+  display: grid;
+  gap: 26px;
+  padding-block: 40px;
+  border-bottom: 1px solid var(--hgv-rule);
+  scroll-margin-top: 120px;
+}
+
+@media (min-width: 900px) {
+  .haomtgv-page .hgv-dim {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 48px;
+    padding-block: 52px;
+  }
+
+  /* Alternate the letterform side without inventing a second layout. */
+  .haomtgv-page .hgv-dim:nth-child(even) .hgv-dim-figure {
+    order: 2;
+  }
+
+  .haomtgv-page .hgv-dim:nth-child(even) .hgv-dim-body {
+    order: 1;
+  }
+}
+
+.haomtgv-page .hgv-dim-figure {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+}
+
+.haomtgv-page .hgv-dim-letter {
+  font-size: clamp(4.4rem, 11vw, 9.5rem);
+  line-height: 0.78;
+  letter-spacing: -0.06em;
+  font-weight: 700;
+  color: var(--hgv-fg);
+  opacity: 0.16;
+  user-select: none;
+}
+
+@media (min-width: 900px) {
+  .haomtgv-page .hgv-dim-letter {
+    font-size: clamp(7rem, 13vw, 12rem);
+  }
+}
+
+.haomtgv-page .hgv-dim-mark {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  margin-top: 4px;
+  color: var(--hgv-accent);
+}
+
+@media (min-width: 900px) {
+  .haomtgv-page .hgv-dim-mark {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+.haomtgv-page .hgv-dim-body {
+  min-width: 0;
+}
+
+.haomtgv-page .hgv-dim-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.haomtgv-page .hgv-dim-name {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--hgv-fg);
+}
+
+.haomtgv-page .hgv-dim-role {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hgv-kicker);
+}
+
+.haomtgv-page .hgv-dim-def {
+  margin: 16px 0 0;
+  max-width: 44rem;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.62;
+  color: var(--hgv-fg);
+}
+
+.haomtgv-page .hgv-dim-note {
+  margin: 14px 0 0;
+  max-width: 44rem;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--hgv-muted);
+}
+
+/* ---------- Diagrams ---------- */
+.haomtgv-page .hgv-diagram {
+  width: 100%;
+  margin-top: 44px;
+}
+
+.haomtgv-page .hgv-diagram--mobile {
+  display: block;
+}
+
+.haomtgv-page .hgv-diagram--desktop {
+  display: none;
+}
+
+@media (min-width: 760px) {
+  /* Relationship lists stay visible beside the diagram: they carry the
+     explicit statements the SVG only labels. */
+  .haomtgv-page .hgv-diagram--mobile:not(.hgv-roles) {
+    display: none;
+  }
+
+  .haomtgv-page .hgv-diagram--desktop {
+    display: block;
+  }
+
+  .haomtgv-page .hgv-roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+}
+
+.haomtgv-page .hgv-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.haomtgv-page .hgv-diagram-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hgv-rule);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hgv-muted);
+}
+
+.haomtgv-page .hgv-diagram-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.haomtgv-page .hgv-key {
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  flex: none;
+}
+
+.haomtgv-page .hgv-key--authority {
+  background: var(--hgv-red);
+}
+
+.haomtgv-page .hgv-key--execution {
+  background: var(--hgv-cyan);
+}
+
+.haomtgv-page .hgv-key--gate {
+  background: var(--hgv-fg);
+  height: 8px;
+  width: 8px;
+  transform: rotate(45deg);
+}
+
+.haomtgv-page .hgv-key--feedback {
+  background: repeating-linear-gradient(90deg, var(--hgv-cyan) 0 4px, transparent 4px 8px);
+}
+
+/* System diagram */
+.haomtgv-page .hgv-sys-boundary {
+  fill: none;
+  stroke: var(--hgv-rule);
+  stroke-width: 1;
+  stroke-dasharray: 5 5;
+}
+
+.haomtgv-page .hgv-sys-tick {
+  stroke: var(--hgv-cyan);
+  stroke-width: 1.5;
+}
+
+.haomtgv-page .hgv-sys-eyebrow {
+  fill: var(--hgv-kicker);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.haomtgv-page .hgv-sys-node rect {
+  fill: var(--hgv-surface);
+  stroke: var(--hgv-rule);
+  stroke-width: 1;
+}
+
+.haomtgv-page .hgv-sys-node--authority rect {
+  stroke: var(--hgv-red);
+  stroke-width: 1.6;
+}
+
+.haomtgv-page .hgv-sys-node--execution rect {
+  stroke: var(--hgv-cyan);
+  stroke-width: 1.6;
+}
+
+.haomtgv-page .hgv-sys-node--value rect {
+  stroke: var(--hgv-cyan-ink);
+  stroke-width: 1.6;
+}
+
+.haomtgv-page .hgv-sys-node-letter {
+  fill: var(--hgv-cyan);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.haomtgv-page .hgv-sys-node-letter--accent {
+  fill: var(--hgv-red);
+}
+
+.haomtgv-page .hgv-sys-node-name {
+  fill: var(--hgv-fg);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.haomtgv-page .hgv-sys-node-role {
+  fill: var(--hgv-muted);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.haomtgv-page .hgv-sys-path {
+  fill: none;
+  stroke: var(--hgv-cyan);
+  stroke-width: 1.4;
+}
+
+.haomtgv-page .hgv-sys-path--muted {
+  stroke: var(--hgv-muted);
+  stroke-dasharray: 4 4;
+}
+
+.haomtgv-page .hgv-sys-path--flow {
+  stroke: var(--hgv-cyan);
+  stroke-dasharray: 6 4;
+}
+
+.haomtgv-page .hgv-sys-path-label {
+  fill: var(--hgv-muted);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.haomtgv-page .hgv-arrow-head {
+  fill: var(--hgv-cyan);
+}
+
+.haomtgv-page .hgv-arrow-head--accent {
+  fill: var(--hgv-red);
+}
+
+.haomtgv-page .hgv-arrow-head--flow {
+  fill: var(--hgv-cyan);
+}
+
+.haomtgv-page .hgv-sys-gate {
+  fill: var(--hgv-navy);
+  stroke: var(--hgv-red);
+  stroke-width: 1.4;
+}
+
+.haomtgv-page .hgv-sys-gate-label {
+  fill: var(--hgv-red);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+/* Closed-loop diagram */
+.haomtgv-page .hgv-loop-track {
+  fill: none;
+  stroke: var(--hgv-rule);
+  stroke-width: 1.5;
+}
+
+.haomtgv-page .hgv-loop-return {
+  fill: none;
+  stroke: var(--hgv-cyan);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 5;
+}
+
+.haomtgv-page .hgv-loop-branch {
+  fill: none;
+  stroke: var(--hgv-red);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+
+.haomtgv-page .hgv-loop-shape {
+  fill: var(--hgv-surface);
+  stroke: var(--hgv-cyan);
+  stroke-width: 1.4;
+}
+
+.haomtgv-page .hgv-loop-station--gate .hgv-loop-shape {
+  fill: var(--hgv-navy);
+  stroke: var(--hgv-red);
+  stroke-width: 1.6;
+}
+
+.haomtgv-page .hgv-loop-index {
+  fill: var(--hgv-fg);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.haomtgv-page .hgv-loop-stage-label {
+  fill: var(--hgv-fg);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.haomtgv-page .hgv-loop-label {
+  fill: var(--hgv-muted);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.haomtgv-page .hgv-loop-label--accent {
+  fill: var(--hgv-red);
+}
+
+/* Mobile relationship lists */
+.haomtgv-page .hgv-roles,
+.haomtgv-page .hgv-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-roles li,
+.haomtgv-page .hgv-steps li {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-roles-letter,
+.haomtgv-page .hgv-steps-index {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hgv-kicker);
+}
+
+.haomtgv-page .hgv-roles-name,
+.haomtgv-page .hgv-steps-title {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--hgv-fg);
+}
+
+.haomtgv-page .hgv-roles p,
+.haomtgv-page .hgv-steps p {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--hgv-muted);
+}
+
+/* Stage notes beside the loop diagram. */
+.haomtgv-page .hgv-stage-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: 36px;
+  border-top: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-stage-note {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-stage-note-index {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--hgv-kicker);
+  padding-top: 3px;
+}
+
+.haomtgv-page .hgv-stage-note-title {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--hgv-fg);
+}
+
+.haomtgv-page .hgv-stage-note p {
+  margin: 5px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--hgv-muted);
+}
+
+@media (min-width: 760px) {
+  .haomtgv-page .hgv-stage-notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+}
+
+/* Geometric dimension marks (see marks.tsx). */
+.haomtgv-page .hgv-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.haomtgv-page .hgv-mark-solid {
+  fill: currentColor;
+}
+
+.haomtgv-page .hgv-mark-accent {
+  fill: var(--hgv-red);
+}
+
+.haomtgv-page .hgv-mark-flow {
+  fill: var(--hgv-cyan);
+}
+
+/* ---------- Governance (section 05) ---------- */
+.haomtgv-page .hgv-gov {
+  margin-top: 56px;
+  display: grid;
+  gap: 48px;
+}
+
+@media (min-width: 1024px) {
+  .haomtgv-page .hgv-gov {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 64px;
+  }
+}
+
+.haomtgv-page .hgv-gov-figure {
+  position: relative;
+}
+
+.haomtgv-page .hgv-gov-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-gov-item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 18px;
+  padding: 22px 0 24px;
+  border-bottom: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-gov-item-index {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--hgv-kicker);
+  padding-top: 4px;
+}
+
+.haomtgv-page .hgv-gov-item h3 {
+  font-size: 1.02rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  color: var(--hgv-fg);
+}
+
+.haomtgv-page .hgv-gov-item p {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--hgv-muted);
+}
+
+/* The walkthrough is its own band edge; give it air without a card. */
+.haomtgv-page .hgv-gov-walkthrough {
+  margin-top: 56px;
+}
+
+/* ---------- Execution (section 06) ---------- */
+.haomtgv-page .hgv-exec-note {
+  margin-top: 22px;
+  max-width: 52rem;
+  padding-left: 18px;
+  border-left: 1px solid var(--hgv-rule);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--hgv-muted);
+}
+
+/* ---------- Enterprise (section 07) ---------- */
+.haomtgv-page .hgv-ent {
+  margin-top: 56px;
+  display: grid;
+  gap: 44px;
+}
+
+@media (min-width: 1024px) {
+  .haomtgv-page .hgv-ent {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: 60px;
+  }
+
+  .haomtgv-page .hgv-ent-figure {
+    order: 2;
+  }
+
+  .haomtgv-page .hgv-ent-body {
+    order: 1;
+  }
+}
+
+.haomtgv-page .hgv-cap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  border-top: 1px solid var(--hgv-rule);
+}
+
+@media (min-width: 700px) {
+  .haomtgv-page .hgv-cap-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+}
+
+.haomtgv-page .hgv-cap {
+  padding: 20px 0 22px;
+  border-bottom: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-cap-name {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--hgv-fg);
+}
+
+.haomtgv-page .hgv-cap-name::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--hgv-cyan);
+  transform: translateY(-2px);
+}
+
+.haomtgv-page .hgv-cap-detail {
+  margin: 7px 0 0 17px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--hgv-muted);
+}
+
+.haomtgv-page .hgv-ent-links {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-ent-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--hgv-fg);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 3px;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.haomtgv-page .hgv-ent-link svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--hgv-kicker);
+}
+
+.haomtgv-page .hgv-ent-link:hover,
+.haomtgv-page .hgv-ent-link:focus-visible {
+  border-bottom-color: var(--hgv-kicker);
+}
+
+/* ---------- Closing (section 08) ---------- */
+.haomtgv-page .hgv-closing {
+  position: relative;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 1080px) {
+  .haomtgv-page .hgv-closing .hgv-stage {
+    justify-content: flex-end;
+    min-height: 620px;
+  }
+}
+
+.haomtgv-page .hgv-closing-content > * {
+  max-width: 780px;
+}
+
+.haomtgv-page .hgv-closing .hgv-cta-row {
+  margin-top: 30px;
+}
+
+.haomtgv-page .hgv-closing-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 56px;
+  padding-block: 22px;
+  border-top: 1px solid var(--hgv-rule);
+}
+
+.haomtgv-page .hgv-closing-foot p {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--hgv-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haomtgv-page *,
+  .haomtgv-page *::before,
+  .haomtgv-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
