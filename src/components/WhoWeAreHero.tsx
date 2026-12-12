@@ -1,14 +1,18 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { companyIdentity } from '../data/shipped/company';
 
 interface WhoWeAreHeroProps {
   theme: 'light' | 'dark';
 }
 
 /**
- * Cinematic editorial opening for the About page.
- * Asymmetric 7/5 split: oversized headline and positioning copy on the left,
- * a tall architectural plate on the right with a vertical index rail.
+ * Corporate introduction: what LightSpeed Holdings is, stated once.
+ *
+ * The headline is the canonical North Star read from `data/shipped/company.ts`
+ * rather than retyped, so it cannot drift from the registry. Asymmetric 7/5
+ * split: the statement and a short supporting paragraph on the left, a tall
+ * architectural plate on the right.
  */
 export const WhoWeAreHero: React.FC<WhoWeAreHeroProps> = ({ theme }) => {
   const isLight = theme === 'light';
@@ -16,12 +20,12 @@ export const WhoWeAreHero: React.FC<WhoWeAreHeroProps> = ({ theme }) => {
   return (
     <section
       id="who-we-are-hero"
-      className={`relative min-h-[92vh] flex items-center pt-24 pb-20 lg:pb-24 px-6 lg:px-12 w-full overflow-hidden ${
+      className={`relative min-h-[92vh] flex items-center pt-24 pb-20 lg:pb-24 px-6 lg:px-12 w-full overflow-hidden scroll-mt-28 ${
         isLight ? 'bg-ls-white text-ls-navy' : 'bg-ls-navy text-white'
       }`}
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end relative z-10 w-full">
-        {/* Left column — identity and positioning */}
+        {/* Left column — the statement */}
         <div className="lg:col-span-7 space-y-8">
           <div className="inline-flex items-center gap-3">
             <span className="w-2 h-2 bg-ls-red" aria-hidden="true" />
@@ -34,25 +38,25 @@ export const WhoWeAreHero: React.FC<WhoWeAreHeroProps> = ({ theme }) => {
             </span>
           </div>
 
-          <h1 className="text-[3.5rem] sm:text-7xl lg:text-[7.5rem] font-bold tracking-[-0.04em] leading-[0.88] font-display">
-            <span className="block">Who</span>
-            <span className="block">We Are</span>
+          <h1 className="text-[2.75rem] sm:text-6xl lg:text-[6rem] font-bold tracking-[-0.04em] leading-[0.95] font-display">
+            {companyIdentity.northStar}
           </h1>
 
           <div className="h-px w-24 bg-ls-red" aria-hidden="true" />
 
           <p
-            className={`text-lg md:text-2xl leading-relaxed max-w-xl ${
+            className={`text-lg md:text-2xl leading-relaxed max-w-2xl ${
               isLight ? 'text-ls-grey-dark' : 'text-slate-300'
             }`}
           >
-            Headquartered in Lilongwe, Malawi. Engineering governed, autonomous operating models
-            for the world.
+            LightSpeed Holdings builds intelligent businesses: AI-native companies, operating
+            architecture, and governed agent teams — designed together with human authority, not
+            bolted on after. From Malawi to the SADC region and Africa.
           </p>
 
           <div className="flex flex-wrap items-center gap-6 pt-2">
             <a
-              href="#founder"
+              href="#our-story"
               className={`inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase border-b pb-1.5 hover:gap-4 transition-all ${
                 isLight
                   ? 'text-ls-cyan-ink border-ls-cyan-ink/40'
