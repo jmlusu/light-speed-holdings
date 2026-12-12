@@ -159,18 +159,21 @@ const collectReferences = (): {
 };
 
 describe('site media registry', () => {
-  it('registers exactly 69 assets (pinned)', () => {
+  it('registers exactly 72 assets (pinned)', () => {
     // 65 = 61 prior assets plus 4 newly published AVIF variants used by the
     // Phase 1 homepage art-direction redesign (orchestration lattice, governance
     // control room, mission-vision leapfrog, HAOMTGV pillars).
     // Plus 2 additional entries (glyph-memory, content-who-we-are-hero).
     // Plus 1 additional entry (logo-full-transparent, homepage carousel brand stamp).
-    // Breakdown by kind: 51 ai-generated, 9 logo, 8 illustration, 1 missing.
+    // Plus 2 additional entries for the About page credibility rewrite
+    // (content-aspire-act-achieve-progression, content-who-hero-pure-arch).
+    // Breakdown by kind: 54 ai-generated, 8 logo, 7 illustration, 1 social-card,
+    // 2 missing.
     expect(
       registry.assets.length,
-      `media-registry.json should hold exactly 70 assets; found ${registry.assets.length}. ` +
+      `media-registry.json should hold exactly 72 assets; found ${registry.assets.length}. ` +
         'Update the registry and this pinned count together.',
-    ).toBe(70);
+    ).toBe(72);
   });
 
   it('covers every image path referenced by site source and index.html', () => {

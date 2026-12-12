@@ -31,3 +31,17 @@ infographic) is provided by `BigImageSection`, `ImageCarousel`, and
 - All referenced paths use published `/assets/images/*.avif` (or registered `.jpg`) variants.
 - New image references must be added to `media-registry.json` (enforced by `media-registry.test.ts`).
 - Remaining registered images are consumed by existing sections (siteContent, insights, whitepapers).
+
+## /about placements (founder credibility rewrite)
+
+| Image | Section | Component |
+|---|---|---|
+| who_we_are_hero | About — opening band | BigImageSection |
+| identity_triptych_foundations | About — hero plate | WhoWeAreHero |
+| who_hero_pure_arch | About — founder plate (labelled abstract, not a portrait) | FounderSection |
+| aspire_act_achieve_progression | About — consulting record | ConsultingDisciplineSection |
+| philosophy_triptych_clean | About — philosophy | PhilosophySection |
+| mission_vision_leapfrog | About — mission, vision and values | MissionVisionValuesSection |
+
+`who_hero_pure_arch` is also bundled from `src/data/home/homepageContent.ts`
+for the homepage; the About page uses its published AVIF variant instead.

@@ -173,7 +173,6 @@ export const DeliverablesSection: React.FC<DeliverablesSectionProps> = () => {
                   <span className="wwd-index" aria-hidden="true">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="wwd-label">Tangible output</span>
                 </div>
                 <h3 id={`wwd-deliverable-${item.layout}-title`} className="wwd-h3">
                   {item.title}

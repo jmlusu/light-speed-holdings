@@ -24,6 +24,16 @@ export function useReveal<T extends HTMLElement = HTMLElement>(options?: {
       el.classList.add('is-visible');
       return;
     }
+    // Check if element is already intersecting on mount;
+    // this avoids the initial opacity-0 period before the observer fires.
+    const rect = el.getBoundingClientRect();
+    const isAboveViewport = rect.bottom < 0;
+    const isBelowViewport = rect.top >= (window.innerHeight || document.documentElement.clientHeight);
+    const isVisible = !(isAboveViewport || isBelowViewport);
+    if (isVisible) {
+      setVisible(true);
+      el.classList.add('is-visible');
+    }
     const obs = new IntersectionObserver(
       (entries) => {
         const e = entries[0];

@@ -1,13 +1,18 @@
 import React from 'react';
 import { WhoWeAreHero } from '../components/WhoWeAreHero';
+import { OurStorySection } from '../components/OurStorySection';
+import { WhatDefinesSection } from '../components/WhatDefinesSection';
+import { WhatWeBuildSection } from '../components/WhatWeBuildSection';
 import { FounderSection } from '../components/FounderSection';
+import { ConsultingDisciplineSection } from '../components/ConsultingDisciplineSection';
 import { OperatingModelSection } from '../components/OperatingModelSection';
 import { WhyMalawiSadcSection } from '../components/WhyMalawiSadcSection';
+import { PhilosophySection } from '../components/PhilosophySection';
+import { PharosSection } from '../components/PharosSection';
 import { MissionVisionValuesSection } from '../components/MissionVisionValuesSection';
 import { WhoWeAreCTASection } from '../components/WhoWeAreCTASection';
 import { BigImageSection } from '../components/site/BigImageSection';
 import { Reveal } from '../motion';
-import { humanAuthorityStatement } from '../data/shipped/company';
 import './about.css';
 
 interface AboutPageProps {
@@ -16,48 +21,65 @@ interface AboutPageProps {
 }
 
 /**
- * /about — identity, philosophy, and trust.
+ * /about — corporate identity and leadership.
  *
- * Establishes confidence in the company behind the work. Articulates
- * ASPIRE. ACT. ACHIEVE. meaningfully, explains Calm Intelligence in
- * operational terms, and makes the principle "AI executes. Humans decide."
- * explicit.
+ * A coherent institutional narrative: what LightSpeed Holdings is, why it exists,
+ * how it operates, what it builds, and who leads it. The company story leads; the
+ * founder reinforces the institution.
  *
- * Honour: canonical data from company-registry.yaml, data/shipped/company.ts,
- * and registries. No invented credentials or outcomes.
+ * Evidence discipline: company facts come from `data/shipped/company.ts` and the
+ * company registry; founder facts come from `data/shipped/founder.ts` (CEO-confirmed
+ * source of record). "AI executes. Humans decide." is rendered from the canonical
+ * statement, never retyped. No client deployments or outcomes are claimed.
  */
-export const AboutPage: React.FC<AboutPageProps> = ({ theme, onRequestBriefing }) => {
+export const AboutPage: React.FC<AboutPageProps> = ({ theme }) => {
   return (
     <div className="about-page">
-      <Reveal variant="fade"><BigImageSection theme={theme} src="/assets/images/who_we_are_hero_1793818055715.avif" alt="LightSpeed corporate identity" caption="ASPIRE. ACT. ACHIEVE." cinematic /></Reveal>
-      <Reveal><WhoWeAreHero theme={theme} /></Reveal>
-      <Reveal><FounderSection theme={theme} /></Reveal>
-      <Reveal><OperatingModelSection theme={theme} /></Reveal>
-      <Reveal><WhyMalawiSadcSection theme={theme} /></Reveal>
-
-      {/* Philosophy section — ASPIRE. ACT. ACHIEVE. and Calm Intelligence */}
-      <Reveal>
-        <section className="hp-section hp-light" style={{ marginTop: '48px' }} aria-labelledby="hp-philosophy-title">
-          <div className="hp-wrap">
-            <div className="hp-kicker-row">
-              <span className="hp-dot" aria-hidden="true" />
-              <span className="hp-kicker hp-cyan">Philosophy</span>
-            </div>
-            <h2 id="hp-philosophy-title" className="hp-h2">Calm Intelligence: Human-Directed Governance</h2>
-            <p className="hp-body-lg">
-              Calm Intelligence is our operating philosophy: AI executes. Humans decide.
-              Every agent action operates within human-set boundaries. The Human CEO
-              owns operational intent and final decision authority. No client-facing
-              deliverable ships without human sign-off. Governance is not a brake on
-              adoption — it is the precondition that makes adoption safe, accountable,
-              and sustainable from Malawi to SADC and beyond.
-            </p>
-          </div>
-        </section>
+      <Reveal variant="fade">
+        <BigImageSection
+          theme={theme}
+          src="/assets/images/who_we_are_hero_1793818055715.avif"
+          alt="Cinematic landscape at golden hour — decorative imagery representing scale and direction"
+          caption="ASPIRE. ACT. ACHIEVE."
+          cinematic
+        />
       </Reveal>
-
-      <Reveal><MissionVisionValuesSection theme={theme} /></Reveal>
-      <Reveal><WhoWeAreCTASection theme={theme} /></Reveal>
+      <Reveal>
+        <WhoWeAreHero theme={theme} />
+      </Reveal>
+      <Reveal>
+        <OurStorySection theme={theme} />
+      </Reveal>
+      <Reveal>
+        <WhatDefinesSection theme={theme} />
+      </Reveal>
+      <Reveal>
+        <WhatWeBuildSection theme={theme} />
+      </Reveal>
+      <Reveal>
+        <OperatingModelSection theme={theme} />
+      </Reveal>
+      <Reveal>
+        <PhilosophySection theme={theme} />
+      </Reveal>
+      <Reveal>
+        <FounderSection theme={theme} />
+      </Reveal>
+      <Reveal>
+        <ConsultingDisciplineSection theme={theme} />
+      </Reveal>
+      <Reveal>
+        <PharosSection theme={theme} />
+      </Reveal>
+      <Reveal>
+        <WhyMalawiSadcSection theme={theme} />
+      </Reveal>
+      <Reveal>
+        <MissionVisionValuesSection theme={theme} />
+      </Reveal>
+      <Reveal>
+        <WhoWeAreCTASection theme={theme} />
+      </Reveal>
     </div>
   );
 };

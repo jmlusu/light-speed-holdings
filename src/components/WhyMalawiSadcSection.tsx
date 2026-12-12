@@ -22,7 +22,11 @@ export const WhyMalawiSadcSection: React.FC<WhyMalawiSadcSectionProps> = ({ them
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-5">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] text-ls-red">
+          <span
+            className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] ${
+              isLight ? 'text-ls-red-ink' : 'text-ls-red-bright'
+            }`}
+          >
             <span className="w-2 h-2 bg-ls-red" aria-hidden="true" />
             Regional Positioning
           </span>

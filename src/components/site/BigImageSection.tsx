@@ -26,6 +26,7 @@ export const BigImageSection: React.FC<BigImageSectionProps> = ({
   const isLight = theme === 'light';
   return (
     <section
+      data-bleed="true"
       className={`relative w-full overflow-hidden ${
         cinematic ? 'h-[68vh] sm:h-[78vh] lg:h-[88vh]' : height
       } ${objectFit === 'contain' ? (isLight ? 'bg-ls-grey-light' : 'bg-ls-navy-dark') : ''}`}
