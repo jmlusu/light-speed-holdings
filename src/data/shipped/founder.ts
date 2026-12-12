@@ -57,6 +57,7 @@ export interface FounderProfile {
   location: string;
   languages: string[];
   lead: string;
+  executiveBio: string;
   record: FounderStat[];
   education: FounderEducation[];
   engineering: { heading: string; body: string };
@@ -94,6 +95,20 @@ export const founderProfile: FounderProfile = {
     'public-sector clients. He founded LightSpeed Holdings to apply that standard — rigorous, ' +
     'regulated, accountable — to AI-native operating models built for Malawi, the SADC region ' +
     'and beyond.',
+
+  executiveBio:
+    'Jack Mlusu is the Founder and Chief Executive Officer of LightSpeed Holdings, the ' +
+    'AI-native company builder he established in Lilongwe, Malawi. He spent nearly a decade ' +
+    'at Accenture in Washington, D.C., leading technology integration work on multi-million-' +
+    'dollar transformation programmes for Fortune 500 and public-sector institutions — ' +
+    'experience that set his standard for systems that must hold under scrutiny. Trained as a ' +
+    'chemical engineer, he brings a discipline shaped by complex systems, constrained variables ' +
+    'and evidence before action to the design of intelligent organisations. At LightSpeed, he ' +
+    'leads the company’s work at the intersection of AI, enterprise transformation and ' +
+    'organisational architecture, building operating models where governed agent teams execute ' +
+    'inside boundaries set by people. His conviction is structural: the next generation of ' +
+    'businesses will be built AI-native, with human authority at the centre of every decision ' +
+    'that matters.',
 
   record: [
     { value: '19', label: 'Years across engineering, data and transformation' },
