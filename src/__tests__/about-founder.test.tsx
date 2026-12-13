@@ -73,7 +73,7 @@ describe('philosophy and operating model', () => {
 
   it('shows registry-backed metrics instead of the unsourced engagement count', () => {
     render(<OperatingModelSection theme="light" />);
-    expect(screen.getByText('90+')).toBeTruthy();
+    expect(screen.getByText('90')).toBeTruthy();
     expect(screen.getByText('20')).toBeTruthy();
     expect(screen.getByText(/— Departments/)).toBeTruthy();
     expect(screen.queryByText('181')).toBeNull();
@@ -109,10 +109,10 @@ describe('/about page assembly', () => {
       img.getAttribute('src'),
     );
     for (const image of [
-      '/assets/images/who_hero_pure_arch_1793818071154.avif',
+      '/assets/images/who_we_are_founder_plate.avif',
       '/assets/images/aspire_act_achieve_progression_1793818085912.avif',
-      '/assets/images/philosophy_triptych_clean_1793818099752.avif',
-      '/assets/images/mission_vision_leapfrog_1793818114075.avif',
+      '/assets/images/who_we_are_calm_intelligence.avif',
+      '/assets/images/who_we_are_african_perspective.avif',
     ]) {
       expect(sources).toContain(image);
     }

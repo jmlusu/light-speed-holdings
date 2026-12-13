@@ -39,42 +39,26 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ theme }) => {
         <div className="lg:col-span-5">
           <figure className="relative aspect-[4/5] w-full max-w-[34rem] mx-auto lg:max-w-none overflow-hidden">
             <img
-              src="/assets/images/who_hero_pure_arch_1793818071154.avif"
+              src="/assets/images/who_we_are_founder_plate.avif"
               alt="Abstract architectural forms — decorative imagery, not a portrait of the founder"
-              className="absolute inset-0 w-full h-full object-cover grayscale-[18%] opacity-80"
+              className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"
             />
             <div
-              className={`absolute inset-0 ${
-                isLight
-                  ? 'bg-gradient-to-t from-ls-white/88 via-ls-white/20 to-ls-white/5'
-                  : 'bg-gradient-to-t from-ls-navy/92 via-ls-navy/35 to-ls-navy/10'
-              }`}
+              className="absolute inset-0 bg-gradient-to-t from-ls-navy/90 via-ls-navy/15 to-transparent"
               aria-hidden="true"
             />
             <div className="absolute inset-0 flex items-end p-8 sm:p-10" aria-hidden="true">
-              <span
-                className={`text-[7rem] sm:text-[9rem] font-black font-display leading-none tracking-tighter ${
-                  isLight ? 'text-ls-navy/[0.08]' : 'text-white/[0.10]'
-                }`}
-              >
+              <span className="text-[7rem] sm:text-[9rem] font-black font-display leading-none tracking-tighter text-white/[0.12]">
                 {founderProfile.initials}
               </span>
             </div>
             <div className="absolute top-0 left-0 h-full w-1 bg-ls-red/70" aria-hidden="true" />
-            <figcaption className="absolute bottom-5 left-8 right-5 sm:left-10 flex items-end justify-between gap-4">
-              <span
-                className={`text-[10px] font-bold tracking-[0.24em] uppercase ${
-                  isLight ? 'text-ls-navy/65' : 'text-white/65'
-                }`}
-              >
+            <figcaption className="absolute bottom-0 left-0 right-0 flex flex-col items-start gap-1 bg-ls-navy/92 px-5 py-4 sm:flex-row sm:items-end sm:justify-between sm:px-8">
+              <span className="text-[10px] font-bold tracking-[0.22em] uppercase text-white/85">
                 Abstract imagery — not a portrait
               </span>
-              <span
-                className={`text-[10px] font-bold tracking-[0.24em] uppercase ${
-                  isLight ? 'text-ls-navy/65' : 'text-white/65'
-                }`}
-              >
+              <span className="text-[10px] font-bold tracking-[0.22em] uppercase text-white/60">
                 Lilongwe, MW
               </span>
             </figcaption>
@@ -91,7 +75,7 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ theme }) => {
               className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] ${accentInk}`}
             >
               <span className="w-2 h-2 bg-ls-red" aria-hidden="true" />
-              Founder &amp; Leadership
+              06 · Leadership &amp; Experience
             </span>
 
             <h2
@@ -116,9 +100,9 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ theme }) => {
 
             <div className={`mt-10 border-t ${rule} pt-6 space-y-2`}>
               <p className={`text-sm leading-relaxed ${secondaryText}`}>
-                {degrees[0].degree} {degrees[0].field}, {degrees[0].institution}
+                {degrees[0].degree} {degrees[0].field}, {degrees[0].institution} · {degrees[0].year}
                 <span className={isLight ? 'text-ls-grey-ink/70' : 'text-white/50'}> · </span>
-                {degrees[1].degree} {degrees[1].field}, {degrees[1].institution}
+                {degrees[1].degree} {degrees[1].field}, {degrees[1].institution} · {degrees[1].year}
               </p>
               <p className={`text-[11px] font-bold tracking-[0.18em] uppercase ${secondaryText}`}>
                 {founderProfile.location}
