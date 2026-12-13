@@ -63,7 +63,7 @@ export const TransformationSection: React.FC<TransformationSectionProps> = ({ th
             </h2>
           </div>
           <p className="wwd-lead">
-            We work with established organisations to redesign operations, build intelligent
+            We work with organisations of all sizes to redesign operations, build intelligent
             systems, and move toward AI-native operating models — with working systems, not
             theoretical transformation frameworks.
           </p>
