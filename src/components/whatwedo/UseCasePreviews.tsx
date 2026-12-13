@@ -72,7 +72,7 @@ export const UseCasePreviews: React.FC<{ theme: 'light' | 'dark' }> = () => {
       image: WHATWEDO_IMAGES.useCaseDataIntelligence,
     },
     {
-      slot: 'usecase-data-decision-intelligence',
+      slot: 'usecase-decision-support',
       title: 'Building AI-powered decision-support systems',
       challenge: 'Teams need faster, better-grounded decisions without losing accountability.',
       solution: 'Combine enterprise knowledge, retrieval and agent reasoning behind a governed decision interface.',
@@ -130,9 +130,6 @@ export const UseCasePreviews: React.FC<{ theme: 'light' | 'dark' }> = () => {
               className="wwd-usecase"
               style={{
                 transition: 'transform 200ms ease',
-                ':hover': {
-                  transform: 'translateY(-4px)',
-                },
               }}
             >
               <div className="wwd-usecase-media">
