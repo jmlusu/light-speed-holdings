@@ -85,7 +85,6 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
         <div className="ph-wrap ph-hero-inner">
           <div className="ph-hero-copy">
             <p className="ph-kicker ph-kicker--on-dark">
-              <span className="ph-kicker-rule" aria-hidden="true" />
               Pharos · Research &amp; thought leadership
             </p>
 
