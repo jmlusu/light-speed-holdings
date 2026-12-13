@@ -8,6 +8,19 @@ import { HAOMTGV_IMAGES } from './media';
 import {
   EXECUTION_STEPS,
   ExecutionLoopDiagram,
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react';
+
+import { DIMENSIONS } from './dimensions';
+import { DimensionMark } from './marks';
+import { Visual } from './Visual';
+import { HAOMTGV_IMAGES } from './media';
+import {
+  AUTHORITY_POINTS,
+  AuthorityDiagram,
+  GovernanceDiagram,
+  GovernanceMobile,
+  LIFECYCLE_STEPS,
+  LifecycleDiagram,
   SystemDiagram,
   SystemRolesMobile,
   ThesisDiagram,
@@ -44,6 +57,8 @@ interface HeroProps {
 /**
  * Section 01 — the operating architecture. The plate carries the composition;
  * the headline sits in the negative space the image leaves.
+ * Section 01 — the operating architecture. The seven-layer plate carries the
+ * stage; the headline sits in the negative space the scrim leaves clear.
  */
 export const HeroSection: React.FC<HeroProps> = ({ onRequestBriefing }) => (
   <section className="hgv-hero" aria-labelledby="haomtgv-title">
@@ -59,6 +74,7 @@ export const HeroSection: React.FC<HeroProps> = ({ onRequestBriefing }) => (
       <Visual
         image={HAOMTGV_IMAGES.hero}
         slot="haomtgv-hero-architecture"
+        slot="haomtgv-hero"
         className="hgv-stage-plate"
         annotation="01 / Hero"
         loading="eager"
@@ -77,6 +93,8 @@ export const HeroSection: React.FC<HeroProps> = ({ onRequestBriefing }) => (
           governing, and measuring AI-native organisations. It connects human decision authority
           with specialised AI agents, coordinated execution, persistent memory, controlled tools,
           continuous governance, and measurable business outcomes.
+          HAOMTGV connects human authority, intelligent agents and governed execution into one
+          integrated operating architecture.
         </p>
         <p className="hgv-tagline">ASPIRE. ACT. ACHIEVE.</p>
         <div className="hgv-cta-row">
@@ -123,6 +141,21 @@ export const ThesisSection: React.FC = () => (
         eyebrow="THE DESIGN PRINCIPLE"
         title="AI Executes. Humans Decide."
         lead="AI systems should execute delegated work, coordinate processes, analyse information, and produce recommendations. Humans retain authority over intent, accountability, policy, and consequential decisions."
+ * Section 02 — the operating philosophy: AI executes the delegated work,
+ * humans decide what ships.
+ */
+export const PhilosophySection: React.FC = () => (
+  <section
+    id="philosophy"
+    className="hgv-band hgv-band--paper hgv-band--ruled"
+    aria-labelledby="hgv-philosophy-title"
+  >
+    <div className="hgv-wrap">
+      <SectionHead
+        id="hgv-philosophy-title"
+        eyebrow="OPERATING PHILOSOPHY"
+        title="AI Executes. Humans Decide."
+        lead="AI systems should execute delegated work, coordinate processes, analyse information, and produce recommendations. Humans retain authority over intent, strategy, accountability, and consequential decisions — and remain the person who decides what ships."
         split
       />
 
@@ -133,6 +166,10 @@ export const ThesisSection: React.FC = () => (
             slot="haomtgv-human-authority"
             annotation="02 / Authority"
             caption="Decision authority stays with a named person; delegation is a choice that can be revoked."
+            image={HAOMTGV_IMAGES.towerPhilosophy}
+            slot="haomtgv-tower-philosophy"
+            annotation="02 / Philosophy"
+            caption="Human strategic leadership directs autonomous workers through coordinated action — every layer described, none of them autonomous on its own."
           />
         </div>
 
@@ -146,6 +183,8 @@ export const ThesisSection: React.FC = () => (
                 <h3 className="hgv-h3">HUMAN AUTHORITY</h3>
                 <p className="hgv-body">
                   People establish direction, define boundaries, and retain accountability.
+                  People establish direction, define boundaries, and retain accountability for every
+                  consequential decision.
                 </p>
               </div>
             </article>
@@ -179,6 +218,9 @@ export const ThesisSection: React.FC = () => (
 
           <div className="hgv-thesis-diagram">
             <ThesisDiagram />
+            <Reveal variant="up">
+              <ThesisDiagram />
+            </Reveal>
           </div>
         </div>
       </div>
@@ -191,6 +233,15 @@ export const ThesisSection: React.FC = () => (
  */
 export const DimensionsSection: React.FC = () => (
   <section id="dimensions" className="hgv-band hgv-band--canvas hgv-band--ruled" aria-labelledby="hgv-dimensions-title">
+ * Section 03 — the seven dimensions, in canonical order. Definitions stay
+ * verbatim; each row adds the mechanism and the relationship to the other six.
+ */
+export const DimensionsSection: React.FC = () => (
+  <section
+    id="dimensions"
+    className="hgv-band hgv-band--canvas hgv-band--ruled"
+    aria-labelledby="hgv-dimensions-title"
+  >
     <div className="hgv-wrap">
       <SectionHead
         id="hgv-dimensions-title"
@@ -237,6 +288,54 @@ export const DimensionsSection: React.FC = () => (
               <p className="hgv-dim-note">{dimension.mechanism}</p>
             </div>
           </article>
+        lead="HAOMTGV brings seven interdependent dimensions together into one operating model. None of them works alone: every dimension carries a definition, the mechanism that realises it, and its relationship to the six around it."
+        split
+      />
+
+      <Reveal variant="up">
+        <div className="hgv-dims-overview">
+          <Visual
+            image={HAOMTGV_IMAGES.towerBranded}
+            slot="haomtgv-tower-branded"
+            annotation="03 / Seven Dimensions"
+            caption="Seven layers. One system. Human purpose at the top, measurable value at the base, governance crossing everything between them."
+          />
+        </div>
+      </Reveal>
+
+      <div className="hgv-dims">
+        {DIMENSIONS.map((dimension, index) => (
+          <Reveal key={dimension.letter} variant="up" delay={index * 60}>
+            <article
+              id={`dim-${dimension.letter.toLowerCase()}`}
+              className="hgv-dim"
+              aria-labelledby={`hgv-dim-${dimension.letter}-title`}
+            >
+              <div className="hgv-dim-figure">
+                <span className="hgv-dim-letter" aria-hidden="true">
+                  {dimension.letter}
+                </span>
+                <span className="hgv-dim-mark">
+                  <DimensionMark dimension={dimension.letter} />
+                </span>
+              </div>
+
+              <div className="hgv-dim-body">
+                <div className="hgv-dim-head">
+                  <h3 id={`hgv-dim-${dimension.letter}-title`} className="hgv-dim-name">
+                    {dimension.name}
+                  </h3>
+                  <span className="hgv-dim-role">{dimension.letter}</span>
+                </div>
+                <p className="hgv-dim-def">{dimension.definition}</p>
+                <p className="hgv-dim-note">{dimension.mechanism}</p>
+                <p className="hgv-dim-rel">
+                  <span className="hgv-dim-rel-label">In the system</span>
+                  {dimension.relation}
+                </p>
+              </div>
+            </article>
+          </Reveal>
         ))}
       </div>
     </div>
@@ -259,6 +358,32 @@ export const SystemSection: React.FC = () => (
 
       <SystemDiagram />
       <SystemRolesMobile />
+ * Section 04 — how the dimensions work together: one integrated system with
+ * shared context, governance across every transition, and a measurement
+ * feedback loop. The SVG is the desktop view; the ordered list carries the
+ * same seven relationships on phones.
+ */
+export const SystemSection: React.FC = () => (
+  <section
+    id="system"
+    className="hgv-band hgv-band--raise hgv-band--ruled"
+    aria-labelledby="hgv-system-title"
+  >
+    <div className="hgv-wrap">
+      <SectionHead
+        id="hgv-system-title"
+        eyebrow="HOW THE ARCHITECTURE WORKS"
+        title="An Integrated System. Not Seven Isolated Components."
+        lead="The dimensions are not a sequence of isolated modules. Human intent enters once, orchestration and memory carry it through execution, governance crosses every transition, and measured value returns as evidence for the next decision."
+        split
+      />
+
+      <Reveal variant="up">
+        <SystemDiagram />
+      </Reveal>
+      <Reveal variant="up" delay={80}>
+        <SystemRolesMobile />
+      </Reveal>
     </div>
   </section>
 );
@@ -269,6 +394,57 @@ export const SystemSection: React.FC = () => (
  * mounted exactly where it shipped. The band follows the site theme so the
  * walkthrough's own contrast treatment stays correct.
  */
+ * Section 05 — human authority and delegated execution: where a person
+ * decides, where an agent may act, and what happens at the boundary. Agents
+ * never hold authority of their own — only a charter a person can revoke.
+ */
+export const AuthoritySection: React.FC = () => (
+  <section
+    id="authority"
+    className="hgv-band hgv-band--paper hgv-band--ruled"
+    aria-labelledby="hgv-authority-title"
+  >
+    <div className="hgv-wrap">
+      <SectionHead
+        id="hgv-authority-title"
+        eyebrow="HUMAN AUTHORITY & DELEGATED EXECUTION"
+        title="Human Authority. Bounded Delegation."
+        lead="Delegation does not transfer authority — it exercises it. Humans hold strategic authority and defined decision rights; agents operate inside a charter that is explicit, bounded, and revocable at any moment."
+        split
+      />
+
+      <div className="hgv-mandate">
+        <div className="hgv-mandate-figure">
+          <Visual
+            image={HAOMTGV_IMAGES.humanAuthority}
+            slot="haomtgv-human-authority"
+            annotation="05 / Authority"
+            caption="Decision authority stays with a named person; delegation is a choice that can be narrowed, suspended, or revoked."
+          />
+        </div>
+
+        <ol className="hgv-mandate-list" aria-label="How human authority operates">
+          {AUTHORITY_POINTS.map((point, index) => (
+            <li key={point.title} className="hgv-mandate-item">
+              <span className="hgv-mandate-index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3>{point.title}</h3>
+                <p>{point.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <Reveal variant="up">
+        <AuthorityDiagram />
+      </Reveal>
+    </div>
+  </section>
+);
+
 interface GovernanceSectionProps {
   children?: React.ReactNode;
 }
@@ -281,6 +457,26 @@ export const GovernanceSection: React.FC<GovernanceSectionProps> = ({ children }
         eyebrow="HUMAN ACCOUNTABILITY"
         title="Autonomy Without Losing Control."
         lead="Governance is not an approval step attached to the end of a workflow. It is embedded throughout the operating architecture: every transition carries policy, risk classification, evidence, and a named human accountable for the outcome."
+/**
+ * Section 06 — governance and control architecture. Control is embedded
+ * across execution, not attached at the end: permissions, policies, decision
+ * boundaries, audit evidence, escalation, and named accountability. The live
+ * five-tier walkthrough is composed in from the page so the retained
+ * component stays mounted exactly where it shipped; the band follows the site
+ * theme so the walkthrough's own contrast treatment stays correct.
+ */
+export const GovernanceSection: React.FC<GovernanceSectionProps> = ({ children }) => (
+  <section
+    id="governance"
+    className="hgv-band hgv-band--canvas hgv-band--ruled"
+    aria-labelledby="hgv-governance-title"
+  >
+    <div className="hgv-wrap">
+      <SectionHead
+        id="hgv-governance-title"
+        eyebrow="GOVERNANCE & CONTROL ARCHITECTURE"
+        title="Autonomy Without Losing Control."
+        lead="Permissions, policies, decision boundaries, audit trails, and escalation paths are wired into every transition. Governance runs through execution rather than standing at the end of it as a final checkpoint."
         split
       />
 
@@ -290,6 +486,7 @@ export const GovernanceSection: React.FC<GovernanceSectionProps> = ({ children }
             image={HAOMTGV_IMAGES.governanceControl}
             slot="haomtgv-governance-control"
             annotation="05 / Control"
+            annotation="06 / Control"
             caption="Approval boundaries, decision checkpoints, and audit evidence are part of the structure, not an afterthought."
           />
         </div>
@@ -358,6 +555,13 @@ export const GovernanceSection: React.FC<GovernanceSectionProps> = ({ children }
         </ol>
       </div>
 
+      <Reveal variant="up">
+        <GovernanceDiagram />
+      </Reveal>
+      <Reveal variant="up" delay={80}>
+        <GovernanceMobile />
+      </Reveal>
+
       <div className="hgv-gov-walkthrough">{children}</div>
     </div>
   </section>
@@ -386,6 +590,37 @@ export const ExecutionSection: React.FC = () => (
 
       <ol className="hgv-stage-notes" aria-label="Representative operational workflow">
         {EXECUTION_STEPS.map((step, index) => (
+ * Section 07 — the continuous operating lifecycle: intent to architecture to
+ * delegation to execution to measurement to learning to refinement, and back
+ * to intent.
+ */
+export const LifecycleSection: React.FC = () => (
+  <section
+    id="lifecycle"
+    className="hgv-band hgv-band--raise hgv-band--ruled"
+    aria-labelledby="hgv-lifecycle-title"
+  >
+    <div className="hgv-wrap">
+      <SectionHead
+        id="hgv-lifecycle-title"
+        eyebrow="OPERATING LIFECYCLE"
+        title="One Continuous Operating Lifecycle."
+        lead="One loop, seven stages: strategic intent becomes architecture, architecture becomes delegation, delegation becomes executed work, and measurement becomes learning that refines the next intent."
+        split
+      />
+
+      <Reveal variant="up">
+        <LifecycleDiagram />
+      </Reveal>
+
+      <p className="hgv-exec-note">
+        The loop is continuous, not ceremonial. Measured outcomes and organisational learning
+        change what the next cycle authorises — and governance can pause any transition until a
+        named person decides.
+      </p>
+
+      <ol className="hgv-stage-notes" aria-label="Operating lifecycle stages">
+        {LIFECYCLE_STEPS.map((step, index) => (
           <li key={step.title} className="hgv-stage-note">
             <span className="hgv-stage-note-index" aria-hidden="true">
               {String(index + 1).padStart(2, '0')}
@@ -441,12 +676,44 @@ const CAPABILITIES = [
     name: 'Measurable operational transformation',
     detail:
       'Track cost, latency, quality, and adoption so the next change is based on evidence from the last.',
+/** Section 08 — six outcome themes. No statistics, testimonials, or cases. */
+const OUTCOMES = [
+  {
+    name: 'Decisions grounded in context',
+    detail:
+      'Work starts from retrieved memory, prior decisions, and recorded evidence instead of recollection.',
+  },
+  {
+    name: 'Coordinated execution',
+    detail:
+      'Specialised agents move through one orchestrated flow with explicit checkpoints instead of parallel silos.',
+  },
+  {
+    name: 'Governed autonomy',
+    detail:
+      'Agents act inside approved boundaries without micromanagement, and stop the moment their scope is exceeded.',
+  },
+  {
+    name: 'Accountability that survives automation',
+    detail:
+      'Every action, approval, and rejection stays attached to a named person, however autonomous the work becomes.',
+  },
+  {
+    name: 'Knowledge that compounds',
+    detail:
+      'Memory persists across tasks, teams, and handovers, so organisational context does not walk out of the door.',
+  },
+  {
+    name: 'Measurable operational value',
+    detail:
+      'Cost, latency, quality, and adoption are tracked as evidence that informs the next decision.',
   },
 ] as const;
 
 const RELATED_LINKS = [
   { label: 'What We Do', to: '/what-we-do' },
   { label: 'AI Company Builder', to: '/what-we-do#ai-company-builder' },
+  { label: 'AI Venture Studios', to: '/what-we-do#use-cases' },
   { label: 'Solutions', to: '/what-we-do#what-we-build' },
   { label: 'Pharos', to: '/pharos' },
 ] as const;
@@ -472,6 +739,31 @@ export const EnterpriseSection: React.FC = () => (
             image={HAOMTGV_IMAGES.enterpriseApplication}
             slot="haomtgv-enterprise-application"
             annotation="07 / Enterprise"
+ * Section 08 — business outcomes: what changes when the seven dimensions run
+ * as one system, connected to the existing pages. Themes only — no invented
+ * statistics, testimonials, or case studies.
+ */
+export const OutcomesSection: React.FC = () => (
+  <section
+    id="outcomes"
+    className="hgv-band hgv-band--paper hgv-band--ruled"
+    aria-labelledby="hgv-outcomes-title"
+  >
+    <div className="hgv-wrap">
+      <SectionHead
+        id="hgv-outcomes-title"
+        eyebrow="BUSINESS OUTCOMES"
+        title="Outcomes Worth Engineering For."
+        lead="Running the seven dimensions as one system changes how the organisation performs — six outcomes, each grounded in a control the architecture already enforces."
+        split
+      />
+
+      <div className="hgv-outcomes">
+        <div className="hgv-outcomes-figure">
+          <Visual
+            image={HAOMTGV_IMAGES.enterpriseApplication}
+            slot="haomtgv-enterprise-application"
+            annotation="08 / Outcomes"
             caption="People, operational spaces, infrastructure, and embedded intelligence coordinated as one environment."
           />
         </div>
@@ -482,6 +774,12 @@ export const EnterpriseSection: React.FC = () => (
               <li key={capability.name} className="hgv-cap">
                 <span className="hgv-cap-name">{capability.name}</span>
                 <p className="hgv-cap-detail">{capability.detail}</p>
+        <div className="hgv-outcomes-body">
+          <ul className="hgv-outcome-list">
+            {OUTCOMES.map((outcome) => (
+              <li key={outcome.name} className="hgv-outcome">
+                <span className="hgv-outcome-name">{outcome.name}</span>
+                <p className="hgv-outcome-detail">{outcome.detail}</p>
               </li>
             ))}
           </ul>
@@ -489,6 +787,9 @@ export const EnterpriseSection: React.FC = () => (
           <nav className="hgv-ent-links" aria-label="Related LightSpeed pages">
             {RELATED_LINKS.map((link) => (
               <Link key={link.label} to={link.to} className="hgv-ent-link">
+          <nav className="hgv-outcome-links" aria-label="Related LightSpeed pages">
+            {RELATED_LINKS.map((link) => (
+              <Link key={link.label} to={link.to} className="hgv-outcome-link">
                 <span>{link.label}</span>
                 <ArrowUpRight aria-hidden="true" />
               </Link>
@@ -502,6 +803,8 @@ export const EnterpriseSection: React.FC = () => (
 
 /**
  * Section 08 — closing: the next operating model.
+ * Section 09 — closing: the next operating model, with the two actions the
+ * architecture page is for.
  */
 export const ClosingSection: React.FC<HeroProps> = ({ onRequestBriefing }) => (
   <section className="hgv-band hgv-band--ink hgv-closing" aria-labelledby="hgv-closing-title">
@@ -512,6 +815,7 @@ export const ClosingSection: React.FC<HeroProps> = ({ onRequestBriefing }) => (
           slot="haomtgv-closing-vision"
           className="hgv-stage-plate"
           annotation="08 / Closing"
+          annotation="09 / Closing"
         />
         <div className="hgv-stage-scrim" aria-hidden="true" />
 

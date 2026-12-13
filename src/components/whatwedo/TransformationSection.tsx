@@ -43,7 +43,7 @@ const SHIFT_ROWS = [
 
 /**
  * Section 4 — AI transformation and intelligent systems for established
- * organisations. The emphasis is implementation and working systems.
+ * organisations. Cinematic full-width visual with before/after comparison.
  */
 export const TransformationSection: React.FC<TransformationSectionProps> = ({ theme }) => {
   const tone = theme === 'light' ? 'light' : 'dark';
@@ -57,7 +57,7 @@ export const TransformationSection: React.FC<TransformationSectionProps> = ({ th
       <div className="wwd-wrap">
         <header className="wwd-section-head wwd-section-head--split">
           <div>
-            <span className="wwd-kicker">AI transformation &amp; intelligent systems</span>
+            <span className="wwd-kicker">AI transformation & intelligent systems</span>
             <h2 id="wwd-transformation-title" className="wwd-h2">
               Transform How Your Organisation Works.
             </h2>

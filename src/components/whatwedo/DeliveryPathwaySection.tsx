@@ -49,9 +49,8 @@ const STAGES: DeliveryStage[] = [
 ];
 
 /**
- * Section 6 — the delivery pathway. A concise six-stage journey, with the
- * HAOMTGV operating model referenced as the governance and execution
- * framework rather than presented as the page's subject.
+ * Section 5 — the delivery pathway. Elegant six-stage journey with integrated
+ * lifecycle visual and HAOMTGV governance reference.
  */
 export const DeliveryPathwaySection: React.FC<DeliveryPathwaySectionProps> = ({ theme }) => {
   const tone = theme === 'light' ? 'light' : 'dark';

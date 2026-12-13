@@ -1,4 +1,8 @@
 import heroArchitecture from '../../assets/images/haomtgv-hero-architecture.webp';
+import hero from '../../assets/images/haomtgv-hero.webp';
+import towerStack from '../../assets/images/haomtgv-tower-one.webp';
+import towerPhilosophy from '../../assets/images/haomtgv-tower-version2.webp';
+import towerBranded from '../../assets/images/haomtgv-tower.webp';
 import humanAuthority from '../../assets/images/haomtgv-human-authority.webp';
 import agentOrchestration from '../../assets/images/haomtgv-agent-orchestration.webp';
 import sevenDimensions from '../../assets/images/haomtgv-seven-dimensions.webp';
@@ -24,15 +28,42 @@ export interface HaomtgvImage {
  *
  * The eight assets live in `src/assets/images/` under their canonical
  * `haomtgv-*.webp` names. Replace an asset by swapping the import here and
+ * The assets live in `src/assets/images/` under their canonical
+ * `haomtgv-*` names. Replace an asset by swapping the import here and
  * updating the alt text and dimensions — no component changes required.
  */
 export const HAOMTGV_IMAGES = {
   hero: {
     src: heroArchitecture,
+    src: hero,
     alt: 'Seven interconnected architectural structures forming one operating architecture, with a central human-authority element and connected intelligence, orchestration and governance layers.',
     width: 1344,
     height: 756,
     ratio: '16 / 9',
+  },
+  /** Primary hero plate: the seven-layer stack as one connected system. */
+  towerStack: {
+    src: towerStack,
+    alt: 'Seven illuminated architectural layers — human, agents, orchestration, memory, tools, governance and value — stacked and wired together as one operating system.',
+    width: 1408,
+    height: 768,
+    ratio: '1408 / 768',
+  },
+  /** Section 02: the annotated operating-philosophy plate. */
+  towerPhilosophy: {
+    src: towerPhilosophy,
+    alt: 'Annotated HAOMTGV operating philosophy: human strategic leadership at the top, autonomous digital workers beneath it, and coordinated action, context, tools and measurable value described layer by layer.',
+    width: 1024,
+    height: 1024,
+    ratio: '1 / 1',
+  },
+  /** Section 03: the branded seven-layer tower used as the central reference. */
+  towerBranded: {
+    src: towerBranded,
+    alt: 'The LightSpeed operating philosophy as seven stacked layers — human purpose, agents, orchestration, memory, tools, governance and value — above the line "7 Layers. One System."',
+    width: 1024,
+    height: 1024,
+    ratio: '1 / 1',
   },
   humanAuthority: {
     src: humanAuthority,
@@ -85,4 +116,5 @@ export const HAOMTGV_IMAGES = {
   },
 } satisfies Record<string, HaomtgvImage>;
 
+export type HaomtgvImageKey = keyof typeof HAOMTGV_IMAGES;
 export type HaomtgvImageKey = keyof typeof HAOMTGV_IMAGES;
