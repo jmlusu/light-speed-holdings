@@ -122,20 +122,22 @@
 
 /* ---------- Eyebrows, headings, links ---------- */
 .pharos-page .ph-kicker {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
   margin: 0;
   color: var(--ph-kicker);
-  font-size: 10.5px;
+  font-size: 11px;
+  line-height: 1.4;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
 }
 
-.pharos-page .ph-kicker-rule {
+.pharos-page .ph-kicker::before {
+  content: '';
   display: inline-block;
-  width: 28px;
+  width: 26px;
   height: 1px;
   background: currentColor;
 }
@@ -406,12 +408,12 @@
 }
 
 .pharos-page .ph-hero-title {
-  margin: 26px 0 0;
+  margin: 22px 0 0;
   color: var(--ph-white);
-  font-size: clamp(3rem, 8vw, 6.9rem);
-  font-weight: 800;
+  font-size: clamp(2.8rem, 6.9vw, 6.4rem);
+  font-weight: 700;
   letter-spacing: -0.045em;
-  line-height: 0.88;
+  line-height: 0.92;
   text-wrap: balance;
 }
 
@@ -423,8 +425,8 @@
   margin: clamp(24px, 3vw, 34px) 0 0;
   max-width: 53ch;
   color: rgba(255, 255, 255, 0.8);
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
-  line-height: 1.6;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.55;
 }
 
 .pharos-page .ph-hero-index {
@@ -435,9 +437,10 @@
 .pharos-page .ph-hero-index-label {
   margin: 0 0 12px;
   color: var(--ph-cyan);
-  font-size: 10px;
+  font-size: 11px;
+  line-height: 1.4;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
 }
 
@@ -486,9 +489,9 @@
 .pharos-page .ph-hero-stamp {
   margin: 18px 0 0;
   color: var(--ph-grey-light-text);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.26em;
 }
 
 /* ---------- 02 · Featured research ---------- */
