@@ -155,10 +155,6 @@ export const DeliverablesSection: React.FC<{ theme: 'light' | 'dark' }> = () => 
               aria-labelledby={`wwd-deliverable-${item.layout}-title`}
               style={{
                 transition: 'transform 200ms ease, box-shadow 200ms ease',
-                ':hover': {
-                  transform: 'translateY(-4px)',
-                  boxShadow: '0 12px 32px rgba(0,0,0,0.15)',
-                },
               }}
             >
               <div className="wwd-deliverable-media">

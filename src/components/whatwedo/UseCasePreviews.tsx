@@ -130,9 +130,6 @@ export const UseCasePreviews: React.FC<{ theme: 'light' | 'dark' }> = () => {
               className="wwd-usecase"
               style={{
                 transition: 'transform 200ms ease',
-                ':hover': {
-                  transform: 'translateY(-4px)',
-                },
               }}
             >
               <div className="wwd-usecase-media">
