@@ -57,7 +57,6 @@ const AVIF = { quality: 50, effort: 4 };
  */
 const SOURCES = [
   "agent_network_topology_1793816821318",
-  "aspire_act_achieve_progression_1793818085912",
   "audience_business_leaders_1793515174408",
   "audience_partners_1793515174751",
   "audience_policy_makers_1793515176396",
@@ -84,15 +83,14 @@ const SOURCES = [
   "pharos_canonical_architecture_1793817675241",
   "pharos_cta_pure_1793817814419",
   "pharos_editorial_hero_1793817662034",
-  "philosophy_triptych_clean_1793818099752",
-  "solution_agentic_automation_1793514973368",
-  "solution_company_builder_1793514972767",
-  "solution_market_intelligence_1793514973546",
-  "solution_workflow_collapsing_1793514973725",
-  "val_prop_bg_night_1793997847272",
-  "whitepaper_a_cover_clean_1793817703115",
-  "whitepaper_b_cover_clean_1793817739118",
-  "who_hero_pure_arch_1793818071154",
+  "who_we_are_african_perspective",
+  "who_we_are_capabilities",
+  "who_we_are_closing",
+  "who_we_are_hero",
+  "who_we_are_operating_model",
+  "who_we_are_pharos",
+  "who_we_are_story",
+  "who_we_are_founder_plate",
 ];
 
 const kb = (bytes) => bytes / 1024;

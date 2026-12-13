@@ -5,19 +5,21 @@
   letter-spacing: -0.03em;
 }
 
+/* Section padding; the new hero and closing sections carry py-*, so keep
+   these 72px all the way down (avoid double-padding from the base rule). */
 .about-page section:not([data-bleed='true']) {
-  padding-block: 80px;
+  padding-block: 72px;
 }
 
 @media (min-width: 768px) {
   .about-page section:not([data-bleed='true']) {
-    padding-block: 112px;
+    padding-block: 96px;
   }
 }
 
 @media (min-width: 1280px) {
   .about-page section:not([data-bleed='true']) {
-    padding-block: 140px;
+    padding-block: 120px;
   }
 }
 
@@ -44,4 +46,25 @@
 /* Fixed header offset for in-page anchors. */
 .about-page [id] {
   scroll-margin-top: 7rem;
+}
+
+/* Subtle cinematic drift on full-bleed plates; disabled for reduced motion. */
+@keyframes about-hero-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.about-page .hero-drift {
+  animation: about-hero-drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .hero-drift {
+    animation: none;
+  }
 }
