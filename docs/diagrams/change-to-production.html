@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change → Production · End-to-end process</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0f1e;
+    --card: #121a31;
+    --border: #263352;
+    --fg: #e9efff;
+    --muted: #8fa0c4;
+    --arrow: #3d4f7a;
+    --danger: #ff6b6b;
+    --accent: #22c7ff;
+    --track: #6ea8ff;
+    --build: #22c7ff;
+    --verify: #f5b04a;
+    --ship: #3ddc97;
+    --release: #b39dff;
+    --prod: #ff6b6b;
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --border: #d7e0ef;
+    --fg: #111a2e;
+    --muted: #5b6b8c;
+    --arrow: #9fb0cf;
+    --danger: #d62839;
+    --accent: #0284c7;
+    --track: #2563eb;
+    --build: #0284c7;
+    --verify: #b45309;
+    --ship: #0f8a5f;
+    --release: #6d4aff;
+    --prod: #d62839;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    transition: background .25s, color .25s;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 24px 40px; }
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+  h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: .2px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0; }
+  button {
+    background: var(--card); color: var(--fg); border: 1px solid var(--border);
+    border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 13px; cursor: pointer;
+    white-space: nowrap; transition: border-color .2s;
+  }
+  button:hover { border-color: var(--accent); }
+  svg { width: 100%; height: auto; display: block; margin-top: 12px; }
+
+  .box rect.main { fill: var(--card); stroke: var(--border); stroke-width: 1.2; transition: stroke .2s, filter .2s; }
+  .box:hover rect.main { stroke: var(--accent); filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .25)); }
+  .title { fill: var(--fg); font-size: 17px; font-weight: 600; }
+  .detail { fill: var(--muted); font-size: 13px; }
+  .num { font-size: 13px; font-weight: 700; text-anchor: middle; }
+  .num-bg { fill-opacity: .16; }
+  .phase { fill: var(--muted); font-size: 11.5px; letter-spacing: 1.6px; font-weight: 600; text-anchor: end; }
+  .phase-dot { fill: var(--border); }
+  .flow-line { stroke: var(--arrow); stroke-width: 1.6; fill: none; }
+  .loop-line { stroke: var(--danger); stroke-width: 1.4; fill: none; stroke-dasharray: 6 5; opacity: .85; }
+  .loop-label { fill: var(--danger); font-size: 11.5px; font-weight: 600; }
+  .arrow-head { fill: var(--arrow); }
+  .loop-head { fill: var(--danger); }
+  .pill { fill: var(--card); stroke: var(--border); }
+  .pill-text { fill: var(--muted); font-size: 11px; letter-spacing: 2px; font-weight: 700; text-anchor: middle; }
+  .note { fill: var(--muted); font-size: 12px; }
+
+  .track { fill: var(--track); stroke: var(--track); }
+  .build { fill: var(--build); stroke: var(--build); }
+  .verify { fill: var(--verify); stroke: var(--verify); }
+  .ship { fill: var(--ship); stroke: var(--ship); }
+  .release { fill: var(--release); stroke: var(--release); }
+  .prod { fill: var(--prod); stroke: var(--prod); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Making a change and pushing it to production</h1>
+      <p class="sub">End-to-end flow as defined by AGENTS.md, docs/ECL.md, docs/GIT-WORKFLOW.md and the GitHub workflows.</p>
+    </div>
+    <button id="theme" type="button">☀ Light</button>
+  </header>
+
+  <svg viewBox="0 0 1240 1580" role="img" aria-labelledby="svg-title svg-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="svg-title">End-to-end change to production process</title>
+    <desc id="svg-desc">Ten-step flow from context loading and ECL planning through implementation, local verification, pull request, CI gate, merge, release, and production deployment, with rework loops and a hotfix path.</desc>
+
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrow-head" d="M 0 0 L 10 5 L 0 10 Z"/>
+      </marker>
+      <marker id="loop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="loop-head" d="M 0 0 L 10 5 L 0 10 Z"/>
+      </marker>
+    </defs>
+
+    <!-- start / end markers -->
+    <rect class="pill" x="580" y="40" width="80" height="28" rx="14"/>
+    <text class="pill-text" x="620" y="59">START</text>
+    <line class="flow-line" x1="620" y1="68" x2="620" y2="95" marker-end="url(#arrow)"/>
+
+    <line class="flow-line" x1="620" y1="1416" x2="620" y2="1445" marker-end="url(#arrow)"/>
+    <rect class="pill" x="580" y="1450" width="80" height="28" rx="14"/>
+    <text class="pill-text" x="620" y="1469">END</text>
+
+    <!-- forward connectors -->
+    <line class="flow-line" x1="620" y1="192" x2="620" y2="231" marker-end="url(#arrow)"/>
+    <line class="flow-line" x1="620" y1="328" x2="620" y2="367" marker-end="url(#arrow)"/>
+    <line class="flow-line" x1="620" y1="464" x2="620" y2="503" marker-end="url(#arrow)"/>
+    <line class="flow-line" x1="620" y1="600" x2="620" y2="639" marker-end="url(#arrow)"/>
+    <line class="flow-line" x1="620" y1="736" x2="620" y2="775" marker-end="url(#arrow)"/>
+    <line class="flow-line" x1="620" y1="872" x2="620" y2="911" marker-end="url(#arrow)"/>
+    <line class="flow-line" x1="620" y1="1008" x2="620" y2="1047" marker-end="url(#arrow)"/>
+    <line class="flow-line" x1="620" y1="1144" x2="620" y2="1183" marker-end="url(#arrow)"/>
+    <line class="flow-line" x1="620" y1="1280" x2="620" y2="1319" marker-end="url(#arrow)"/>
+
+    <!-- rework loops -->
+    <path class="loop-line" d="M 910 554 H 1000 V 418 H 916" marker-end="url(#loop-arrow)"/>
+    <text class="loop-label" x="1008" y="490">fail → fix &amp; re-run</text>
+    <path class="loop-line" d="M 910 962 H 1044 V 826 H 916" marker-end="url(#loop-arrow)"/>
+    <text class="loop-label" x="1052" y="898">CI red → fix + push</text>
+
+    <!-- phase rail -->
+    <text class="phase" x="278" y="214">TRACK</text>
+    <circle class="phase-dot" cx="294" cy="210" r="3.5"/>
+    <text class="phase" x="278" y="486">BUILD</text>
+    <circle class="phase-dot" cx="294" cy="482" r="3.5"/>
+    <text class="phase" x="278" y="690">VERIFY</text>
+    <circle class="phase-dot" cx="294" cy="686" r="3.5"/>
+    <text class="phase" x="278" y="962">SHIP</text>
+    <circle class="phase-dot" cx="294" cy="958" r="3.5"/>
+    <text class="phase" x="278" y="1234">RELEASE</text>
+    <circle class="phase-dot" cx="294" cy="1230" r="3.5"/>
+    <text class="phase" x="278" y="1370">PRODUCTION</text>
+    <circle class="phase-dot" cx="294" cy="1366" r="3.5"/>
+
+    <!-- 0 -->
+    <g class="box" transform="translate(330,100)">
+      <title>Step 0 · Load context</title>
+      <rect class="main" x="0" y="0" width="580" height="92" rx="14"/>
+      <circle class="num-bg track" cx="26" cy="30" r="13"/>
+      <text class="num track" x="26" y="35">0</text>
+      <text class="title" x="52" y="36">Load context</text>
+      <text class="detail" x="52" y="62">AGENTS.md → docs/ECL.md → active change (or docs/STATUS.md)</text>
+      <text class="detail" x="52" y="82">Governance: .ai-company/constitution/</text>
+    </g>
+
+    <!-- 1 -->
+    <g class="box" transform="translate(330,236)">
+      <title>Step 1 · Plan the change (ECL)</title>
+      <rect class="main" x="0" y="0" width="580" height="92" rx="14"/>
+      <circle class="num-bg track" cx="26" cy="30" r="13"/>
+      <text class="num track" x="26" y="35">1</text>
+      <text class="title" x="52" y="36">Plan the change (ECL)</text>
+      <text class="detail" x="52" y="62">harness-change.ps1 new · intake → spec → plan</text>
+      <text class="detail" x="52" y="82">GATE: plan_review approved · ADR if referenced</text>
+    </g>
+
+    <!-- 2 -->
+    <g class="box" transform="translate(330,372)">
+      <title>Step 2 · Branch + implement</title>
+      <rect class="main" x="0" y="0" width="580" height="92" rx="14"/>
+      <circle class="num-bg build" cx="26" cy="30" r="13"/>
+      <text class="num build" x="26" y="35">2</text>
+      <text class="title" x="52" y="36">Branch + implement</text>
+      <text class="detail" x="52" y="62">feature/ · fix/ · hotfix/ · chore/ · main is protected</text>
+      <text class="detail" x="52" y="82">Stage by explicit path · conventional commits</text>
+    </g>
+
+    <!-- 3 -->
+    <g class="box" transform="translate(330,508)">
+      <title>Step 3 · Local verification</title>
+      <rect class="main" x="0" y="0" width="580" height="92" rx="14"/>
+      <circle class="num-bg build" cx="26" cy="30" r="13"/>
+      <text class="num build" x="26" y="35">3</text>
+      <text class="title" x="52" y="36">Local verification</text>
+      <text class="detail" x="52" y="62">ruff · mypy · pytest · lint-ecl · generator drift</text>
+      <text class="detail" x="52" y="82">All green before closing the change</text>
+    </g>
+
+    <!-- 4 -->
+    <g class="box" transform="translate(330,644)">
+      <title>Step 4 · Close ECL change</title>
+      <rect class="main" x="0" y="0" width="580" height="92" rx="14"/>
+      <circle class="num-bg verify" cx="26" cy="30" r="13"/>
+      <text class="num verify" x="26" y="35">4</text>
+      <text class="title" x="52" y="36">Close ECL change</text>
+      <text class="detail" x="52" y="62">Record validation_results · hand off to STATUS.md</text>
+      <text class="detail" x="52" y="82">GATE: validation_status pass → close the change</text>
+    </g>
+
+    <!-- 5 -->
+    <g class="box" transform="translate(330,780)">
+      <title>Step 5 · Push + open PR</title>
+      <rect class="main" x="0" y="0" width="580" height="92" rx="14"/>
+      <circle class="num-bg ship" cx="26" cy="30" r="13"/>
+      <text class="num ship" x="26" y="35">5</text>
+      <text class="title" x="52" y="36">Push + open PR</text>
+      <text class="detail" x="52" y="62">git push -u origin &lt;branch&gt; · gh pr create</text>
+      <text class="detail" x="52" y="82">PR template · monitor: gh pr checks &lt;n&gt;</text>
+    </g>
+
+    <!-- 6 -->
+    <g class="box" transform="translate(330,916)">
+      <title>Step 6 · CI gate</title>
+      <rect class="main" x="0" y="0" width="580" height="92" rx="14"/>
+      <circle class="num-bg ship" cx="26" cy="30" r="13"/>
+      <text class="num ship" x="26" y="35">6</text>
+      <text class="title" x="52" y="36">CI gate (ci.yml)</text>
+      <text class="detail" x="52" y="62">lint · mypy · pytest (Ubuntu + Windows, ≥72%) · harness</text>
+      <text class="detail" x="52" y="82">bandit · uv-audit · drift · registry · version · index · deck QA</text>
+    </g>
+
+    <!-- 7 -->
+    <g class="box" transform="translate(330,1052)">
+      <title>Step 7 · Review + squash merge</title>
+      <rect class="main" x="0" y="0" width="580" height="92" rx="14"/>
+      <circle class="num-bg ship" cx="26" cy="30" r="13"/>
+      <text class="num ship" x="26" y="35">7</text>
+      <text class="title" x="52" y="36">Review + squash merge</text>
+      <text class="detail" x="52" y="62">Approval + every required check green</text>
+      <text class="detail" x="52" y="82">main is protected · no direct pushes</text>
+    </g>
+
+    <!-- 8 -->
+    <g class="box" transform="translate(330,1188)">
+      <title>Step 8 · Release</title>
+      <rect class="main" x="0" y="0" width="580" height="92" rx="14"/>
+      <circle class="num-bg release" cx="26" cy="30" r="13"/>
+      <text class="num release" x="26" y="35">8</text>
+      <text class="title" x="52" y="36">Release</text>
+      <text class="detail" x="52" y="62">Bump pyproject + CHANGELOG · tag vX.Y.Z · push tags</text>
+      <text class="detail" x="52" y="82">release.yml: version → Trivy → build → PyPI → GHCR → canary*</text>
+    </g>
+
+    <!-- 9 -->
+    <g class="box" transform="translate(330,1324)">
+      <title>Step 9 · Production deployment</title>
+      <rect class="main" x="0" y="0" width="580" height="92" rx="14"/>
+      <circle class="num-bg prod" cx="26" cy="30" r="13"/>
+      <text class="num prod" x="26" y="35">9</text>
+      <text class="title" x="52" y="36">Production deployment</text>
+      <text class="detail" x="52" y="62">Vite/React app → Vercel (lightspeedholdings.vercel.app)</text>
+      <text class="detail" x="52" y="82">Dashboard → :8420 (Docker) or systemd + TLS proxy</text>
+    </g>
+
+    <!-- footnotes -->
+    <text class="note" x="330" y="1516">Solid arrows = forward path · dashed red = rework loop · * canary step in release.yml is simulated</text>
+    <text class="note" x="330" y="1540">Hotfix path: production → hotfix/* → PR to production → cherry-pick -x back to main</text>
+  </svg>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById('theme');
+  const stored = localStorage.getItem('theme');
+  if (stored) root.dataset.theme = stored;
+  else if (window.matchMedia('(prefers-color-scheme: light)').matches) root.dataset.theme = 'light';
+
+  function render() {
+    btn.textContent = root.dataset.theme === 'light' ? '☾ Dark' : '☀ Light';
+  }
+  render();
+
+  btn.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('theme', root.dataset.theme);
+    render();
+  });
+</script>
+</body>
+</html>
