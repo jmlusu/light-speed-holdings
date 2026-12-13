@@ -104,9 +104,6 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ theme }) => {
                 <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#00BFFF]">
                   North Star
                 </span>
-                <span className="text-[10px] tracking-[0.12em] uppercase text-slate-400">
-                  HAOMTGV // Human Accountability
-                </span>
               </div>
               <p className="text-xs sm:text-sm font-semibold text-white tracking-wide">
                 We build AI-native companies.

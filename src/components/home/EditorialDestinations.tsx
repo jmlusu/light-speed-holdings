@@ -106,12 +106,7 @@ export const EditorialDestinations: React.FC<EditorialDestinationsProps> = () =>
 
       <div className="hpx-journey-lead">
         <p>
-          Discover what we build, the people and philosophy behind our work, and the
-          research shaping our perspective on intelligent organisations.
-        </p>
-        <p className="hpx-journey-lead-note">
-          Each destination stands on its own. Together they describe how human intent
-          becomes governed, intelligent execution.
+          Discover what we build, how we help businesses work smarter, and the thinking behind our approach. Explore how we turn ideas into AI-powered businesses, put people at the centre of decisions, and use research to shape a better, more intelligent future for organisations.
         </p>
       </div>
     </Reveal>
