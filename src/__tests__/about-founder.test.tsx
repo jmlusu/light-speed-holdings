@@ -72,7 +72,11 @@ describe('philosophy and operating model', () => {
   });
 
   it('shows registry-backed metrics instead of the unsourced engagement count', () => {
-    render(<OperatingModelSection theme="light" />);
+    render(
+      <MemoryRouter>
+        <OperatingModelSection theme="light" />
+      </MemoryRouter>,
+    );
     expect(screen.getByText('90')).toBeTruthy();
     expect(screen.getByText('20')).toBeTruthy();
     expect(screen.getByText(/— Departments/)).toBeTruthy();
@@ -99,7 +103,7 @@ describe('/about page assembly', () => {
     }
   });
 
-  it('uses all four previously unused About-page images', () => {
+  it('renders the About-page hero and section images that exist in the registry', () => {
     const { container } = render(
       <MemoryRouter>
         <AboutPage theme="dark" onRequestBriefing={() => {}} />
@@ -109,10 +113,9 @@ describe('/about page assembly', () => {
       img.getAttribute('src'),
     );
     for (const image of [
-      '/assets/images/who_we_are_founder_plate.avif',
-      '/assets/images/aspire_act_achieve_progression_1793818085912.avif',
-      '/assets/images/who_we_are_calm_intelligence.avif',
-      '/assets/images/who_we_are_african_perspective.avif',
+      '/assets/images/who_we_are_hero_1793818055715.avif',
+      '/assets/images/philosophy_triptych_clean_1793818099752.avif',
+      '/assets/images/mission_vision_leapfrog_1793818114075.avif',
     ]) {
       expect(sources).toContain(image);
     }

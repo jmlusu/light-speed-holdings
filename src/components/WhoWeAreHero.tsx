@@ -34,7 +34,7 @@ export const WhoWeAreHero: React.FC<WhoWeAreHeroProps> = () => {
       aria-label="Institutional Opening"
     >
       <img
-        src="/assets/images/who_we_are_hero.avif"
+        src="/assets/images/who_we_are_hero_1793818055715.avif"
         alt="Monumental contemporary institutional building at dusk — decorative architectural imagery"
         className="hero-drift absolute inset-0 w-full h-full object-cover object-[68%_center]"
         loading="eager"

@@ -39,7 +39,7 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ theme }) => {
         <div className="lg:col-span-5">
           <figure className="relative aspect-[4/5] w-full max-w-[34rem] mx-auto lg:max-w-none overflow-hidden">
             <img
-              src="/assets/images/who_we_are_founder_plate.avif"
+              src="/assets/images/philosophy_triptych_clean_1793818099752.avif"
               alt="Abstract architectural forms — decorative imagery, not a portrait of the founder"
               className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"

@@ -37,7 +37,7 @@ const LEAD_CAPABILITY: Capability = {
     'permissions generated rather than improvised.',
   to: '/what-we-do',
   linkLabel: 'Explore What We Do',
-  image: '/assets/images/who_we_are_capabilities.avif',
+  image: '/assets/images/mission_vision_leapfrog_1793818114075.avif',
   alt: 'Interconnected monumental architectural volumes at dusk — decorative imagery',
 };
 

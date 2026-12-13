@@ -76,30 +76,6 @@ export const ConsultingDisciplineSection: React.FC<ConsultingDisciplineSectionPr
                   </div>
                 </dl>
               </div>
-
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-ls-cyan">
-                  The record
-                </p>
-                <dl className="mt-6 grid grid-cols-1 gap-0 text-xs tracking-[0.14em] uppercase">
-                  <div className="flex justify-between gap-4 min-w-0 border-t border-white/15 py-3 first:border-t-0 first:pt-0">
-                    <dt className="shrink-0 text-white/55">Firm</dt>
-                    <dd className="font-bold text-right min-w-0 break-words text-white">{consulting.firm}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 min-w-0 border-t border-white/15 py-3">
-                    <dt className="shrink-0 text-white/55">Role</dt>
-                    <dd className="font-bold text-right min-w-0 break-words text-white">{consulting.role}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 min-w-0 border-t border-white/15 py-3">
-                    <dt className="shrink-0 text-white/55">Location</dt>
-                    <dd className="font-bold text-right min-w-0 break-words text-white">{consulting.location}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 min-w-0 border-t border-white/15 py-3">
-                    <dt className="shrink-0 text-white/55">Period</dt>
-                    <dd className="font-bold text-right min-w-0 break-words text-white">{consulting.period}</dd>
-                  </div>
-                </dl>
-              </div>
             </div>
           </div>
         </div>
