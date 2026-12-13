@@ -5,6 +5,8 @@ import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { PlacedMedia } from './PlacedMedia';
 import { WHATWEDO_IMAGES } from './media';
 
+import lightspeedMalawiHallway from '../../assets/images/lightspeed-malawi-hallway.webp';
+
 interface WhatWeDoHeroProps {
   theme: 'light' | 'dark';
   onRequestBriefing?: (summary?: string) => void;
@@ -18,6 +20,8 @@ export const WhatWeDoHero: React.FC<WhatWeDoHeroProps> = ({ theme, onRequestBrie
 
   return (
     <section id="top" className="wwd-hero wwd-band--theme" aria-labelledby="wwd-hero-title">
+      <div className="wwd-hero-photo-bg" aria-hidden="true" style={{ backgroundImage: `url(${lightspeedMalawiHallway})` }} />
+      <div className="wwd-hero-photo-scrim" aria-hidden="true" />
       <div className="wwd-wrap">
         <div className="wwd-hero-grid">
           <div className="wwd-hero-title-col">

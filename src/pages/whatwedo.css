@@ -593,6 +593,45 @@
   }
 }
 
+/* Hero photograph background layers (see WhatWeDoHero). */
+.whatweodo-page .wwd-hero .wwd-hero-photo-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+/* Scrim so the hero text stays legible over the photograph. */
+.whatweodo-page .wwd-hero .wwd-hero-photo-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(7, 10, 64, 0.72) 0%, rgba(7, 10, 64, 0.3) 26%, transparent 52%),
+    linear-gradient(90deg, rgba(7, 10, 64, 0.97) 0%, rgba(7, 10, 64, 0.9) 34%, rgba(7, 10, 64, 0.45) 60%, rgba(7, 10, 64, 0.12) 100%);
+  pointer-events: none;
+}
+
+/* Hero content sits above the photo and scrim. */
+.whatweodo-page .wwd-hero .wwd-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+/* The photograph is dark; hero text must be light. */
+.whatweodo-page .wwd-hero .wwd-kicker,
+.whatweodo-page .wwd-hero .wwd-display,
+.whatweodo-page .wwd-hero .wwd-lead,
+.whatweodo-page .wwd-hero .wwd-btn--ghost,
+.whatweodo-page .wwd-hero .wwd-text-button,
+.whatweodo-page .wwd-hero .wwd-focus-index,
+.whatweodo-page .wwd-hero .wwd-focus-title,
+.whatweodo-page .wwd-hero .wwd-focus-copy,
+.whatweodo-page .wwd-hero .wwd-focus-card {
+  color: #ffffff;
+}
+
 .whatwedo-page .wwd-hero-grid {
   display: grid;
   gap: 28px;

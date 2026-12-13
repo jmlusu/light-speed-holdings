@@ -85,7 +85,7 @@ export const HOMEPAGE_EDITORIAL_CARDS: readonly HomepageEditorialCard[] = [
     title: 'What We Do',
     headline: 'We Build What Comes Next.',
     description:
-      'AI Company Builder, AI Venture Studios, and AI-native business operations. From strategy and architecture to implementation and intelligent execution.',
+      'We build AI-powered businesses, AI Venture Studios, and intelligent operations, turning business ambitions into practical results.',
     href: '/what-we-do',
     ctaLabel: 'Explore what we build',
     image: {
@@ -103,7 +103,7 @@ export const HOMEPAGE_EDITORIAL_CARDS: readonly HomepageEditorialCard[] = [
     title: 'Who We Are',
     headline: 'Human Intent. Intelligent Execution.',
     description:
-      'Discover the leadership, philosophy, principles, and operating architecture behind LightSpeed Holdings, including Calm Intelligence and human decision authority.',
+      'Discover the leadership, philosophy, principles, and operating architecture behind LightSpeed Holdings, and our belief that people should remain in control.',
     href: '/about',
     ctaLabel: 'Understand who we are',
     image: {
@@ -121,7 +121,7 @@ export const HOMEPAGE_EDITORIAL_CARDS: readonly HomepageEditorialCard[] = [
     title: 'Pharos',
     headline: 'Intelligence. Perspective. Foresight.',
     description:
-      'Research, intelligence, governance, and strategic foresight exploring governed agentic AI, intelligent organisations, and the future of African enterprise.',
+      'Explore research and insights shaping the future of AI, business leadership, governance, and African enterprise.',
     href: '/pharos',
     ctaLabel: 'Explore Pharos',
     image: {
