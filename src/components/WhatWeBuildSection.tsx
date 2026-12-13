@@ -12,64 +12,72 @@ interface Capability {
   description: string;
   to: string;
   linkLabel: string;
+  image: string;
+  alt: string;
 }
 
-const CAPABILITIES: Capability[] = [
-  {
-    index: '01',
-    name: 'AI Company Builder',
-    description:
-      'A governed builder that turns a written registry of roles into a working agent organisation — structure, reporting lines and permissions, generated rather than improvised.',
-    to: '/what-we-do',
-    linkLabel: 'What we do',
-  },
+interface Pillar {
+  index: string;
+  name: string;
+  description: string;
+  to: string;
+  linkLabel: string;
+  discipline: string;
+}
+
+/* Note: the first item (AI Company Building) is rendered as a full-width
+   photographic panel; the remaining three follow as typographic panels. */
+
+const LEAD_CAPABILITY: Capability = {
+  index: '01',
+  name: 'AI Company Building',
+  description:
+    'Designing and establishing AI-native businesses. A governed builder turns a written ' +
+    'registry of roles into a working agent organisation — structure, reporting lines and ' +
+    'permissions generated rather than improvised.',
+  to: '/what-we-do',
+  linkLabel: 'Explore What We Do',
+  image: '/assets/images/mission_vision_leapfrog_1793818114075.avif',
+  alt: 'Interconnected monumental architectural volumes at dusk — decorative imagery',
+};
+
+const CAPABILITIES: Pillar[] = [
   {
     index: '02',
     name: 'AI Venture Studios',
+    discipline: 'Thesis · Validation · Launch',
     description:
-      'A venture track that carries a new business from thesis and validation through product build, launch and operating infrastructure, on shared governed foundations.',
+      'Developing and building new AI-enabled ventures through thesis, validation, product ' +
+      'build and launch on shared governed infrastructure.',
     to: '/what-we-do',
-    linkLabel: 'How we build',
+    linkLabel: 'Venture Building',
   },
   {
     index: '03',
     name: 'Intelligent Operating Architecture',
+    discipline: 'Structure · Authority · Evidence',
     description:
-      'The HAOMTGV model — seven layers that connect human authority to measured value, so an intelligent organisation has a constitution before it has scale.',
+      'Designing operating structures — HAOMTGV, AI agent teams, governance and ' +
+      'accountability — so intelligence has a constitution before it has scale.',
     to: '/haomtgv',
-    linkLabel: 'The framework',
+    linkLabel: 'The Framework',
   },
   {
     index: '04',
-    name: 'AI Agent Teams',
-    description:
-      'Role-bounded agents that own defined work inside written permissions, with human approval gates at the moments where consequence demands it.',
-    to: '/haomtgv',
-    linkLabel: 'How it is governed',
-  },
-  {
-    index: '05',
     name: 'Enterprise Transformation',
+    discipline: 'Strategy · Implementation · Operations',
     description:
-      'Working systems for established organisations — strategy, operating models and AI capability designed to run inside real constraints, not as a slide deck.',
+      'Transforming existing organisations through AI strategy, technology implementation ' +
+      'and governed operations — working systems designed to run inside real constraints.',
     to: '/what-we-do',
-    linkLabel: 'Transformation work',
-  },
-  {
-    index: '06',
-    name: 'Research & Strategic Intelligence',
-    description:
-      'Pharos, the research practice that tests our thinking in public — on governed agentic AI, AI-native organisations and African digital development.',
-    to: '/insights',
-    linkLabel: 'Pharos',
+    linkLabel: 'Transformation Work',
   },
 ];
 
 /**
- * What we build — a restrained editorial index of LightSpeed's core
- * capabilities. Each item names a capability, states the value it contributes
- * to the single LightSpeed proposition, and links to the page that carries the
- * detail. This section summarises; it does not duplicate the What We Do page.
+ * Section 04 — What We Build: four capability pillars. AI Company Building
+ * leads as a full-width photographic panel; the remaining three follow as
+ * typographic panels. Summaries only — detail lives on the linked pages.
  */
 export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({ theme }) => {
   const isLight = theme === 'light';
@@ -94,7 +102,7 @@ export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({ theme })
               className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] ${accentInk}`}
             >
               <span className="w-2 h-2 bg-ls-red" aria-hidden="true" />
-              What We Build
+              04 · What We Build
             </span>
             <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-[-0.03em] leading-[0.95] font-display">
               One proposition, built to work.
@@ -102,43 +110,81 @@ export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({ theme })
           </div>
           <div className="lg:col-span-5">
             <p className={`text-base md:text-lg leading-relaxed ${bodyText}`}>
-              Company building, operating architecture and transformation — carried as one
-              governed model, not a menu of disconnected services.
+              Four capabilities, carried as one governed model — summarised here, detailed on
+              the pages they link to.
             </p>
           </div>
         </div>
 
-        <div className={`border-t ${rule}`}>
-          {CAPABILITIES.map((item) => (
+        {/* Lead capability — full-width editorial panel */}
+        <article className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center border-t ${rule} pt-10`}>
+          <figure className="lg:col-span-7 relative overflow-hidden aspect-[16/9]">
+            <img
+              src={LEAD_CAPABILITY.image}
+              alt={LEAD_CAPABILITY.alt}
+              className="absolute inset-0 w-full h-full object-cover"
+              loading="lazy"
+            />
             <div
-              key={item.name}
-              className={`grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8 border-b ${rule} items-start`}
+              className="absolute inset-0 bg-gradient-to-t from-ls-navy/60 via-transparent to-transparent"
+              aria-hidden="true"
+            />
+            <figcaption className="absolute bottom-4 left-4 text-[10px] font-bold tracking-[0.24em] uppercase text-white">
+              {LEAD_CAPABILITY.index} — Foundations
+            </figcaption>
+          </figure>
+          <div className="lg:col-span-5 space-y-5">
+            <span className={`block text-[11px] font-bold tracking-[0.2em] ${accentInk}`}>
+              {LEAD_CAPABILITY.index}
+            </span>
+            <h3 className={`text-3xl md:text-4xl font-bold tracking-[-0.02em] ${headingInk}`}>
+              {LEAD_CAPABILITY.name}
+            </h3>
+            <p className={`text-base md:text-lg leading-relaxed ${bodyText}`}>
+              {LEAD_CAPABILITY.description}
+            </p>
+            <Link
+              to={LEAD_CAPABILITY.to}
+              className={`inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase border-b pb-1.5 hover:gap-3 transition-all ${linkInk} ${
+                isLight ? 'border-ls-cyan-ink/40' : 'border-ls-cyan/40'
+              }`}
             >
-              <div className="md:col-span-1">
-                <span className={`text-[11px] font-bold tracking-[0.2em] ${accentInk}`}>
-                  {item.index}
-                </span>
-              </div>
-              <div className="md:col-span-4">
-                <h3 className={`text-xl md:text-2xl font-bold tracking-[-0.01em] ${headingInk}`}>
-                  {item.name}
-                </h3>
-              </div>
-              <div className="md:col-span-5">
-                <p className={`text-sm md:text-base leading-relaxed ${bodyText}`}>
-                  {item.description}
-                </p>
-              </div>
-              <div className="md:col-span-2 md:text-right">
-                <Link
-                  to={item.to}
-                  className={`inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase hover:gap-3 transition-all ${linkInk}`}
-                >
-                  {item.linkLabel}
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
+              {LEAD_CAPABILITY.linkLabel}
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </article>
+
+        {/* Supporting capabilities — typographic panels (no imagery: keeps the
+            trio quieter than the lead plate and avoids stock-tech clichés) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+          {CAPABILITIES.map((item) => (
+            <article key={item.name} className={`border-t ${rule} pt-6 flex flex-col h-full`}>
+              <span
+                className={`block text-5xl font-bold font-display tracking-[-0.04em] leading-none ${
+                  isLight ? 'text-ls-navy/20' : 'text-white/20'
+                }`}
+                aria-hidden="true"
+              >
+                {item.index}
+              </span>
+              <span className={`mt-5 block text-[10px] font-bold uppercase tracking-[0.2em] ${accentInk}`}>
+                {item.discipline}
+              </span>
+              <h3 className={`mt-3 text-2xl md:text-[1.65rem] font-bold tracking-[-0.01em] leading-snug ${headingInk}`}>
+                {item.name}
+              </h3>
+              <p className={`mt-3 text-sm md:text-base leading-relaxed flex-1 ${bodyText}`}>
+                {item.description}
+              </p>
+              <Link
+                to={item.to}
+                className={`mt-6 inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase hover:gap-3 transition-all ${linkInk}`}
+              >
+                {item.linkLabel}
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </article>
           ))}
         </div>
       </div>

@@ -30,9 +30,7 @@ export const ConsultingDisciplineSection: React.FC<ConsultingDisciplineSectionPr
   return (
     <section
       id="consulting-standard"
-      className={`px-6 lg:px-12 py-20 lg:py-28 w-full overflow-hidden ${
-        isLight ? 'bg-ls-grey-light text-ls-navy' : 'bg-ls-navy text-white'
-      }`}
+      className={`px-6 lg:px-12 py-20 lg:py-28 w-full overflow-hidden ${isLight ? 'bg-ls-grey-light text-ls-navy' : 'bg-ls-navy text-white'}`}
       aria-label="The consulting record"
     >
       <div className="max-w-7xl mx-auto space-y-14 lg:space-y-20">
@@ -54,41 +52,31 @@ export const ConsultingDisciplineSection: React.FC<ConsultingDisciplineSectionPr
           </div>
 
           <div className="lg:col-span-5">
-            <figure className="relative overflow-hidden aspect-[16/10]">
-              <img
-                src="/assets/images/aspire_act_achieve_progression_1793818085912.avif"
-                alt="Abstract progression forms — decorative imagery of upward movement"
-                className="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-              />
-              <div
-                className={`absolute inset-0 bg-gradient-to-t ${
-                  isLight ? 'from-ls-navy/50 to-transparent' : 'from-ls-navy/80 to-transparent'
-                }`}
-                aria-hidden="true"
-              />
-              <figcaption className="absolute bottom-4 left-4 right-4 text-[10px] font-bold tracking-[0.24em] uppercase text-white">
-                From the research bench to the enterprise boardroom
-              </figcaption>
-            </figure>
-            <dl className={`mt-4 grid grid-cols-1 gap-2 text-xs tracking-[0.14em] uppercase ${bodyText}`}>
-              <div className="flex justify-between gap-4 min-w-0">
-                <dt className="shrink-0">Firm</dt>
-                <dd className={`font-bold text-right min-w-0 break-words ${headingInk}`}>{consulting.firm}</dd>
+            <div className="divide-y divide-ls-navy/10">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-ls-cyan">
+                  The record
+                </p>
+                <dl className="mt-6 grid grid-cols-1 gap-0 text-xs tracking-[0.14em] uppercase">
+                  <div className="flex justify-between gap-4 min-w-0 border-t border-white/15 py-3 first:border-t-0 first:pt-0">
+                    <dt className="shrink-0 text-white/55">Firm</dt>
+                    <dd className="font-bold text-right min-w-0 break-words text-white">{consulting.firm}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4 min-w-0 border-t border-white/15 py-3">
+                    <dt className="shrink-0 text-white/55">Role</dt>
+                    <dd className="font-bold text-right min-w-0 break-words text-white">{consulting.role}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4 min-w-0 border-t border-white/15 py-3">
+                    <dt className="shrink-0 text-white/55">Location</dt>
+                    <dd className="font-bold text-right min-w-0 break-words text-white">{consulting.location}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4 min-w-0 border-t border-white/15 py-3">
+                    <dt className="shrink-0 text-white/55">Period</dt>
+                    <dd className="font-bold text-right min-w-0 break-words text-white">{consulting.period}</dd>
+                  </div>
+                </dl>
               </div>
-              <div className="flex justify-between gap-4 min-w-0">
-                <dt className="shrink-0">Role</dt>
-                <dd className={`font-bold text-right min-w-0 break-words ${headingInk}`}>{consulting.role}</dd>
-              </div>
-              <div className="flex justify-between gap-4 min-w-0">
-                <dt className="shrink-0">Location</dt>
-                <dd className={`font-bold text-right min-w-0 break-words ${headingInk}`}>{consulting.location}</dd>
-              </div>
-              <div className="flex justify-between gap-4 min-w-0">
-                <dt className="shrink-0">Period</dt>
-                <dd className={`font-bold text-right min-w-0 break-words ${headingInk}`}>{consulting.period}</dd>
-              </div>
-            </dl>
+            </div>
           </div>
         </div>
 
