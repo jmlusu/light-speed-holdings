@@ -77,8 +77,8 @@ const AUDIENCES: Audience[] = [
 ];
 
 /**
- * Section 8 — who we work with. Uses the approved audience photography for
- * every card.
+ * Section 7 — photographic editorial gallery of five audience categories.
+ * Large photographic backgrounds with text overlay, asymmetric composition.
  */
 export const AudienceSection: React.FC<AudienceSectionProps> = ({ theme }) => {
   const tone = theme === 'light' ? 'light' : 'dark';
@@ -109,7 +109,11 @@ export const AudienceSection: React.FC<AudienceSectionProps> = ({ theme }) => {
               <div className="wwd-audience-media">
                 {audience.image ? (
                   <div className="wwd-audience-photo">
-                    <img src={audience.image.src} alt={audience.image.alt} loading="lazy" />
+                    <img
+                      src={audience.image.src}
+                      alt={audience.image.alt}
+                      loading="lazy"
+                    />
                   </div>
                 ) : (
                   <PlacedMedia
@@ -120,6 +124,7 @@ export const AudienceSection: React.FC<AudienceSectionProps> = ({ theme }) => {
                   />
                 )}
               </div>
+
               <h3 className="wwd-h4">{audience.title}</h3>
               <p className="wwd-small">{audience.value}</p>
             </article>

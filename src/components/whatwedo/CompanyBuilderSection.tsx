@@ -79,8 +79,7 @@ const BUILDER_CAPABILITIES: BuilderCapability[] = [
 
 /**
  * Section 2 — the flagship. AI Company Builder and AI Venture Studios are the
- * central proposition, so this is the largest, darkest, most deliberate block
- * on the page. The navy surface is fixed in both themes as the brand anchor.
+ * central proposition, presented as a dramatic two-image editorial composition.
  */
 export const CompanyBuilderSection: React.FC<CompanyBuilderSectionProps> = () => {
   const tone = 'dark' as const;

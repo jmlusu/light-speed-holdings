@@ -1,4 +1,5 @@
 import heroArchitecture from '../../assets/images/haomtgv-hero-architecture.webp';
+import hero from '../../assets/images/haomtgv-hero.webp';
 import towerStack from '../../assets/images/haomtgv-tower-one.webp';
 import towerPhilosophy from '../../assets/images/haomtgv-tower-version2.webp';
 import towerBranded from '../../assets/images/haomtgv-tower.webp';
@@ -31,7 +32,7 @@ export interface HaomtgvImage {
  */
 export const HAOMTGV_IMAGES = {
   hero: {
-    src: heroArchitecture,
+    src: hero,
     alt: 'Seven interconnected architectural structures forming one operating architecture, with a central human-authority element and connected intelligence, orchestration and governance layers.',
     width: 1344,
     height: 756,
@@ -57,6 +58,7 @@ export const HAOMTGV_IMAGES = {
   towerBranded: {
     src: towerBranded,
     alt: 'The LightSpeed operating philosophy as seven stacked layers — human purpose, agents, orchestration, memory, tools, governance and value — above the line “7 Layers. One System.”',
+    alt: 'The LightSpeed operating philosophy as seven stacked layers — human purpose, agents, orchestration, memory, tools, governance and value — above the line "7 Layers. One System."',
     width: 1024,
     height: 1024,
     ratio: '1 / 1',

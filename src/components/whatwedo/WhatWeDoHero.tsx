@@ -11,8 +11,7 @@ interface WhatWeDoHeroProps {
 }
 
 /**
- * Section 1 — editorial hero. States the proposition immediately, gives the
- * two areas of emphasis a navigable presence, and reserves a cinematic visual.
+ * Section 1 — editorial hero. cinematic composition with headline over image.
  */
 export const WhatWeDoHero: React.FC<WhatWeDoHeroProps> = ({ theme, onRequestBriefing }) => {
   const tone = theme === 'light' ? 'light' : 'dark';
@@ -59,11 +58,9 @@ export const WhatWeDoHero: React.FC<WhatWeDoHeroProps> = ({ theme, onRequestBrie
 
         <div className="wwd-hero-focus" aria-label="Two areas of emphasis">
           <a href="#ai-company-builder" className="wwd-focus-card">
-            <span className="wwd-focus-index" aria-hidden="true">
-              01
-            </span>
+            <span className="wwd-focus-index" aria-hidden="true">01</span>
             <span className="wwd-focus-body">
-              <span className="wwd-focus-title">AI Company Builder &amp; Venture Studios</span>
+              <span className="wwd-focus-title">AI Company Builder & Venture Studios</span>
               <span className="wwd-focus-copy">
                 Design, build, launch and operate AI-native companies and ventures.
               </span>
@@ -72,11 +69,9 @@ export const WhatWeDoHero: React.FC<WhatWeDoHeroProps> = ({ theme, onRequestBrie
           </a>
 
           <a href="#ai-transformation" className="wwd-focus-card">
-            <span className="wwd-focus-index" aria-hidden="true">
-              02
-            </span>
+            <span className="wwd-focus-index" aria-hidden="true">02</span>
             <span className="wwd-focus-body">
-              <span className="wwd-focus-title">AI Transformation &amp; Intelligent Systems</span>
+              <span className="wwd-focus-title">AI Transformation & Intelligent Systems</span>
               <span className="wwd-focus-copy">
                 Redesign operations and deploy intelligent systems inside established organisations.
               </span>

@@ -1,21 +1,13 @@
 {
   "version": "1.0",
   "description": "Registry of every image the public site renders, with origin, licence and disclosure status.",
-  "lastUpdated": "2026-12-09",
+  "lastUpdated": "2026-12-12",
   "assets": [
     {
       "id": "content-agent-network-topology",
       "path": "/assets/images/agent_network_topology_1793816821318.avif",
       "kind": "ai-generated",
       "origin": "AVIF variant generated from the committed source raster src/assets/images/agent_network_topology_1793816821318.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
-      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
-      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
-    },
-    {
-      "id": "content-aspire-act-achieve-progression",
-      "path": "/assets/images/aspire_act_achieve_progression_1793818085912.avif",
-      "kind": "ai-generated",
-      "origin": "AVIF variant generated from the committed source raster src/assets/images/aspire_act_achieve_progression_1793818085912.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
       "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
       "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
     },
@@ -224,14 +216,6 @@
       "path": "/assets/images/pharos_editorial_hero_1793817662034.avif",
       "kind": "ai-generated",
       "origin": "AVIF variant generated from the committed source raster src/assets/images/pharos_editorial_hero_1793817662034.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
-      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
-      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
-    },
-    {
-      "id": "content-philosophy-triptych-clean",
-      "path": "/assets/images/philosophy_triptych_clean_1793818099752.avif",
-      "kind": "ai-generated",
-      "origin": "AVIF variant generated from the committed source raster src/assets/images/philosophy_triptych_clean_1793818099752.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
       "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
       "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
     },
@@ -522,14 +506,6 @@
       "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
     },
     {
-      "id": "content-mission-vision-leapfrog",
-      "path": "/assets/images/mission_vision_leapfrog_1793818114075.avif",
-      "kind": "ai-generated",
-      "origin": "AVIF variant generated from the committed source raster src/assets/images/mission_vision_leapfrog_1793818114075.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
-      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
-      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified."
-    },
-    {
       "id": "content-haomtgv-pillars-pure",
       "path": "/assets/images/haomtgv_pillars_pure_1793817037872.avif",
       "kind": "ai-generated",
@@ -570,20 +546,76 @@
       "disclosure": "none"
     },
     {
-      "id": "content-who-hero-pure-arch",
-      "path": "/assets/images/who_hero_pure_arch_1793818071154.avif",
+      "id": "content-who-we-are-african-perspective",
+      "path": "/assets/images/who_we_are_african_perspective.avif",
       "kind": "ai-generated",
-      "origin": "AVIF variant generated from the committed source raster src/assets/images/who_hero_pure_arch_1793818071154.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/who_we_are_african_perspective.jpg by scripts/maintenance/generate-media-variants.mjs. Generated 2026-12-12 to the Section 08 brief in docs/design/who-we-are-image-prompts.md.",
       "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
-      "disclosure": "Generated raster imagery. The repo records no generating model, prompt or date, so the generation provenance is unverified. It is used on the About page as labelled abstract architecture, not as a portrait of any person."
+      "disclosure": "AI-generated architectural imagery produced for LightSpeed Holdings Limited (2026-12-12). Depicts no real person or identifiable building; decorative only."
     },
     {
-      "id": "content-who-we-are-hero",
-      "path": "/assets/images/who_we_are_hero_1793818055715.avif",
+      "id": "content-who-we-are-calm-intelligence",
+      "path": "/assets/images/who_we_are_calm_intelligence.avif",
       "kind": "ai-generated",
-      "origin": "AI-generated hero image for the About page; exported from design tools and committed to the repo. Used to showcase LightSpeed's corporate identity and visual language.",
-      "licence": "Owned by LightSpeed Holdings Limited",
-      "disclosure": "AI-generated imagery produced in-house for LightSpeed Holdings Limited. No third-party stock licence applies."
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/who_we_are_calm_intelligence.jpg by scripts/maintenance/generate-media-variants.mjs. Generated 2026-12-12 to the Section 03 brief in docs/design/who-we-are-image-prompts.md.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "AI-generated architectural imagery produced for LightSpeed Holdings Limited (2026-12-12). Depicts no real person or identifiable building; decorative only."
+    },
+    {
+      "id": "content-who-we-are-capabilities",
+      "path": "/assets/images/who_we_are_capabilities.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/who_we_are_capabilities.jpg by scripts/maintenance/generate-media-variants.mjs. Generated 2026-12-12 to the Section 04 brief in docs/design/who-we-are-image-prompts.md.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "AI-generated architectural imagery produced for LightSpeed Holdings Limited (2026-12-12). Depicts no real person or identifiable building; decorative only."
+    },
+    {
+      "id": "content-who-we-are-closing",
+      "path": "/assets/images/who_we_are_closing.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/who_we_are_closing.jpg by scripts/maintenance/generate-media-variants.mjs. Generated 2026-12-12 to the Section 09 brief in docs/design/who-we-are-image-prompts.md.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "AI-generated architectural imagery produced for LightSpeed Holdings Limited (2026-12-12). Depicts no real person or identifiable building; decorative only."
+    },
+    {
+      "id": "content-who-we-are-founder-plate",
+      "path": "/assets/images/who_we_are_founder_plate.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/who_we_are_founder_plate.jpg by scripts/maintenance/generate-media-variants.mjs. Generated 2026-12-12 to the Section 06 brief in docs/design/who-we-are-image-prompts.md.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "AI-generated architectural imagery produced for LightSpeed Holdings Limited (2026-12-12). Depicts no real person or identifiable building; decorative only. Abstract architecture only — not a portrait of any person."
+    },
+    {
+      "id": "content-who-we-are-hero-2026",
+      "path": "/assets/images/who_we_are_hero.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/who_we_are_hero.jpg by scripts/maintenance/generate-media-variants.mjs. Generated 2026-12-12 to the Section 01 brief in docs/design/who-we-are-image-prompts.md.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "AI-generated architectural imagery produced for LightSpeed Holdings Limited (2026-12-12). Depicts no real person or identifiable building; decorative only."
+    },
+    {
+      "id": "content-who-we-are-operating-model",
+      "path": "/assets/images/who_we_are_operating_model.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/who_we_are_operating_model.jpg by scripts/maintenance/generate-media-variants.mjs. Generated 2026-12-12 to the Section 05 brief in docs/design/who-we-are-image-prompts.md.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "AI-generated architectural imagery produced for LightSpeed Holdings Limited (2026-12-12). Depicts no real person or identifiable building; decorative only."
+    },
+    {
+      "id": "content-who-we-are-pharos",
+      "path": "/assets/images/who_we_are_pharos.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/who_we_are_pharos.jpg by scripts/maintenance/generate-media-variants.mjs. Generated 2026-12-12 to the Section 07 brief in docs/design/who-we-are-image-prompts.md.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "AI-generated architectural imagery produced for LightSpeed Holdings Limited (2026-12-12). Depicts no real person or identifiable building; decorative only."
+    },
+    {
+      "id": "content-who-we-are-story",
+      "path": "/assets/images/who_we_are_story.avif",
+      "kind": "ai-generated",
+      "origin": "AVIF variant generated from the committed source raster src/assets/images/who_we_are_story.jpg by scripts/maintenance/generate-media-variants.mjs. Generated 2026-12-12 to the Section 02 brief in docs/design/who-we-are-image-prompts.md.",
+      "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
+      "disclosure": "AI-generated architectural imagery produced for LightSpeed Holdings Limited (2026-12-12). Depicts no real person or identifiable building; decorative only."
     }
   ]
 }
