@@ -540,3 +540,4 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
 };
 
 export default PharosPage;
+                      </span>
