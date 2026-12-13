@@ -188,8 +188,11 @@ export const ThesisDiagram: React.FC = () => (
   >
     <ArrowDefs />
 
+    {/* Rect widths are sized to the longest line in each node at its declared
+        font size (12px/0.1em names, 10px/0.06em roles) with ~10px headroom;
+        all three share an 18px text inset and a 34px inter-node gap. */}
     <g className="hgv-sys-node hgv-sys-node--authority">
-      <rect x="16" y="52" width="186" height="104" />
+      <rect x="16" y="52" width="182" height="104" />
       <text x="34" y="86" className="hgv-sys-node-letter hgv-sys-node-letter--accent">
         01
       </text>
@@ -197,42 +200,48 @@ export const ThesisDiagram: React.FC = () => (
         HUMAN AUTHORITY
       </text>
       <text x="34" y="132" className="hgv-sys-node-role">
-        Direction · boundaries · accountability
+        Direction · boundaries
+      </text>
+      <text x="34" y="146" className="hgv-sys-node-role">
+        accountability
       </text>
     </g>
 
     <g className="hgv-sys-node hgv-sys-node--execution">
-      <rect x="248" y="52" width="186" height="104" />
-      <text x="266" y="86" className="hgv-sys-node-letter">
+      <rect x="232" y="52" width="192" height="104" />
+      <text x="250" y="86" className="hgv-sys-node-letter">
         02
       </text>
-      <text x="266" y="110" className="hgv-sys-node-name">
+      <text x="250" y="110" className="hgv-sys-node-name">
         GOVERNED EXECUTION
       </text>
-      <text x="266" y="132" className="hgv-sys-node-role">
+      <text x="250" y="132" className="hgv-sys-node-role">
         Workflows · tools · approvals
       </text>
     </g>
 
     <g className="hgv-sys-node hgv-sys-node--value">
-      <rect x="480" y="52" width="164" height="104" />
-      <text x="498" y="86" className="hgv-sys-node-letter">
+      <rect x="458" y="52" width="186" height="104" />
+      <text x="476" y="86" className="hgv-sys-node-letter">
         03
       </text>
-      <text x="498" y="110" className="hgv-sys-node-name">
+      <text x="476" y="110" className="hgv-sys-node-name">
         MEASURABLE VALUE
       </text>
-      <text x="498" y="132" className="hgv-sys-node-role">
-        Evidence · outcomes · improvement
+      <text x="476" y="132" className="hgv-sys-node-role">
+        Evidence · outcomes
+      </text>
+      <text x="476" y="146" className="hgv-sys-node-role">
+        improvement
       </text>
     </g>
 
-    <path d="M202 104H248" className="hgv-sys-path" markerEnd="url(#hgv-arrow)" />
-    <path d="M434 104H480" className="hgv-sys-path" markerEnd="url(#hgv-arrow)" />
+    <path d="M198 104H232" className="hgv-sys-path" markerEnd="url(#hgv-arrow)" />
+    <path d="M424 104H458" className="hgv-sys-path" markerEnd="url(#hgv-arrow)" />
 
     {/* Evidence returns to the authority that set the intent. */}
     <path
-      d="M562 156V196H109V156"
+      d="M551 156V196H107V156"
       className="hgv-sys-path hgv-sys-path--flow"
       markerEnd="url(#hgv-arrow-flow)"
     />
@@ -240,7 +249,7 @@ export const ThesisDiagram: React.FC = () => (
       evidence informs the next decision
     </text>
 
-    <Gate x={225} y={104} />
+    <Gate x={215} y={104} />
   </svg>
 );
 

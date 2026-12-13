@@ -116,6 +116,12 @@
   color: var(--hgv-fg);
 }
 
+/* Node-scoped ink tokens. Text drawn *inside* a diagram node sits on
+   --hgv-surface, which is white in light mode while the band itself stays
+   navy — so node text must not bind to the band's own (light) --hgv-fg.
+   Defined only on the raise band; every other band falls back to its own
+   theme/band tokens in the base rules below, leaving Authority (paper) and
+   Governance (canvas) untouched. */
 .haomtgv-page .hgv-band--raise {
   --hgv-fg: var(--hgv-white);
   --hgv-muted: rgba(255, 255, 255, 0.72);
@@ -123,6 +129,10 @@
   --hgv-kicker: var(--hgv-cyan);
   --hgv-accent: var(--hgv-cyan);
   --hgv-opposite: var(--hgv-navy);
+  --hgv-node-fg: var(--hgv-white);
+  --hgv-node-muted: rgba(255, 255, 255, 0.72);
+  --hgv-node-accent: var(--hgv-cyan);
+  --hgv-node-authority: var(--hgv-red);
   background: var(--hgv-navy-lift);
   color: var(--hgv-white);
 }
@@ -1071,25 +1081,25 @@
 }
 
 .haomtgv-page .hgv-sys-node-letter {
-  fill: var(--hgv-cyan);
+  fill: var(--hgv-node-accent, var(--hgv-cyan));
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .haomtgv-page .hgv-sys-node-letter--accent {
-  fill: var(--hgv-red);
+  fill: var(--hgv-node-authority, var(--hgv-red));
 }
 
 .haomtgv-page .hgv-sys-node-name {
-  fill: var(--hgv-fg);
+  fill: var(--hgv-node-fg, var(--hgv-fg));
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
 
 .haomtgv-page .hgv-sys-node-role {
-  fill: var(--hgv-muted);
+  fill: var(--hgv-node-muted, var(--hgv-muted));
   font-size: 10px;
   letter-spacing: 0.06em;
 }
@@ -1144,7 +1154,7 @@
 
 /* Category eyebrow printed inside every system node. */
 .haomtgv-page .hgv-sys-cat {
-  fill: var(--hgv-kicker);
+  fill: var(--hgv-node-accent, var(--hgv-kicker));
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -1671,6 +1681,16 @@
   stroke-width: 1.5;
 }
 
+/* Segment labels sit on the band surface, not inside a node, so they follow
+   the band's foreground rather than the SVG default (black). */
+.haomtgv-page .hgv-life-label {
+  fill: var(--hgv-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .haomtgv-page .hgv-life-node rect {
   fill: var(--hgv-surface);
   stroke: var(--hgv-rule);
@@ -1682,29 +1702,17 @@
   stroke-width: 1.6;
 }
 
-/* Light-mode: ensure node labels have sufficient contrast against white surfaces */
-.haomtgv-page[data-theme='light'] .hgv-life-label {
-  fill: var(--hgv-navy) !important;
-  font-weight: 700 !important;
-}
-
-.haomtgv-page[data-theme='light'] .hgv-life-node--human .hgv-life-label {
-  fill: var(--hgv-red) !important;
-}
-
-/* Improve legibility of station names and details inside the lifecycle nodes */
-.haomtgv-page[data-theme='light'] .hgv-life-node .hgv-sys-node-name {
-  fill: var(--hgv-navy) !important;
-  font-weight: 700 !important;
-}
-
-.haomtgv-page[data-theme='light'] .hgv-life-node .hgv-sys-node-role {
-  fill: var(--hgv-muted) !important;
-}
-
-/* Human nodes: use red for label contrast */
-.haomtgv-page[data-theme='light'] .hgv-life-node--human .hgv-sys-node-name {
-  fill: var(--hgv-red) !important;
+/* Light mode: the raise band keeps its navy background, but the diagram node
+   surfaces resolve to white (theme --hgv-surface). Re-point only the
+   node-scoped tokens so every node label — System nodes, the Memory band, the
+   governance bar and the Lifecycle stations — resolves dark. Labels drawn on
+   the band (path labels, life labels, eyebrow, legend) keep using --hgv-fg /
+   --hgv-muted from the band itself and stay light. */
+.haomtgv-page[data-theme='light'] .hgv-band--raise {
+  --hgv-node-fg: var(--hgv-navy);
+  --hgv-node-muted: var(--hgv-grey-ink);
+  --hgv-node-accent: var(--hgv-cyan-ink);
+  --hgv-node-authority: var(--hgv-red-ink);
 }
 
 /* ---------- Business outcomes (section 08) ---------- */
