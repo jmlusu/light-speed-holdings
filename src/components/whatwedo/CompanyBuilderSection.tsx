@@ -160,10 +160,6 @@ export const CompanyBuilderSection: React.FC<CompanyBuilderSectionProps> = () =>
             <span>Start a Venture Conversation</span>
             <ArrowRight aria-hidden="true" />
           </Link>
-          <a href="#what-we-build" className="wwd-link">
-            <span>See what we deliver</span>
-            <ArrowRight aria-hidden="true" />
-          </a>
         </div>
       </div>
     </section>

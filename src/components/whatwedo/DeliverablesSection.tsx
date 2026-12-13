@@ -142,7 +142,7 @@ export const DeliverablesSection: React.FC<{ theme: 'light' | 'dark' }> = () => 
             </h2>
           </div>
           <p className="wwd-lead">
-            The tangible outputs of a LightSpeed engagement: companies, products, agent systems,
+            The deliverables of a LightSpeed engagement: companies, products, agent systems,
             data platforms, intelligent operations and the strategy that connects them.
           </p>
         </header>
