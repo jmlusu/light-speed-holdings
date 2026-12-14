@@ -118,7 +118,7 @@ export const PHAROS_FRAMEWORKS: PharosFrameworkEntry[] = [
   },
   {
     id: 'enterprise-transformation-model',
-    name: 'Enterprise Transformation Model',
+    name: 'AI Transformation Model',
     category: 'Transformation',
     description:
       'A proposed model for moving from legacy operations to intelligent, AI-enabled operating models.',

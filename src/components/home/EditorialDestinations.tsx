@@ -106,7 +106,7 @@ export const EditorialDestinations: React.FC<EditorialDestinationsProps> = () =>
 
       <div className="hpx-journey-lead">
         <p>
-          Discover what we build, how we help businesses work smarter, and the thinking behind our approach. Explore how we turn ideas into AI-powered businesses, put people at the centre of decisions, and use research to shape a better, more intelligent future for organisations.
+          Discover what we build, how we help businesses work smarter, and the thinking behind our approach. Explore how we turn ideas into AI-native businesses, put people at the centre of decisions, and use research to shape a better, more intelligent future for organisations.
         </p>
       </div>
     </Reveal>

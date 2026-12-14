@@ -135,7 +135,7 @@ export const OurStorySection: React.FC<OurStorySectionProps> = ({ theme }) => {
               written registry of roles into generated, role-bounded agents; HAOMTGV gives those
               agents a seven-layer constitution to operate inside; five approval tiers keep
               consequential work behind a human decision; and every action is written to an
-              append-only audit trail sealed with SHA-256. AI Venture Studios carry new ventures
+              append-only audit trail sealed with SHA-256. The AI Venture Studio carries new ventures
               from thesis and validation through product build and launch on the same
               infrastructure, while Pharos — our research practice — tests the thinking in
               public. One operating model, proven on ourselves first.

@@ -85,7 +85,7 @@ export const HOMEPAGE_EDITORIAL_CARDS: readonly HomepageEditorialCard[] = [
     title: 'What We Do',
     headline: 'We Build What Comes Next.',
     description:
-      'We build AI-powered businesses, AI Venture Studios, and intelligent operations, turning business ambitions into practical results.',
+      'We build AI-native businesses, an AI Venture Studio, and intelligent operations, turning business ambitions into practical results.',
     href: '/what-we-do',
     ctaLabel: 'Explore what we build',
     image: {
