@@ -90,25 +90,37 @@ export const founderProfile: FounderProfile = {
   languages: ['English', 'Chichewa'],
 
   lead:
-    'Jack Mlusu spent nearly a decade at Accenture in Washington, D.C., leading technology ' +
-    'integration on multi-million-dollar transformation programmes for Fortune 500 and ' +
-    'public-sector clients. He founded LightSpeed Holdings to apply that standard — rigorous, ' +
-    'regulated, accountable — to AI-native operating models built for Malawi, the SADC region ' +
-    'and beyond.',
+    'Jack Mlusu is an experienced technology, data and transformation leader whose work spans ' +
+    'corporate America, global health and public-sector institutions. His experience includes ' +
+    'Accenture, AstraZeneca and Last Mile Health, where he led global data architecture work. ' +
+    'Across these environments, he has contributed to consequential, complex programmes that ' +
+    'demand sound judgement, analytical rigour and delivery across organisational boundaries. ' +
+    'He founded LightSpeed Holdings to bring that experience to AI-native organisations built ' +
+    'for Malawi, the SADC region and beyond.',
 
   executiveBio:
     'Jack Mlusu is the Founder and Chief Executive Officer of LightSpeed Holdings, the ' +
-    'AI-native company builder he established in Lilongwe, Malawi. He spent nearly a decade ' +
-    'at Accenture in Washington, D.C., leading technology integration work on multi-million-' +
-    'dollar transformation programmes for Fortune 500 and public-sector institutions — ' +
-    'experience that set his standard for systems that must hold under scrutiny. Trained as a ' +
-    'chemical engineer, he brings a discipline shaped by complex systems, constrained variables ' +
-    'and evidence before action to the design of intelligent organisations. At LightSpeed, he ' +
-    'leads the company’s work at the intersection of AI, enterprise transformation and ' +
-    'organisational architecture, building operating models where governed agent teams execute ' +
-    'inside boundaries set by people. His conviction is structural: the next generation of ' +
-    'businesses will be built AI-native, with human authority at the centre of every decision ' +
-    'that matters.',
+    'AI-native company builder he established in Lilongwe, Malawi. He is an experienced leader ' +
+    'whose career spans corporate America, global health and public-sector work, including ' +
+    'experience with Accenture, AstraZeneca and Last Mile Health. At Accenture in Washington, ' +
+    'D.C., he spent nearly a decade contributing to technology integration workstreams within ' +
+    'multi-million-dollar transformation programmes for Fortune 500 and public-sector clients. ' +
+    'At Last Mile Health, he led global data architecture work supporting health systems and ' +
+    'programmes across multiple countries. His professional experience also includes work ' +
+    'connected to federal agencies and complex institutional environments where decisions carry ' +
+    'operational, regulatory and public consequences. Trained in chemical engineering, Jack ' +
+    'approaches organisations and data as interconnected systems. The discipline taught him to ' +
+    'interrogate variables, test relationships, recognise patterns and understand how small ' +
+    'changes can affect an entire process. He brings that same rigour to analysing and visualising ' +
+    'data, often looking beyond the obvious metric to identify structure, relationships and ' +
+    'signals that might otherwise be missed. His graduate studies at Howard University in ' +
+    'Washington, D.C., added a research dimension to that foundation: he conducted technical ' +
+    'research, presented at national professional meetings and led a team of five researchers. ' +
+    'At LightSpeed, he brings these experiences together at the intersection of AI, enterprise ' +
+    'transformation and organisational architecture, building operating models where governed ' +
+    'agent teams execute inside boundaries set by people. His conviction is structural: the next ' +
+    'generation of businesses will be built AI-native, with human authority at the centre of ' +
+    'every decision that matters.',
 
   record: [
     { value: '19', label: 'Years across engineering, data and transformation' },
@@ -142,23 +154,31 @@ export const founderProfile: FounderProfile = {
   ],
 
   engineering: {
-    heading: 'What an engineering education actually trains',
+    heading: 'The engineering discipline behind the way he sees data',
     body:
-      'Chemical engineering is the discipline of systems that change state under constraint: ' +
-      'reaction kinetics, mass transfer, heat transfer, process design. Jack’s master’s research ' +
-      'modelled two contaminants reacting at once in the same waste stream — a problem with no ' +
-      'clean variables, no single cause and real consequences if the model was wrong. That is the ' +
-      'same shape as enterprise transformation: many systems, many owners, one outcome. He learned ' +
-      'to hold complexity in a model before acting on it, and to test the model against evidence. ' +
-      'It is why he treats architecture as an argument rather than a diagram.',
+      'Chemical engineering trains its practitioners to understand systems in which multiple ' +
+      'variables interact, conditions change and outcomes depend on the relationships between ' +
+      'parts. Jack’s academic foundation in reaction kinetics, mass transfer, heat transfer, ' +
+      'process design and systems analysis taught him to examine how processes behave, test ' +
+      'assumptions and distinguish meaningful patterns from surface-level observations. His ' +
+      'master’s research modelled two contaminants reacting at once in the same waste stream — ' +
+      'a problem with no clean variables, no single cause and real consequences if the model was ' +
+      'wrong. That training shaped how he analyses and visualises data: he looks for relationships, ' +
+      'dependencies, anomalies and patterns across a system, and is prepared to view the same ' +
+      'evidence through a different analytical lens. The discipline is directly relevant to ' +
+      'enterprise transformation, where many systems, owners and constraints interact to produce ' +
+      'one outcome. He learned to hold complexity in a model before acting on it, and to test the ' +
+      'model against evidence. It is why he treats architecture as an argument rather than a diagram.',
   },
 
   differentiators: [
     {
-      title: 'Fortune 500 discipline',
+      title: 'Leadership across complex institutions',
       body:
-        'Nine years inside Accenture’s delivery standards: multi-million-dollar programmes, ' +
-        'cross-functional teams, executive sponsors and governance that had to survive audit.',
+        'Experience across Accenture, AstraZeneca and Last Mile Health, spanning corporate ' +
+        'America, global health and public-sector environments. His work has involved complex ' +
+        'programmes, cross-functional teams, senior stakeholders and governance that must hold ' +
+        'under scrutiny.',
     },
     {
       title: 'Regulated-industry depth',
@@ -168,17 +188,20 @@ export const founderProfile: FounderProfile = {
         'difference between a demonstration and a control.',
     },
     {
-      title: 'Builder, not commentator',
+      title: 'Global health and regional operating experience',
       body:
-        'Founded LightSpeed Holdings in Lilongwe, led global data architecture at Last Mile ' +
-        'Health, and published and presented technical research. He has shipped the work, not ' +
-        'only advised on it.',
+        'Led global data architecture work at Last Mile Health, with professional work spanning ' +
+        'Malawi, Ghana, Ethiopia, Liberia and Sierra Leone. Combined with his corporate and ' +
+        'public-sector experience, this gives him a grounded view of how technology and data ' +
+        'must work across different institutional and country contexts.',
     },
     {
-      title: 'Malawi-rooted, globally trained',
+      title: 'Research-grounded, Malawi-rooted',
       body:
-        'A native Chichewa speaker based in Lilongwe, with a career built across Washington, D.C. ' +
-        'and US markets. The combination the region’s AI agenda actually requires.',
+        'A chemical engineer educated at the University of South Alabama and Howard University ' +
+        'in Washington, D.C. Howard’s place in the history of Black higher education and its ' +
+        'research tradition form an important part of his academic story. He is based in Lilongwe ' +
+        'and brings an international career back to the region.',
     },
   ],
 

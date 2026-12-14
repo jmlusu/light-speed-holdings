@@ -2,10 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 
-import { PlacedMedia } from './PlacedMedia';
 import { WHATWEDO_IMAGES } from './media';
-
-import lightspeedMalawiHallway from '../../assets/images/lightspeed-malawi-hallway.webp';
 
 interface WhatWeDoHeroProps {
   theme: 'light' | 'dark';
@@ -16,11 +13,18 @@ interface WhatWeDoHeroProps {
  * Section 1 — editorial hero. cinematic composition with headline over image.
  */
 export const WhatWeDoHero: React.FC<WhatWeDoHeroProps> = ({ theme, onRequestBriefing }) => {
-  const tone = theme === 'light' ? 'light' : 'dark';
-
   return (
     <section id="top" className="wwd-hero wwd-band--theme" aria-labelledby="wwd-hero-title">
-      <div className="wwd-hero-photo-bg" aria-hidden="true" style={{ backgroundImage: `url(${lightspeedMalawiHallway})` }} />
+      <div className="wwd-hero-photo-bg" data-image-slot="what-we-build-hero">
+        <img
+          src={WHATWEDO_IMAGES.hero.src}
+          alt={WHATWEDO_IMAGES.hero.alt}
+          loading="eager"
+          fetchPriority="high"
+          width={WHATWEDO_IMAGES.hero.width}
+          height={WHATWEDO_IMAGES.hero.height}
+        />
+      </div>
       <div className="wwd-hero-photo-scrim" aria-hidden="true" />
       <div className="wwd-wrap">
         <div className="wwd-hero-grid">
@@ -83,17 +87,6 @@ export const WhatWeDoHero: React.FC<WhatWeDoHeroProps> = ({ theme, onRequestBrie
             <ArrowDownRight className="wwd-focus-arrow" aria-hidden="true" />
           </a>
         </div>
-
-        <PlacedMedia
-          slot="what-we-build-hero"
-          ratio="21 / 9"
-          tone={tone}
-          className="wwd-hero-media"
-          subject="A cinematic composition of an AI-native company being built: strategy, product, agent systems and operating infrastructure converging into a working enterprise. No generic robots, stock handshakes or familiar AI illustrations."
-          image={WHATWEDO_IMAGES.hero}
-          loading="eager"
-          fetchPriority="high"
-        />
       </div>
     </section>
   );

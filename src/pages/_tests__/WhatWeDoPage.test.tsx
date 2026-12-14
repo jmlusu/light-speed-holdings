@@ -166,6 +166,11 @@ describe('WhatWeDoPage image integration', () => {
     ].forEach((slot) => {
       expect(document.querySelector(`[data-image-slot="${slot}"]`)).not.toBeNull();
     });
+
+    // The hero image is the background layer, not a second standalone plate.
+    const heroSlots = document.querySelectorAll('[data-image-slot="what-we-build-hero"]');
+    expect(heroSlots).toHaveLength(1);
+    expect(heroSlots[0]?.closest('.wwd-hero-photo-bg')).not.toBeNull();
   });
 
   it('reserves a replaceable slot for every deliverable and use case', () => {
