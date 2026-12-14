@@ -37,7 +37,7 @@ const PRINCIPLES: { index: string; title: string; body: string }[] = [
     index: '05',
     title: 'African ambition',
     body:
-      'Malawi first, then SADC, then Africa — built for modest devices, weak connections and ' +
+      'Built for Africa and beyond — built for modest devices, weak connections and ' +
       'data protection treated as a default, because that is where we work.',
   },
   {
