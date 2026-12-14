@@ -40,6 +40,15 @@ if [ -z "$PREV" ] || ! git cat-file -e "${PREV}^{commit}" 2>/dev/null; then
   exit 1
 fi
 
+# Redeploy of the same commit: PREV == HEAD, so there is nothing to diff and
+# the check below would always skip. A same-commit deploy is an intentional
+# rebuild (manual redeploy / deploy without cache), so build. Safe default
+# stays "build".
+if [ "$PREV" = "$HEAD" ]; then
+  echo "vercel-ignore-build: previous deploy SHA equals current commit (${HEAD}); nothing to diff, building."
+  exit 1
+fi
+
 # Filter out known non-site paths first; || true so an empty diff is not an
 # error under set -e. Avoid grep -q in a pipeline with set -o pipefail
 # (upstream grep can die of SIGPIPE and fail the script).
