@@ -5,6 +5,23 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import heroLighthouse from '../assets/images/pharos_digital_lighthouse_at_dusk_hsec.png';
 import frameworkPillars from '../assets/images/haomtgv_pillars_pure_1793817037872.jpg';
 import closingHorizon from '../assets/images/pharos_closing_cta_1793817798908.jpg';
+import pharosResearchIntelligentOrganisations from '../assets/images/pharos_research_intelligent_organisations.webp';
+import pharosLeadAnalysisAgenticAi from '../assets/images/pharos_lead_analysis_agentic_ai.webp';
+import pharosFourWays01 from '../assets/images/pharos_four_ways_01.webp';
+import pharosFourWays02 from '../assets/images/pharos_four_ways_02.webp';
+import pharosFourWays03 from '../assets/images/pharos_four_ways_03.webp';
+import pharosFourWays04 from '../assets/images/pharos_four_ways_04.webp';
+import pharosResearchToDelivery from '../assets/images/pharos_research_to_delivery.webp';
+import pharosHaomtgvArchitecture from '../assets/images/pharos_haomtgv_architecture.webp';
+import pharosFrameworksPractice from '../assets/images/pharos_frameworks_practice.webp';
+import pharosLongformResearch01 from '../assets/images/pharos_longform_research_01.webp';
+import pharosLongformResearch02 from '../assets/images/pharos_longform_research_02.webp';
+import pharosLongformResearch03 from '../assets/images/pharos_longform_research_03.webp';
+import pharosPublication01 from '../assets/images/pharos_publication_01.webp';
+import pharosPublication02 from '../assets/images/pharos_publication_02.webp';
+import pharosPublication03 from '../assets/images/pharos_publication_03.webp';
+import pharosPublication04 from '../assets/images/pharos_publication_04.webp';
+import pharosClosingPerspective from '../assets/images/pharos_closing_perspective.webp';
 
 import { PharosImage } from '../components/pharos/PharosImage';
 import { PharosReaderModal } from '../components/PharosReaderModal';
@@ -140,6 +157,18 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
                 Research for the Age of Intelligent Organizations
               </h2>
             </div>
+            <figure className="ph-mandate-image"
+              data-image-slot="research-intelligent-orgs"
+              role="img"
+              aria-label="Pharos research for intelligent organizations">
+              <PharosImage
+                slot="research-intelligent-orgs"
+                ratio="16 / 9"
+                subject="Research for the Age of Intelligent Organizations"
+                tone={isLight ? 'light' : 'dark'}
+                label="Research mandate illustration"
+              />
+            </figure>
             <p className="ph-head-lead">
               Pharos examines the strategic, operational, economic and governance
               implications of agentic AI for organizations, economies and institutions.
@@ -190,6 +219,19 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
               models — and what it asks of the people accountable for them.
             </p>
           </header>
+
+          <figure className="ph-lead-image"
+            data-image-slot="lead-analysis-agentic-ai"
+            role="img"
+            aria-label="Pharos lead analysis of agentic AI">
+            <PharosImage
+              slot="lead-analysis-agentic-ai"
+              ratio="4 / 3"
+              subject="Lead analysis of agentic AI and intelligent organizations"
+              tone={isLight ? 'light' : 'dark'}
+              label="Lead analysis feature image"
+            />
+          </figure>
 
           <article className="ph-featured-grid">
             <div className="ph-featured-media">
@@ -278,6 +320,19 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
             </p>
           </header>
 
+          <figure className="ph-research-to-delivery"
+            data-image-slot="research-to-delivery"
+            role="img"
+            aria-label="Pharos research informing LightSpeed delivery">
+            <PharosImage
+              slot="research-to-delivery"
+              ratio="16 / 9"
+              subject="Pharos research informing LightSpeed delivery"
+              tone={isLight ? 'light' : 'dark'}
+              label="Research-to-practice illustration"
+            />
+          </figure>
+
           <div className="ph-practice-connections">
             <div className="ph-connection">
               <h3>Strategy & Architecture</h3>
@@ -325,6 +380,18 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
                 It is the structure we use to design and govern agentic operations,
                 and the reference point for every framework Pharos publishes.
               </p>
+              <figure className="ph-haomtgv-architecture-support"
+                data-image-slot="haomtgv-architecture"
+                role="img"
+                aria-label="HAOMTGV architectural illustration">
+                <PharosImage
+                  slot="haomtgv-architecture"
+                  ratio="4 / 3"
+                  subject="HAOMTGV seven-dimensional architecture"
+                  tone={isLight ? 'light' : 'dark'}
+                  label="HAOMTGV framework architecture illustration"
+                />
+              </figure>
               <div className="ph-haomtgv-foot">
                 <Link className="ph-link ph-link--on-dark" to="/haomtgv">
                   <span>Explore HAOMTGV</span>
@@ -364,6 +431,18 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
               <h2 id="pharos-frameworks-title" className="ph-title">
                 Frameworks built from practice
               </h2>
+              <figure className="ph-frameworks-intro-image"
+                data-image-slot="frameworks-practice"
+                role="img"
+                aria-label="Frameworks built from practice illustration">
+                <PharosImage
+                  slot="frameworks-practice"
+                  ratio="16 / 9"
+                  subject="Frameworks built from practice"
+                  tone={isLight ? 'light' : 'dark'}
+                  label="Frameworks practice introduction image"
+                />
+              </figure>
             </div>
             <p className="ph-head-lead">
               LightSpeed&rsquo;s frameworks translate operating experience into structures
@@ -627,6 +706,19 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
               hope to inform.
             </p>
           </header>
+
+          <figure className="ph-perspective-hero"
+            data-image-slot="pharos-closing-perspective"
+            role="img"
+            aria-label="Pharos closing perspective">
+            <PharosImage
+              slot="pharos-closing-perspective"
+              ratio="16 / 9"
+              subject="Pharos closing perspective"
+              tone={isLight ? 'light' : 'dark'}
+              label="Closing perspective illustration"
+            />
+          </figure>
 
           <ol className="ph-perspective-grid">
             {PHAROS_PERSPECTIVE_PILLARS.map((pillar) => (
