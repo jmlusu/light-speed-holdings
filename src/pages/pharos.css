@@ -206,11 +206,18 @@
 }
 
 .pharos-page .ph-head > div:first-child {
-  grid-column: 1 / span 6;
+  grid-column: 1 / span 7;
 }
 
 .pharos-page .ph-head > .ph-head-lead {
-  grid-column: 8 / span 5;
+  grid-column: 9 / span 5;
+}
+
+/* Mandate section image placeholder */
+.pharos-page .ph-mandate-image {
+  grid-column: 1 / span 1;
+  aspect-ratio: 16 / 9;
+  /* PharosImage will inject inline style for aspect-ratio */
 }
 
 .pharos-page .ph-title {
@@ -422,7 +429,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center center;
 }
 
 .pharos-page .ph-hero-media::after {
@@ -430,7 +437,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--ph-navy) 0%, rgba(7, 10, 64, 0.72) 42%, rgba(7, 10, 64, 0.18) 100%),
+    linear-gradient(90deg, var(--ph-navy) 0%, rgba(7, 10, 64, 0.6) 42%, rgba(7, 10, 64, 0.12) 100%),
     linear-gradient(0deg, var(--ph-navy) 0%, transparent 50%);
 }
 
@@ -544,17 +551,18 @@
 
 .pharos-page .ph-featured-media {
   position: relative;
-  grid-column: 1 / span 7;
-  aspect-ratio: 4 / 3;
+  grid-column: 1 / span 8;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--ph-navy-lift);
+  border-radius: 0;
 }
 
 .pharos-page .ph-featured-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: left center;
 }
 
 .pharos-page .ph-featured-media .ph-tag {
@@ -565,15 +573,14 @@
 }
 
 .pharos-page .ph-featured-body {
-  grid-column: 8 / span 5;
+  grid-column: 9 / span 4;
+  padding-top: clamp(24px, 3vw, 32px);
 }
 
 .pharos-page .ph-featured-title {
   margin: 18px 0 0;
   color: var(--ph-fg);
-  /* h2 formula (whatwedo .wwd-h2) held to this card's own cap: the headline
-     sits in a 5-column slot, so the full 4.25rem ceiling would overrun it. */
-  font-size: clamp(2.1rem, 4.2vw, 2.85rem);
+  font-size: var(--ph-t-h2);
   font-weight: 700;
   letter-spacing: var(--ph-t-h2-ls);
   line-height: var(--ph-t-h2-lh);
@@ -588,7 +595,20 @@
 }
 
 .pharos-page .ph-featured-body .ph-link {
-  margin-top: 30px;
+  margin-top: 24px;
+  padding: 10px 16px;
+  background: var(--ph-red-cta);
+  color: var(--ph-white);
+  border-radius: 4px;
+  font-size: var(--ph-t-kicker);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-kicker-ls);
+  text-transform: uppercase;
+  transition: background 0.25s ease;
+}
+
+.pharos-page .ph-featured-body .ph-link:hover {
+  background: var(--ph-red-ink);
 }
 
 /* ---------- 03 · Knowledge library ---------- */
@@ -596,19 +616,28 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(32px, 6vw, 88px);
+  row-gap: clamp(24px, 4vw, 64px);
 }
 
 .pharos-page .ph-library-card {
-  padding: 26px 0 38px;
-  border-top: 1px solid var(--ph-rule);
-  border-bottom: 1px solid var(--ph-rule);
+  padding: clamp(24px, 4vw, 32px);
+  border: 1px solid var(--ph-rule);
+  border-radius: 8px;
+  background: var(--ph-bg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pharos-page .ph-library-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
 .pharos-page .ph-library-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 .pharos-page .ph-library-formats {
@@ -617,11 +646,10 @@
   font-weight: 700;
   letter-spacing: var(--ph-t-label-ls);
   text-transform: uppercase;
-  text-align: right;
 }
 
 .pharos-page .ph-library-title {
-  margin: 22px 0 0;
+  margin: 0 0 8px;
   color: var(--ph-fg);
   font-size: var(--ph-t-h3);
   font-weight: 700;
@@ -630,11 +658,11 @@
 }
 
 .pharos-page .ph-library-body {
-  margin: 12px 0 0;
-  max-width: 46ch;
+  margin: 0;
   color: var(--ph-muted);
   font-size: var(--ph-t-body);
   line-height: var(--ph-t-body-lh);
+  font-size: var(--ph-t-body);
 }
 
 .pharos-page .ph-library-card .ph-link {
@@ -650,13 +678,13 @@
 }
 
 .pharos-page .ph-haomtgv-copy {
-  grid-column: 1 / span 6;
+  grid-column: 1 / span 7;
 }
 
 .pharos-page .ph-haomtgv-lead {
   margin: 24px 0 0;
   max-width: 48ch;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--ph-white);
   font-size: var(--ph-t-lead);
   line-height: var(--ph-t-lead-lh);
 }
@@ -664,7 +692,7 @@
 .pharos-page .ph-haomtgv-body {
   margin: 16px 0 0;
   max-width: 52ch;
-  color: rgba(255, 255, 255, 0.64);
+  color: rgba(255, 255, 255, 0.7);
   font-size: var(--ph-t-body);
   line-height: var(--ph-t-body-lh);
 }
@@ -683,7 +711,7 @@
   aspect-ratio: 4 / 3;
   margin: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
   background: var(--ph-navy-lift);
 }
 
@@ -691,7 +719,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: left center;
+  transition: transform 0.3s ease;
+}
+
+.pharos-page .ph-haomtgv-art:hover img {
+  transform: scale(1.05);
 }
 
 .pharos-page .ph-dimensions {
@@ -700,35 +733,39 @@
   margin: clamp(48px, 6vw, 78px) 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid var(--ph-rule);
 }
 
 .pharos-page .ph-dimensions li {
   padding: 24px 14px 8px 0;
+  font-size: var(--ph-t-label);
+  line-height: 1.4;
 }
 
 .pharos-page .ph-dimensions li + li {
   padding-left: 18px;
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 1px solid var(--ph-muted);
 }
 
+/* Dimension letter - prominent but not flashy */
 .pharos-page .ph-dimension-letter {
   display: block;
   color: var(--ph-cyan);
-  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  font-size: var(--ph-t-h3);
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
+  letter-spacing: var(--ph-t-h3-ls);
+  line-height: 1.2;
+  margin-bottom: 8px;
 }
 
+/* Dimension name - subdued, institutional */
 .pharos-page .ph-dimension-name {
   display: block;
-  margin-top: 14px;
-  color: rgba(255, 255, 255, 0.74);
-  font-size: var(--ph-t-label);
+  color: var(--ph-muted);
+  font-size: var(--ph-t-small);
   font-weight: 700;
-  letter-spacing: var(--ph-t-label-ls);
-  line-height: 1.5;
+  letter-spacing: var(--ph-t-small-ls);
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
@@ -804,16 +841,105 @@
   line-height: var(--ph-t-small-lh);
 }
 
+.pharos-page .ph-framework-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--ph-rule);
+}
+
+.pharos-page .ph-framework-main {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.pharos-page .ph-framework-index {
+  width: 24px;
+  font-size: var(--ph-t-index);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: var(--ph-t-index-ls);
+  color: var(--ph-muted);
+}
+
+.pharos-page .ph-framework-name {
+  margin: 0;
+  color: var(--ph-fg);
+  font-size: var(--ph-t-h3);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-h3-ls);
+  line-height: var(--ph-t-h3-lh);
+}
+
+.pharos-page .ph-framework-desc {
+  margin: 0;
+  color: var(--ph-muted);
+  font-size: var(--ph-t-body);
+  line-height: var(--ph-t-body-lh);
+}
+
+.pharos-page .ph-framework-category {
+  margin: 0 0 8px;
+  color: var(--ph-kicker);
+  font-size: var(--ph-t-label);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-label-ls);
+  text-transform: uppercase;
+}
+
+.pharos-page .ph-framework-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+}
+
+.pharos-page .ph-framework-facts dt {
+  margin: 0;
+  color: var(--ph-muted);
+  font-size: var(--ph-t-label);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-label-ls);
+  text-transform: uppercase;
+}
+
+.pharos-page .ph-framework-facts dd {
+  margin: 4px 0 0;
+  color: var(--ph-fg);
+  font-size: var(--ph-t-small);
+  line-height: var(--ph-t-small-lh);
+}
+
 .pharos-page .ph-framework-action {
-  justify-self: end;
-  padding-top: 2px;
+  margin-top: 16px;
+  justify-self: start;
+}
+
+.pharos-page .ph-framework-action .ph-link {
+  padding: 8px 16px;
+  background: var(--ph-red-cta);
+  color: var(--ph-white);
+  border-radius: 4px;
+  font-size: var(--ph-t-small);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-small-ls);
+  text-transform: uppercase;
+  transition: background 0.25s ease;
+}
+
+.pharos-page .ph-framework-action .ph-link:hover {
+  background: var(--ph-red-ink);
 }
 
 .pharos-page .ph-pipeline {
-  margin: 24px 0 0;
+  margin: 20px 0 0;
   color: var(--ph-muted);
   font-size: var(--ph-t-small);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--ph-t-small-ls);
   line-height: var(--ph-t-small-lh);
 }
 
