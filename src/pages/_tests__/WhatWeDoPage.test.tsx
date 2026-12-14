@@ -27,7 +27,7 @@ describe('WhatWeDoPage hero', () => {
   it('renders both hero focus cards', () => {
     renderPage();
     expect(
-      screen.getByRole('link', { name: /AI Company Builder & Venture Studios/ })
+      screen.getByRole('link', { name: /AI Company Builder & Venture Studio/ })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /AI Transformation & Intelligent Systems/ })
@@ -49,7 +49,7 @@ describe('WhatWeDoPage flagship proposition', () => {
       'Venture Design & Validation',
       'AI-Native Business Architecture',
       'Product & Platform Development',
-      'AI Workforce & Agentic Systems',
+      'Agentic Workforce & Orchestration',
       'Venture Launch & Operations',
       'Venture Growth & Scale',
     ];
@@ -69,7 +69,7 @@ describe('WhatWeDoPage delivery narrative', () => {
     ).toBeInTheDocument();
 
     [
-      'AI Companies & Ventures',
+      'AI-Native Companies & Ventures',
       'AI Products & Platforms',
       'AI Agents & Workforce Systems',
       'Enterprise Intelligence',

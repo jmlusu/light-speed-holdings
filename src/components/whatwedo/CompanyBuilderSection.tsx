@@ -46,7 +46,7 @@ const BUILDER_CAPABILITIES: BuilderCapability[] = [
     ],
   },
   {
-    title: 'AI Workforce & Agentic Systems',
+    title: 'Agentic Workforce & Orchestration',
     items: [
       'AI agents and agent teams',
       'Multi-agent workflows',
@@ -78,7 +78,7 @@ const BUILDER_CAPABILITIES: BuilderCapability[] = [
 ];
 
 /**
- * Section 2 — the flagship. AI Company Builder and AI Venture Studios are the
+ * Section 2 — the flagship. AI Company Builder and AI Venture Studio are the
  * central proposition, presented as a dramatic two-image editorial composition.
  */
 export const CompanyBuilderSection: React.FC<CompanyBuilderSectionProps> = () => {

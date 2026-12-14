@@ -159,20 +159,17 @@ const collectReferences = (): {
 };
 
 describe('site media registry', () => {
-  it('registers exactly 80 assets (pinned)', () => {
-    // 80 = the 76 entries present on main after the About-page merge, plus the 5
-    // About-page AVIF variants that source referenced but the registry never
-    // listed (aspire-act-achieve-progression, mission-vision-leapfrog,
-    // philosophy-triptych-clean, who-hero-pure-arch, who-we-are-hero), minus the
-    // phantom content-who-we-are-african-perspective entry (no file on disk, no
-    // live reference).
-    // Breakdown by kind: 54 ai-generated, 8 logo, 7 illustration, 1 social-card,
-    // 10 missing.
+  it('registers exactly 72 assets (pinned)', () => {
+    // 72 = reconciled baseline (Option A, 2026-12-14): removed 8 planned-but-unproduced
+    // who-we-are AVIF placeholders that had no files on disk and no live references.
+    // Remaining who-we-are entries are the 2 real assets (aistudio background JPG,
+    // content-who-we-are-hero AVIF). Update the registry and this pinned count together.
+    // Breakdown by kind: 54 ai-generated, 8 logo, 7 illustration, 1 social-card, 2 missing.
     expect(
       registry.assets.length,
-      `media-registry.json should hold exactly 80 assets; found ${registry.assets.length}. ` +
+      `media-registry.json should hold exactly 72 assets; found ${registry.assets.length}. ` +
         'Update the registry and this pinned count together.',
-    ).toBe(80);
+    ).toBe(72);
   });
 
   it('covers every image path referenced by site source and index.html', () => {

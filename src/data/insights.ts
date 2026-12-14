@@ -464,9 +464,9 @@ export const insightArticles: InsightArticle[] = [
   {
     slug: 'inside-a-90-agent-company',
     title: 'Inside a 90-Agent Company: What the Registry, the Queue, and the Approval Gate Actually Do',
-    topic: 'AI COMPANY BUILDING',
+    topic: 'AI COMPANY BUILDER',
     dek: 'The 90-role system consists of a registry, a queue, an approval gate, and a human who can stop execution.',
-    category: 'AI Company Building',
+    category: 'AI Company Builder',
     readMins: 9,
     publishedAt: '2026-10-21',
     seo: {
@@ -793,9 +793,9 @@ export const insightArticles: InsightArticle[] = [
   {
     slug: 'why-we-built-90-agents',
     title: 'Why We Built 90 Agents Instead of One Assistant',
-    topic: 'AI COMPANY BUILDING',
+    topic: 'AI COMPANY BUILDER',
     dek: 'One assistant can accumulate broad permissions and many failure modes. Separate roles limit what each agent can do and make its output easier to audit.',
-    category: 'AI Company Building',
+    category: 'AI Company Builder',
     readMins: 5,
     publishedAt: '2026-10-01',
     seo: {

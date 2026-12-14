@@ -64,7 +64,7 @@ export const WhatWeDoHero: React.FC<WhatWeDoHeroProps> = ({ theme, onRequestBrie
           <a href="#ai-company-builder" className="wwd-focus-card">
             <span className="wwd-focus-index" aria-hidden="true">01</span>
             <span className="wwd-focus-body">
-              <span className="wwd-focus-title">AI Company Builder & Venture Studios</span>
+              <span className="wwd-focus-title">AI Company Builder & Venture Studio</span>
               <span className="wwd-focus-copy">
                 Design, build, launch and operate AI-native companies and ventures.
               </span>

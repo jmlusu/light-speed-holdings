@@ -28,7 +28,7 @@ export const company = {
    consumed by InsightsPage. */
 export const insightCategories: string[] = [
   'Agentic AI',
-  'AI Company Building',
+  'AI Company Builder',
   'AI Governance',
   'AI Policy',
   'Data Architecture',
@@ -60,7 +60,7 @@ export const insightTeasers: { title: string; topic: string; to: string; image?:
     to: '/insights/five-tier-approval-matrix',
     image: '/assets/images/pharos_ai_governance_1793514972204.avif'
   },
-  { title: 'Inside a 90-Agent Company: What the Registry, the Queue, and the Approval Gate Actually Do', topic: 'AI COMPANY BUILDING', to: '/insights/inside-a-90-agent-company' },
+  { title: 'Inside a 90-Agent Company: What the Registry, the Queue, and the Approval Gate Actually Do', topic: 'AI COMPANY BUILDER', to: '/insights/inside-a-90-agent-company' },
   { title: 'Offline-First AI for Africa: Designing for Bandwidth, Sovereignty, and Mobile-Money Reality', topic: 'AI IN AFRICA', to: '/insights/offline-first-ai-for-africa' },
   { title: 'The Evidence Ladder: How Every Public Claim Gets a Class, and What Buyers Should Demand', topic: 'EVIDENCE & PROOF', to: '/insights/evidence-ladder-honest-claims' },
   { title: 'The AI Opportunity in Africa', topic: 'AI IN AFRICA', to: '/insights/sadc-ai-opportunity' },
