@@ -27,7 +27,7 @@ describe('WhatWeDoPage hero', () => {
   it('renders both hero focus cards', () => {
     renderPage();
     expect(
-      screen.getByRole('link', { name: /AI Company Builder & Venture Studios/ })
+      screen.getByRole('link', { name: /AI Company Builder & Venture Studio/ })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /AI Transformation & Intelligent Systems/ })
@@ -49,7 +49,7 @@ describe('WhatWeDoPage flagship proposition', () => {
       'Venture Design & Validation',
       'AI-Native Business Architecture',
       'Product & Platform Development',
-      'AI Workforce & Agentic Systems',
+      'Agentic Workforce & Orchestration',
       'Venture Launch & Operations',
       'Venture Growth & Scale',
     ];
@@ -69,7 +69,7 @@ describe('WhatWeDoPage delivery narrative', () => {
     ).toBeInTheDocument();
 
     [
-      'AI Companies & Ventures',
+      'AI-Native Companies & Ventures',
       'AI Products & Platforms',
       'AI Agents & Workforce Systems',
       'Enterprise Intelligence',
@@ -166,6 +166,11 @@ describe('WhatWeDoPage image integration', () => {
     ].forEach((slot) => {
       expect(document.querySelector(`[data-image-slot="${slot}"]`)).not.toBeNull();
     });
+
+    // The hero image is the background layer, not a second standalone plate.
+    const heroSlots = document.querySelectorAll('[data-image-slot="what-we-build-hero"]');
+    expect(heroSlots).toHaveLength(1);
+    expect(heroSlots[0]?.closest('.wwd-hero-photo-bg')).not.toBeNull();
   });
 
   it('reserves a replaceable slot for every deliverable and use case', () => {

@@ -26,7 +26,7 @@ export const DeliverablesSection: React.FC<{ theme: 'light' | 'dark' }> = () => 
       layout: 'a',
       slot: 'ai-companies-ventures',
       ratio: '16 / 10',
-      title: 'AI Companies & Ventures',
+      title: 'AI-Native Companies & Ventures',
       description:
         'New AI-native businesses designed as operating companies from the outset — not pilots bolted onto an existing structure.',
       outputs: [
@@ -136,7 +136,7 @@ export const DeliverablesSection: React.FC<{ theme: 'light' | 'dark' }> = () => 
       <div className="wwd-wrap">
         <header className="wwd-section-head wwd-section-head--split">
           <div>
-            <span className="wwd-kicker">What we build</span>
+            <span className="wwd-kicker">What we deliver</span>
             <h2 id="wwd-deliverables-title" className="wwd-h2">
               From Ambition to Assets.
             </h2>

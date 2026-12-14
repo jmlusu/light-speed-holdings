@@ -134,7 +134,7 @@ const ARTICLE_PREVIEWS: ArticlePreview[] = [
   },
   {
     id: 'building-the-ai-native-company',
-    category: 'AI COMPANY BUILDING',
+    category: 'AI COMPANY BUILDER',
     title: 'Building the AI-Native Company',
     excerpt:
       'What does it take to design an organization where human leadership, specialized AI agents, and intelligent operating systems work together?',

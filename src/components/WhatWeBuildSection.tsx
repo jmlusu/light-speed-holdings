@@ -25,12 +25,12 @@ interface Pillar {
   discipline: string;
 }
 
-/* Note: the first item (AI Company Building) is rendered as a full-width
+/* Note: the first item (AI Company Builder) is rendered as a full-width
    photographic panel; the remaining three follow as typographic panels. */
 
 const LEAD_CAPABILITY: Capability = {
   index: '01',
-  name: 'AI Company Building',
+  name: 'AI Company Builder',
   description:
     'Designing and establishing AI-native businesses. A governed builder turns a written ' +
     'registry of roles into a working agent organisation — structure, reporting lines and ' +
@@ -44,7 +44,7 @@ const LEAD_CAPABILITY: Capability = {
 const CAPABILITIES: Pillar[] = [
   {
     index: '02',
-    name: 'AI Venture Studios',
+    name: 'AI Venture Studio',
     discipline: 'Thesis · Validation · Launch',
     description:
       'Developing and building new AI-enabled ventures through thesis, validation, product ' +
@@ -64,7 +64,7 @@ const CAPABILITIES: Pillar[] = [
   },
   {
     index: '04',
-    name: 'Enterprise Transformation',
+    name: 'AI Transformation',
     discipline: 'Strategy · Implementation · Operations',
     description:
       'Transforming existing organisations through AI strategy, technology implementation ' +
@@ -75,7 +75,7 @@ const CAPABILITIES: Pillar[] = [
 ];
 
 /**
- * Section 04 — What We Build: four capability pillars. AI Company Building
+ * Section 04 ? Our Capabilities: four capability pillars. AI Company Builder
  * leads as a full-width photographic panel; the remaining three follow as
  * typographic panels. Summaries only — detail lives on the linked pages.
  */
@@ -93,7 +93,7 @@ export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({ theme })
       className={`px-6 lg:px-12 py-20 lg:py-28 w-full overflow-hidden scroll-mt-28 ${
         isLight ? 'bg-ls-grey-light text-ls-navy' : 'bg-ls-navy-secondary text-white'
       }`}
-      aria-label="What We Build"
+      aria-label="Our Capabilities"
     >
       <div className="max-w-7xl mx-auto space-y-12 lg:space-y-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
@@ -102,7 +102,7 @@ export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({ theme })
               className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] ${accentInk}`}
             >
               <span className="w-2 h-2 bg-ls-red" aria-hidden="true" />
-              04 · What We Build
+              04 · Our Capabilities
             </span>
             <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-[-0.03em] leading-[0.95] font-display">
               One proposition, built to work.

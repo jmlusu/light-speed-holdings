@@ -584,70 +584,8 @@
       "origin": "AVIF variant generated from the committed source raster src/assets/images/who_we_are_hero_1793818055715.jpg by scripts/maintenance/generate-media-variants.mjs. The source filename carries a 13-digit epoch-millisecond suffix consistent with an image-generation export; no generating model, prompt or export record is committed, so provenance beyond the committed source file is unverified.",
       "licence": "Owned by LightSpeed Holdings Limited; upstream model-provider terms apply where the source was machine-generated. No third-party stock licence is recorded in the repo.",
       "disclosure": "AI-generated decorative hero imagery produced for LightSpeed Holdings Limited: cinematic landscape. Depicts no identifiable person. No generating model or prompt is recorded in the repo."
-    },
-    {
-      "id": "content-who-we-are-calm-intelligence",
-      "path": "/assets/images/who_we_are_calm_intelligence.avif",
-      "kind": "missing",
-      "origin": "Missing: public/assets/images/who_we_are_calm_intelligence.avif does not exist and no source raster src/assets/images/who_we_are_calm_intelligence.jpg is committed. Placeholder for an intended About-page asset; restore kind \"ai-generated\" with a real origin once the file exists.",
-      "licence": "Unknown; no file is present in the repository.",
-      "disclosure": "Not present in the repository; nothing is published."
-    },
-    {
-      "id": "content-who-we-are-capabilities",
-      "path": "/assets/images/who_we_are_capabilities.avif",
-      "kind": "missing",
-      "origin": "Missing: public/assets/images/who_we_are_capabilities.avif does not exist and no source raster src/assets/images/who_we_are_capabilities.jpg is committed. Placeholder for an intended About-page asset; restore kind \"ai-generated\" with a real origin once the file exists.",
-      "licence": "Unknown; no file is present in the repository.",
-      "disclosure": "Not present in the repository; nothing is published."
-    },
-    {
-      "id": "content-who-we-are-closing",
-      "path": "/assets/images/who_we_are_closing.avif",
-      "kind": "missing",
-      "origin": "Missing: public/assets/images/who_we_are_closing.avif does not exist and no source raster src/assets/images/who_we_are_closing.jpg is committed. Placeholder for an intended About-page asset; restore kind \"ai-generated\" with a real origin once the file exists.",
-      "licence": "Unknown; no file is present in the repository.",
-      "disclosure": "Not present in the repository; nothing is published."
-    },
-    {
-      "id": "content-who-we-are-founder-plate",
-      "path": "/assets/images/who_we_are_founder_plate.avif",
-      "kind": "missing",
-      "origin": "Missing: public/assets/images/who_we_are_founder_plate.avif does not exist and no source raster src/assets/images/who_we_are_founder_plate.jpg is committed. Placeholder for an intended About-page asset; restore kind \"ai-generated\" with a real origin once the file exists.",
-      "licence": "Unknown; no file is present in the repository.",
-      "disclosure": "Not present in the repository; nothing is published."
-    },
-    {
-      "id": "content-who-we-are-hero-2026",
-      "path": "/assets/images/who_we_are_hero.avif",
-      "kind": "missing",
-      "origin": "Missing: public/assets/images/who_we_are_hero.avif does not exist and no source raster src/assets/images/who_we_are_hero.jpg is committed. The published hero is /assets/images/who_we_are_hero_1793818055715.avif (registered as content-who-we-are-hero). Restore kind \"ai-generated\" with a real origin once the file exists.",
-      "licence": "Unknown; no file is present in the repository.",
-      "disclosure": "Not present in the repository; nothing is published."
-    },
-    {
-      "id": "content-who-we-are-operating-model",
-      "path": "/assets/images/who_we_are_operating_model.avif",
-      "kind": "missing",
-      "origin": "Missing: public/assets/images/who_we_are_operating_model.avif does not exist and no source raster src/assets/images/who_we_are_operating_model.jpg is committed. Placeholder for an intended About-page asset; restore kind \"ai-generated\" with a real origin once the file exists.",
-      "licence": "Unknown; no file is present in the repository.",
-      "disclosure": "Not present in the repository; nothing is published."
-    },
-    {
-      "id": "content-who-we-are-pharos",
-      "path": "/assets/images/who_we_are_pharos.avif",
-      "kind": "missing",
-      "origin": "Missing: public/assets/images/who_we_are_pharos.avif does not exist and no source raster src/assets/images/who_we_are_pharos.jpg is committed. Placeholder for an intended About-page asset; restore kind \"ai-generated\" with a real origin once the file exists.",
-      "licence": "Unknown; no file is present in the repository.",
-      "disclosure": "Not present in the repository; nothing is published."
-    },
-    {
-      "id": "content-who-we-are-story",
-      "path": "/assets/images/who_we_are_story.avif",
-      "kind": "missing",
-      "origin": "Missing: public/assets/images/who_we_are_story.avif does not exist and no source raster src/assets/images/who_we_are_story.jpg is committed. Placeholder for an intended About-page asset; restore kind \"ai-generated\" with a real origin once the file exists.",
-      "licence": "Unknown; no file is present in the repository.",
-      "disclosure": "Not present in the repository; nothing is published."
     }
-  ]
+  ],
+  "generated_at": "2026-12-14T00:00:00Z",
+  "note": "Reconciled: removed 8 planned-but-unproduced who-we-are AVIF placeholders (option A baseline). Total reflects on-disk/registered assets only."
 }

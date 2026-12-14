@@ -594,41 +594,60 @@
 }
 
 /* Hero photograph background layers (see WhatWeDoHero). */
-.whatweodo-page .wwd-hero .wwd-hero-photo-bg {
+.whatwedo-page .wwd-hero .wwd-hero-photo-bg {
   position: absolute;
   inset: 0;
-  background-size: cover;
-  background-position: center;
   z-index: 0;
+  overflow: hidden;
+}
+
+.whatwedo-page .wwd-hero .wwd-hero-photo-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* Scrim so the hero text stays legible over the photograph. */
-.whatweodo-page .wwd-hero .wwd-hero-photo-scrim {
+.whatwedo-page .wwd-hero .wwd-hero-photo-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, rgba(7, 10, 64, 0.72) 0%, rgba(7, 10, 64, 0.3) 26%, transparent 52%),
-    linear-gradient(90deg, rgba(7, 10, 64, 0.97) 0%, rgba(7, 10, 64, 0.9) 34%, rgba(7, 10, 64, 0.45) 60%, rgba(7, 10, 64, 0.12) 100%);
+    linear-gradient(180deg, rgba(7, 10, 64, 0.6) 0%, rgba(7, 10, 64, 0.28) 26%, transparent 52%),
+    linear-gradient(90deg, rgba(7, 10, 64, 0.78) 0%, rgba(7, 10, 64, 0.7) 34%, rgba(7, 10, 64, 0.4) 60%, rgba(7, 10, 64, 0.1) 100%);
   pointer-events: none;
 }
 
 /* Hero content sits above the photo and scrim. */
-.whatweodo-page .wwd-hero .wwd-wrap {
+.whatwedo-page .wwd-hero .wwd-wrap {
   position: relative;
   z-index: 2;
 }
 
 /* The photograph is dark; hero text must be light. */
-.whatweodo-page .wwd-hero .wwd-kicker,
-.whatweodo-page .wwd-hero .wwd-display,
-.whatweodo-page .wwd-hero .wwd-lead,
-.whatweodo-page .wwd-hero .wwd-btn--ghost,
-.whatweodo-page .wwd-hero .wwd-text-button,
-.whatweodo-page .wwd-hero .wwd-focus-index,
-.whatweodo-page .wwd-hero .wwd-focus-title,
-.whatweodo-page .wwd-hero .wwd-focus-copy,
-.whatweodo-page .wwd-hero .wwd-focus-card {
+.whatwedo-page .wwd-hero .wwd-kicker,
+.whatwedo-page .wwd-hero .wwd-display,
+.whatwedo-page .wwd-hero .wwd-lead,
+.whatwedo-page .wwd-hero .wwd-btn--ghost,
+.whatwedo-page .wwd-hero .wwd-text-button,
+.whatwedo-page .wwd-hero .wwd-focus-index,
+.whatwedo-page .wwd-hero .wwd-focus-title,
+.whatwedo-page .wwd-hero .wwd-focus-copy,
+.whatwedo-page .wwd-hero .wwd-focus-card {
+  color: #ffffff;
+}
+
+/* Keep the hero's focus-card dividers visible over the darkened photograph. */
+.whatwedo-page .wwd-hero .wwd-hero-focus,
+.whatwedo-page .wwd-hero a.wwd-focus-card,
+.whatwedo-page .wwd-hero a.wwd-focus-card + a.wwd-focus-card {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.whatwedo-page .wwd-hero a.wwd-focus-card:hover,
+.whatwedo-page .wwd-hero a.wwd-focus-card:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
 }
 
@@ -731,10 +750,6 @@
   margin-left: auto;
   flex: none;
   color: var(--wwd-kicker);
-}
-
-.whatwedo-page .wwd-hero-media {
-  margin-top: 56px;
 }
 
 /* ---------- Flagship: AI Company Builder ---------- */

@@ -546,7 +546,7 @@ const OUTCOMES = [
 const RELATED_LINKS = [
   { label: 'What We Do', to: '/what-we-do' },
   { label: 'AI Company Builder', to: '/what-we-do#ai-company-builder' },
-  { label: 'AI Venture Studios', to: '/what-we-do#use-cases' },
+  { label: 'AI Venture Studio', to: '/what-we-do#use-cases' },
   { label: 'Solutions', to: '/what-we-do#what-we-build' },
   { label: 'Pharos', to: '/pharos' },
 ] as const;

@@ -86,21 +86,15 @@ describe('philosophy and operating model', () => {
 });
 
 describe('/about page assembly', () => {
-  it('renders the founder and consulting sections in order', () => {
+  it('renders the founder section on the About page', () => {
     const { container } = render(
       <MemoryRouter>
         <AboutPage theme="light" onRequestBriefing={() => {}} />
       </MemoryRouter>,
     );
     const founder = container.querySelector('#founder');
-    const consulting = container.querySelector('#consulting-standard');
     expect(founder).toBeTruthy();
-    expect(consulting).toBeTruthy();
-    if (founder && consulting) {
-      expect(
-        founder.compareDocumentPosition(consulting) & Node.DOCUMENT_POSITION_FOLLOWING,
-      ).toBeTruthy();
-    }
+    expect(container.querySelector('#consulting-standard')).toBeNull();
   });
 
   it('renders the About-page hero and section images that exist in the registry', () => {

@@ -90,4 +90,47 @@ export const roleBreakdown = {
   boardMembers: 2,
 };
 
+/**
+ * Canonical capability & deliverable vocabulary (naming-consistency source of truth).
+ *
+ * Capability layer = what LightSpeed is/does (used on /about, hero focus).
+ * Deliverable layer = what a client receives (used on /what-we-do).
+ * Do not reuse a capability name as a deliverable heading or vice versa.
+ */
+export const capabilityPillars = [
+  {
+    id: 'ai-company-builder',
+    index: '01',
+    name: 'AI Company Builder',
+    deliverableIds: ['ai-native-companies-ventures', 'ai-products-platforms'],
+  },
+  {
+    id: 'ai-venture-studio',
+    index: '02',
+    name: 'AI Venture Studio',
+    deliverableIds: ['ai-native-companies-ventures'],
+  },
+  {
+    id: 'intelligent-operating-architecture',
+    index: '03',
+    name: 'Intelligent Operating Architecture',
+    deliverableIds: ['enterprise-intelligence', 'intelligent-operations', 'strategy-architecture'],
+  },
+  {
+    id: 'ai-transformation',
+    index: '04',
+    name: 'AI Transformation',
+    deliverableIds: ['ai-agents-workforce-systems', 'enterprise-intelligence', 'intelligent-operations', 'strategy-architecture'],
+  },
+] as const;
+
+export const deliverables = [
+  { id: 'ai-native-companies-ventures', name: 'AI-Native Companies & Ventures' },
+  { id: 'ai-products-platforms', name: 'AI Products & Platforms' },
+  { id: 'ai-agents-workforce-systems', name: 'AI Agents & Workforce Systems' },
+  { id: 'enterprise-intelligence', name: 'Enterprise Intelligence' },
+  { id: 'intelligent-operations', name: 'Intelligent Operations' },
+  { id: 'strategy-architecture', name: 'Strategy & Architecture' },
+] as const;
+
 export default companyIdentity;
