@@ -22,6 +22,45 @@
   --ph-pad: 22px;
   --ph-max: 1340px;
 
+  /* Type scale — mirrored from /what-we-do (whatwedo.css "Type" section) so
+     both editorial routes share one type system. Size / line-height / tracking
+     travel together; change them here, not in individual rules. */
+  --ph-t-display: clamp(2.8rem, 6.9vw, 6.4rem);
+  --ph-t-display-lh: 0.92;
+  --ph-t-display-ls: -0.045em;
+
+  --ph-t-h2: clamp(2.1rem, 4.2vw, 4.25rem);
+  --ph-t-h2-lh: 0.98;
+  --ph-t-h2-ls: -0.038em;
+
+  --ph-t-h3: clamp(1.3rem, 1.8vw, 1.85rem);
+  --ph-t-h3-lh: 1.12;
+  --ph-t-h3-ls: -0.02em;
+
+  --ph-t-h4: 1.08rem;
+  --ph-t-h4-lh: 1.25;
+  --ph-t-h4-ls: -0.015em;
+
+  --ph-t-lead: clamp(1.05rem, 1.35vw, 1.3rem);
+  --ph-t-lead-lh: 1.55;
+
+  --ph-t-body: 1rem;
+  --ph-t-body-lh: 1.65;
+
+  --ph-t-small: 0.88rem;
+  --ph-t-small-lh: 1.6;
+
+  --ph-t-label: 11px;
+  --ph-t-label-ls: 0.18em;
+  --ph-t-label-lh: 1.4;
+
+  --ph-t-index: 12px;
+  --ph-t-index-ls: 0.18em;
+  --ph-t-index-lh: 1.4;
+
+  --ph-t-kicker: 11px;
+  --ph-t-kicker-ls: 0.26em;
+
   position: relative;
   width: 100%;
   overflow-x: clip;
@@ -127,10 +166,10 @@
   gap: 10px;
   margin: 0;
   color: var(--ph-kicker);
-  font-size: 11px;
+  font-size: var(--ph-t-kicker);
   line-height: 1.4;
   font-weight: 700;
-  letter-spacing: 0.26em;
+  letter-spacing: var(--ph-t-kicker-ls);
   text-transform: uppercase;
 }
 
@@ -176,21 +215,21 @@
 
 .pharos-page .ph-title {
   margin: 14px 0 0;
-  max-width: 17ch;
+  max-width: 58rem;
   color: var(--ph-fg);
-  font-size: clamp(2rem, 4.4vw, 3.6rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  font-size: var(--ph-t-h2);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-h2-ls);
+  line-height: var(--ph-t-h2-lh);
   text-wrap: balance;
 }
 
 .pharos-page .ph-head-lead {
   margin: 0;
-  max-width: 48ch;
+  max-width: 46rem;
   color: var(--ph-muted);
-  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
-  line-height: 1.65;
+  font-size: var(--ph-t-lead);
+  line-height: var(--ph-t-lead-lh);
 }
 
 .pharos-page .ph-meta {
@@ -199,18 +238,18 @@
   gap: 8px;
   margin: 0;
   color: var(--ph-muted);
-  font-size: 10.5px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--ph-t-label-ls);
   text-transform: uppercase;
 }
 
 .pharos-page .ph-index {
   color: var(--ph-muted);
-  font-size: 10.5px;
+  font-size: var(--ph-t-index);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--ph-t-index-ls);
 }
 
 .pharos-page .ph-link {
@@ -246,7 +285,7 @@
 }
 
 .pharos-page .ph-link--small {
-  font-size: 11px;
+  font-size: var(--ph-t-label);
 }
 
 .pharos-page .ph-link--on-dark {
@@ -264,9 +303,9 @@
   border-left: 3px solid var(--ph-red);
   background: var(--ph-navy);
   color: var(--ph-white);
-  font-size: 10px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--ph-t-label-ls);
   text-transform: uppercase;
 }
 
@@ -285,9 +324,9 @@
   padding: 6px 10px;
   border: 1px solid currentColor;
   color: var(--ph-muted);
-  font-size: 9.5px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.17em;
+  letter-spacing: var(--ph-t-label-ls);
   text-transform: uppercase;
 }
 
@@ -410,10 +449,10 @@
 .pharos-page .ph-hero-title {
   margin: 22px 0 0;
   color: var(--ph-white);
-  font-size: clamp(2.8rem, 6.9vw, 6.4rem);
+  font-size: var(--ph-t-display);
   font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 0.92;
+  letter-spacing: var(--ph-t-display-ls);
+  line-height: var(--ph-t-display-lh);
   text-wrap: balance;
 }
 
@@ -425,8 +464,8 @@
   margin: clamp(24px, 3vw, 34px) 0 0;
   max-width: 53ch;
   color: rgba(255, 255, 255, 0.8);
-  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
-  line-height: 1.55;
+  font-size: var(--ph-t-lead);
+  line-height: var(--ph-t-lead-lh);
 }
 
 .pharos-page .ph-hero-index {
@@ -437,10 +476,10 @@
 .pharos-page .ph-hero-index-label {
   margin: 0 0 12px;
   color: var(--ph-cyan);
-  font-size: 11px;
+  font-size: var(--ph-t-kicker);
   line-height: 1.4;
   font-weight: 700;
-  letter-spacing: 0.26em;
+  letter-spacing: var(--ph-t-kicker-ls);
   text-transform: uppercase;
 }
 
@@ -462,7 +501,8 @@
   align-items: center;
   padding: 13px 0;
   color: var(--ph-white);
-  font-size: 0.82rem;
+  font-size: var(--ph-t-small);
+  line-height: var(--ph-t-small-lh);
   text-decoration: none;
   transition: color 0.25s ease;
 }
@@ -531,18 +571,20 @@
 .pharos-page .ph-featured-title {
   margin: 18px 0 0;
   color: var(--ph-fg);
-  font-size: clamp(1.8rem, 3vw, 2.85rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.03;
+  /* h2 formula (whatwedo .wwd-h2) held to this card's own cap: the headline
+     sits in a 5-column slot, so the full 4.25rem ceiling would overrun it. */
+  font-size: clamp(2.1rem, 4.2vw, 2.85rem);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-h2-ls);
+  line-height: var(--ph-t-h2-lh);
   text-wrap: balance;
 }
 
 .pharos-page .ph-featured-excerpt {
   margin: 20px 0 0;
   color: var(--ph-muted);
-  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
-  line-height: 1.7;
+  font-size: var(--ph-t-lead);
+  line-height: var(--ph-t-lead-lh);
 }
 
 .pharos-page .ph-featured-body .ph-link {
@@ -571,9 +613,9 @@
 
 .pharos-page .ph-library-formats {
   color: var(--ph-muted);
-  font-size: 9.5px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--ph-t-label-ls);
   text-transform: uppercase;
   text-align: right;
 }
@@ -581,18 +623,18 @@
 .pharos-page .ph-library-title {
   margin: 22px 0 0;
   color: var(--ph-fg);
-  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  font-size: var(--ph-t-h3);
   font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  letter-spacing: var(--ph-t-h3-ls);
+  line-height: var(--ph-t-h3-lh);
 }
 
 .pharos-page .ph-library-body {
   margin: 12px 0 0;
   max-width: 46ch;
   color: var(--ph-muted);
-  font-size: 0.94rem;
-  line-height: 1.65;
+  font-size: var(--ph-t-body);
+  line-height: var(--ph-t-body-lh);
 }
 
 .pharos-page .ph-library-card .ph-link {
@@ -615,16 +657,16 @@
   margin: 24px 0 0;
   max-width: 48ch;
   color: rgba(255, 255, 255, 0.82);
-  font-size: clamp(1rem, 1.35vw, 1.16rem);
-  line-height: 1.65;
+  font-size: var(--ph-t-lead);
+  line-height: var(--ph-t-lead-lh);
 }
 
 .pharos-page .ph-haomtgv-body {
   margin: 16px 0 0;
   max-width: 52ch;
   color: rgba(255, 255, 255, 0.64);
-  font-size: 0.94rem;
-  line-height: 1.7;
+  font-size: var(--ph-t-body);
+  line-height: var(--ph-t-body-lh);
 }
 
 .pharos-page .ph-haomtgv-foot {
@@ -674,7 +716,7 @@
   display: block;
   color: var(--ph-cyan);
   font-size: clamp(2.2rem, 3.8vw, 3.4rem);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 0.9;
 }
@@ -683,9 +725,9 @@
   display: block;
   margin-top: 14px;
   color: rgba(255, 255, 255, 0.74);
-  font-size: 9.5px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--ph-t-label-ls);
   line-height: 1.5;
   text-transform: uppercase;
 }
@@ -716,27 +758,27 @@
 .pharos-page .ph-framework-category {
   margin: 0;
   color: var(--ph-kicker);
-  font-size: 9.5px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: var(--ph-t-label-ls);
   text-transform: uppercase;
 }
 
 .pharos-page .ph-framework-name {
   margin: 8px 0 0;
   color: var(--ph-fg);
-  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  font-size: var(--ph-t-h3);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: var(--ph-t-h3-ls);
+  line-height: var(--ph-t-h3-lh);
 }
 
 .pharos-page .ph-framework-desc {
   margin: 9px 0 0;
   max-width: 58ch;
   color: var(--ph-muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: var(--ph-t-body);
+  line-height: var(--ph-t-body-lh);
 }
 
 .pharos-page .ph-framework-facts {
@@ -749,17 +791,17 @@
 
 .pharos-page .ph-framework-facts dt {
   color: var(--ph-muted);
-  font-size: 9px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--ph-t-label-ls);
   text-transform: uppercase;
 }
 
 .pharos-page .ph-framework-facts dd {
   margin: 4px 0 0;
   color: var(--ph-fg);
-  font-size: 0.8rem;
-  line-height: 1.5;
+  font-size: var(--ph-t-small);
+  line-height: var(--ph-t-small-lh);
 }
 
 .pharos-page .ph-framework-action {
@@ -770,9 +812,9 @@
 .pharos-page .ph-pipeline {
   margin: 24px 0 0;
   color: var(--ph-muted);
-  font-size: 0.78rem;
+  font-size: var(--ph-t-small);
   letter-spacing: 0.02em;
-  line-height: 1.6;
+  line-height: var(--ph-t-small-lh);
 }
 
 /* ---------- 06 · Research & whitepapers ---------- */
@@ -799,17 +841,17 @@
 .pharos-page .ph-publication-title {
   margin: 12px 0 0;
   color: var(--ph-fg);
-  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-size: var(--ph-t-h4);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.22;
+  letter-spacing: var(--ph-t-h4-ls);
+  line-height: var(--ph-t-h4-lh);
 }
 
 .pharos-page .ph-publication-summary {
   margin: 12px 0 0;
   color: var(--ph-muted);
-  font-size: 0.88rem;
-  line-height: 1.62;
+  font-size: var(--ph-t-small);
+  line-height: var(--ph-t-small-lh);
 }
 
 .pharos-page .ph-publication-note {
@@ -817,9 +859,9 @@
   padding-top: 12px;
   border-top: 1px solid var(--ph-rule);
   color: var(--ph-kicker);
-  font-size: 9px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--ph-t-label-ls);
   text-transform: uppercase;
 }
 
@@ -863,19 +905,19 @@
 
 .pharos-page .ph-article-meta {
   color: var(--ph-muted);
-  font-size: 9.5px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--ph-t-label-ls);
   line-height: 1.5;
   text-transform: uppercase;
 }
 
 .pharos-page .ph-article-title {
   color: var(--ph-fg);
-  font-size: clamp(1.05rem, 1.55vw, 1.32rem);
+  font-size: var(--ph-t-h4);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  letter-spacing: var(--ph-t-h4-ls);
+  line-height: var(--ph-t-h4-lh);
 }
 
 .pharos-page .ph-article-excerpt {
@@ -884,8 +926,8 @@
   -webkit-line-clamp: 3;
   overflow: hidden;
   color: var(--ph-muted);
-  font-size: 0.82rem;
-  line-height: 1.55;
+  font-size: var(--ph-t-small);
+  line-height: var(--ph-t-small-lh);
 }
 
 .pharos-page .ph-article-arrow {
@@ -938,10 +980,10 @@
 }
 
 .pharos-page .ph-topic-label {
-  font-size: 0.92rem;
+  font-size: var(--ph-t-h4);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
+  letter-spacing: var(--ph-t-h4-ls);
+  line-height: var(--ph-t-h4-lh);
 }
 
 .pharos-page .ph-topic-arrow {
@@ -982,26 +1024,26 @@
 
 .pharos-page .ph-perspective-index {
   color: var(--ph-cyan);
-  font-size: 10px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: var(--ph-t-label-ls);
 }
 
 .pharos-page .ph-perspective-title {
   margin: 18px 0 0;
   color: var(--ph-white);
-  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  font-size: var(--ph-t-h3);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-h3-ls);
+  line-height: var(--ph-t-h3-lh);
 }
 
 .pharos-page .ph-perspective-body {
   margin: 14px 0 0;
   max-width: 34ch;
   color: rgba(255, 255, 255, 0.7);
-  font-size: 0.94rem;
-  line-height: 1.65;
+  font-size: var(--ph-t-body);
+  line-height: var(--ph-t-body-lh);
 }
 
 .pharos-page .ph-perspective-statement {
@@ -1056,10 +1098,11 @@
   margin: 22px 0 0;
   max-width: 16ch;
   color: var(--ph-white);
-  font-size: clamp(2.4rem, 5.4vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.96;
+  /* h2 formula (whatwedo .wwd-h2) held to this statement's own cap. */
+  font-size: clamp(2.1rem, 4.2vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-h2-ls);
+  line-height: var(--ph-t-h2-lh);
   text-wrap: balance;
 }
 
@@ -1067,8 +1110,8 @@
   margin: 26px 0 0;
   max-width: 52ch;
   color: rgba(255, 255, 255, 0.8);
-  font-size: clamp(1rem, 1.25vw, 1.1rem);
-  line-height: 1.65;
+  font-size: var(--ph-t-lead);
+  line-height: var(--ph-t-lead-lh);
 }
 
 /* ---------- Image slots ---------- */
@@ -1134,9 +1177,9 @@
 
 .pharos-page .ph-media-kicker {
   color: var(--ph-cyan-ink);
-  font-size: 9px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--ph-t-label-ls);
   text-transform: uppercase;
 }
 
@@ -1156,7 +1199,7 @@
   margin: 4px 0 0;
   max-width: 30ch;
   color: currentColor;
-  font-size: 10.5px;
+  font-size: var(--ph-t-label);
   line-height: 1.45;
   opacity: 0.78;
 }
@@ -1341,10 +1384,10 @@
 .pharos-page .ph-subhead {
   margin: clamp(40px, 5vw, 64px) 0 22px;
   color: var(--ph-fg);
-  font-size: 1.05rem;
+  font-size: var(--ph-t-h4);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
+  letter-spacing: var(--ph-t-h4-ls);
+  line-height: var(--ph-t-h4-lh);
 }
 
 .pharos-page .ph-whitepapers {
@@ -1394,25 +1437,25 @@
 .pharos-page .ph-whitepaper-title {
   margin: 12px 0 0;
   color: var(--ph-fg);
-  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-size: var(--ph-t-h4);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.22;
+  letter-spacing: var(--ph-t-h4-ls);
+  line-height: var(--ph-t-h4-lh);
 }
 
 .pharos-page .ph-whitepaper-subtitle {
   margin: 8px 0 0;
   color: var(--ph-kicker);
-  font-size: 0.85rem;
+  font-size: var(--ph-t-small);
   font-weight: 700;
-  line-height: 1.5;
+  line-height: var(--ph-t-small-lh);
 }
 
 .pharos-page .ph-whitepaper-abstract {
   margin: 12px 0 18px;
   color: var(--ph-muted);
-  font-size: 0.88rem;
-  line-height: 1.62;
+  font-size: var(--ph-t-body);
+  line-height: var(--ph-t-body-lh);
 }
 
 .pharos-page .ph-whitepaper-cta {
@@ -1435,9 +1478,9 @@
   background: transparent;
   color: var(--ph-muted);
   padding: 8px 14px;
-  font-size: 10px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--ph-t-label-ls);
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
@@ -1473,8 +1516,71 @@
 .pharos-page .ph-count {
   margin: 0;
   color: var(--ph-muted);
-  font-size: 9.5px;
+  font-size: var(--ph-t-label);
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--ph-t-label-ls);
   text-transform: uppercase;
+}
+
+/* ---------- Reader modal type ----------
+   PharosReaderModal sized its text with Tailwind utilities (text-xs …
+   text-xl), which put it on a different scale from the page it opens over.
+   These classes move it onto the tokens above; layout and colour utilities
+   stay in the component. */
+.pharos-page .ph-rm-eyebrow {
+  font-size: var(--ph-t-label);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-label-ls);
+  text-transform: uppercase;
+}
+
+.pharos-page .ph-rm-title {
+  font-size: var(--ph-t-h3);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-h3-ls);
+  line-height: var(--ph-t-h3-lh);
+}
+
+.pharos-page .ph-rm-h4 {
+  font-size: var(--ph-t-h4);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-h4-ls);
+  line-height: var(--ph-t-h4-lh);
+}
+
+.pharos-page .ph-rm-body {
+  font-size: var(--ph-t-body);
+  line-height: var(--ph-t-body-lh);
+}
+
+.pharos-page .ph-rm-meta {
+  font-size: var(--ph-t-label);
+  line-height: 1.5;
+}
+
+.pharos-page .ph-rm-btn {
+  font-size: var(--ph-t-label);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- Label rhythm ----------
+   What We Do gives every 11-12px label a 1.4 line-height; these Pharos
+   labels declared no line-height of their own and inherited the body's 1.6,
+   which made each label row ~2px taller than its What We Do counterpart.
+   Grouped here because the value is shared, not because the selectors are
+   related. Rules that already set a line-height are deliberately absent. */
+.pharos-page .ph-meta,
+.pharos-page .ph-index,
+.pharos-page .ph-tag,
+.pharos-page .ph-status,
+.pharos-page .ph-library-formats,
+.pharos-page .ph-framework-category,
+.pharos-page .ph-framework-facts dt,
+.pharos-page .ph-publication-note,
+.pharos-page .ph-perspective-index,
+.pharos-page .ph-filter,
+.pharos-page .ph-count,
+.pharos-page .ph-media-kicker {
+  line-height: var(--ph-t-label-lh);
 }

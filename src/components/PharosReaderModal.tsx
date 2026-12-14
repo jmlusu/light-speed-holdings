@@ -47,13 +47,13 @@ export const PharosReaderModal: React.FC<PharosReaderModalProps> = ({
         >
           <div>
             <span
-              className={`text-xs font-semibold uppercase tracking-widest ${
+              className={`ph-rm-eyebrow ${
                 isLight ? 'text-cyan-700' : 'text-cyan-400'
               }`}
             >
               Pharos Insights · {publication.category}
             </span>
-            <h2 className={`text-xl font-bold mt-1 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+            <h2 className={`ph-rm-title mt-1 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
               {publication.title}
             </h2>
           </div>
@@ -78,7 +78,7 @@ export const PharosReaderModal: React.FC<PharosReaderModalProps> = ({
         >
           {/* Metadata bar */}
           <div
-            className={`flex flex-wrap items-center gap-6 pb-6 text-xs ${
+            className={`flex flex-wrap items-center gap-6 pb-6 ph-rm-meta ${
               isLight ? 'text-ls-grey-dark' : 'text-slate-400'
             }`}
           >
@@ -94,11 +94,11 @@ export const PharosReaderModal: React.FC<PharosReaderModalProps> = ({
           </div>
 
           <div>
-            <h3 className={`text-lg font-bold font-display mb-2.5 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+            <h3 className={`ph-rm-h4 mb-2.5 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
               Executive Abstract
             </h3>
             <div
-              className={`text-sm sm:text-base leading-relaxed p-5 rounded-2xl ${
+              className={`ph-rm-body p-5 rounded-2xl ${
                 isLight
                   ? 'bg-cyan-50/90 text-slate-800 border border-cyan-200/80 shadow-sm'
                   : 'bg-cyan-950/50 text-slate-100 border border-cyan-500/30 shadow-md'
@@ -109,14 +109,14 @@ export const PharosReaderModal: React.FC<PharosReaderModalProps> = ({
           </div>
 
           <div className="p-6 sm:p-8 rounded-2xl longform-contrast-layer space-y-4">
-            <h3 className={`text-lg font-bold font-display ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+            <h3 className={`ph-rm-h4 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
               Research Analysis &amp; Findings
             </h3>
             <div className="space-y-4">
               {publication.content.map((paragraph, index) => (
                 <p
                   key={index}
-                  className={`text-sm sm:text-base leading-relaxed ${isLight ? 'text-slate-800' : 'text-slate-100'}`}
+                  className={`ph-rm-body ${isLight ? 'text-slate-800' : 'text-slate-100'}`}
                 >
                   {paragraph}
                 </p>
@@ -132,14 +132,14 @@ export const PharosReaderModal: React.FC<PharosReaderModalProps> = ({
             }`}
           >
             <div>
-              <h4 className={`text-sm font-bold ${isLight ? 'text-ls-navy' : 'text-white'}`}>
+              <h4 className={`ph-rm-h4 ${isLight ? 'text-ls-navy' : 'text-white'}`}>
                 Download Complete Whitepaper
               </h4>
-              <p className={`text-xs ${isLight ? 'text-ls-grey-dark' : 'text-slate-400'}`}>
+              <p className={`ph-rm-meta ${isLight ? 'text-ls-grey-dark' : 'text-slate-400'}`}>
                 Full PDF report export endpoint will be enabled in the OpenCode environment.
               </p>
               {downloadNotice && (
-                <p className="text-xs text-cyan-600 dark:text-cyan-400 mt-1 flex items-center gap-1">
+                <p className="ph-rm-meta text-cyan-600 dark:text-cyan-400 mt-1 flex items-center gap-1">
                   <Info className="w-3.5 h-3.5 shrink-0" />
                   {downloadNotice}
                 </p>
@@ -150,7 +150,7 @@ export const PharosReaderModal: React.FC<PharosReaderModalProps> = ({
                 setDownloadNotice('PDF report generation endpoint is scheduled for OpenCode integration.');
                 setTimeout(() => setDownloadNotice(null), 4000);
               }}
-              className="btn-milled btn-milled-primary px-6 py-3 rounded-full text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer"
+              className="btn-milled btn-milled-primary px-6 py-3 rounded-full ph-rm-btn transition-all flex items-center gap-2 shrink-0 cursor-pointer"
             >
               <Download className="w-4 h-4" /> PDF Report (OpenCode Integration)
             </button>
@@ -159,7 +159,7 @@ export const PharosReaderModal: React.FC<PharosReaderModalProps> = ({
 
         {/* Modal Footer */}
         <div
-          className={`px-8 py-4 flex items-center justify-between text-xs shrink-0 ${
+          className={`px-8 py-4 flex items-center justify-between ph-rm-meta shrink-0 ${
             isLight
               ? 'bg-ls-grey-light/80 text-ls-grey-dark'
               : 'bg-slate-950 text-slate-500'
@@ -174,7 +174,7 @@ export const PharosReaderModal: React.FC<PharosReaderModalProps> = ({
               setCopyStatus('Link copied');
               setTimeout(() => setCopyStatus(null), 2500);
             }}
-            className={`btn-milled btn-milled-secondary px-4 py-2 rounded-full flex items-center gap-1.5 cursor-pointer text-xs`}
+            className={`btn-milled btn-milled-secondary px-4 py-2 rounded-full flex items-center gap-1.5 cursor-pointer ph-rm-btn`}
           >
             <Share2 className="w-3.5 h-3.5" /> {copyStatus || 'Share Article'}
           </button>
