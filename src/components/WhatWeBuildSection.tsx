@@ -76,6 +76,7 @@ const CAPABILITIES: Pillar[] = [
 
 /**
  * Section 04 ? Our Capabilities: four capability pillars. AI Company Builder
+ * Section 04 · Our Capabilities: four capability pillars. AI Company Builder
  * leads as a full-width photographic panel; the remaining three follow as
  * typographic panels. Summaries only — detail lives on the linked pages.
  */
