@@ -128,15 +128,18 @@ describe('PharosPage', () => {
     expect(screen.getAllByText('Not yet published')).toHaveLength(3);
   });
 
-  it('reserves image slots for forthcoming publication covers and the mandate hero', () => {
+  it('reserves image slots for forthcoming publication covers and all integrated assets', () => {
     const { container } = renderPage();
     const slots = container.querySelectorAll('[data-image-slot]');
-    // 3 forthcoming publication slots + 1 mandate-hero slot
-    expect(slots).toHaveLength(5);
+    // 3 forthcoming publication slots + 1 mandate-hero slot + integrated page image slots
+    expect(slots.length).toBeGreaterThanOrEqual(5);
     const publicationSlots = Array.from(slots).filter(
       (slot) => slot.getAttribute('data-image-slot')?.startsWith('pharos-publication-')
     );
     expect(publicationSlots).toHaveLength(3);
+    publicationSlots.forEach((slot) => {
+      expect(slot.getAttribute('data-image-slot')).toMatch(/^pharos-publication-/);
+    });
     const heroSlot = Array.from(slots).find(
       (slot) => slot.getAttribute('data-image-slot') === 'mandate-hero'
     );

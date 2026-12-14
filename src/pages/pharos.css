@@ -370,7 +370,7 @@
   gap: 10px;
   padding: 15px 24px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -1600,7 +1600,7 @@
 
 .pharos-page .ph-filter {
   border: 1px solid var(--ph-rule);
-  border-radius: 999px;
+  border-radius: 0;
   background: transparent;
   color: var(--ph-muted);
   padding: 8px 14px;
