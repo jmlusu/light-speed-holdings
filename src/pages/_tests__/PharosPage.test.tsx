@@ -128,13 +128,19 @@ describe('PharosPage', () => {
     expect(screen.getAllByText('Not yet published')).toHaveLength(3);
   });
 
-  it('reserves an image slot for each forthcoming publication cover', () => {
+  it('reserves image slots for forthcoming publication covers and the mandate hero', () => {
     const { container } = renderPage();
     const slots = container.querySelectorAll('[data-image-slot]');
-    expect(slots).toHaveLength(3);
-    slots.forEach((slot) => {
-      expect(slot.getAttribute('data-image-slot')).toMatch(/^pharos-publication-/);
-    });
+    // 3 forthcoming publication slots + 1 mandate-hero slot
+    expect(slots).toHaveLength(5);
+    const publicationSlots = Array.from(slots).filter(
+      (slot) => slot.getAttribute('data-image-slot')?.startsWith('pharos-publication-')
+    );
+    expect(publicationSlots).toHaveLength(3);
+    const heroSlot = Array.from(slots).find(
+      (slot) => slot.getAttribute('data-image-slot') === 'mandate-hero'
+    );
+    expect(heroSlot).toBeInTheDocument();
   });
 
   it('renders all seven HAOMTGV dimensions and ten topics', () => {

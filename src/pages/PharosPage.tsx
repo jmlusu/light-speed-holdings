@@ -146,6 +146,18 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
             </p>
           </header>
 
+          <figure className="ph-mandate-image" data-image-slot="mandate-hero"
+            role="img"
+            aria-label="Pharos research mandate illustration">
+            <PharosImage
+              slot="mandate-hero"
+              ratio="16 / 9"
+              subject="Research for the Age of Intelligent Organizations"
+              tone={isLight ? 'light' : 'dark'}
+              label="Research mandate illustration"
+            />
+          </figure>
+
           <div className="ph-principles">
             <div className="ph-principle">
               <span className="ph-principle-number">1</span>
