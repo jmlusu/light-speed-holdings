@@ -131,9 +131,10 @@ describe('PharosPage', () => {
   it('reserves image slots for forthcoming publication covers and all integrated assets', () => {
     const { container } = renderPage();
     const slots = container.querySelectorAll('[data-image-slot]');
-    // 17 specified assets + existing pharos assets integrated into the page
-    // Total: 3 forthcoming publication slots + 12 additional integrated asset slots
-    // (2 research images + 4 four_ways images + 1 lead analysis + 1 research-to-delivery + 1 haomtgv architecture + 1 frameworks practice + 3 long-form research + 1 closing perspective + 4 publication slots)
+    // 15 slots = 3 forthcoming publication covers + 6 editorial sections that
+    // each render two [data-image-slot] elements (the figure wrapper and the
+    // inner PharosImage): mandate, lead analysis, research-to-delivery,
+    // HAOMTGV architecture, frameworks practice and closing perspective.
     expect(slots).toHaveLength(15);
     // Publication slots should still be present and match the expected pattern
     const publicationSlots = Array.from(slots).filter(
