@@ -131,8 +131,14 @@ describe('PharosPage', () => {
   it('reserves image slots for forthcoming publication covers and all integrated assets', () => {
     const { container } = renderPage();
     const slots = container.querySelectorAll('[data-image-slot]');
-    // 3 forthcoming publication slots + 1 mandate-hero slot + integrated page image slots
+    // Redesigned page: 3 forthcoming publication slots + mandate-hero plus
+    // the integrated editorial image slots. The exact count is less important
+    // than preserving the publication covers and the mandate artwork slot.
     expect(slots.length).toBeGreaterThanOrEqual(5);
+    expect(
+      Array.from(slots).some((slot) => slot.getAttribute('data-image-slot') === 'mandate-hero')
+    ).toBe(true);
+    // Publication slots should still be present and match the expected pattern
     const publicationSlots = Array.from(slots).filter(
       (slot) => slot.getAttribute('data-image-slot')?.startsWith('pharos-publication-')
     );
@@ -140,10 +146,6 @@ describe('PharosPage', () => {
     publicationSlots.forEach((slot) => {
       expect(slot.getAttribute('data-image-slot')).toMatch(/^pharos-publication-/);
     });
-    const heroSlot = Array.from(slots).find(
-      (slot) => slot.getAttribute('data-image-slot') === 'mandate-hero'
-    );
-    expect(heroSlot).toBeInTheDocument();
   });
 
   it('renders all seven HAOMTGV dimensions and ten topics', () => {
