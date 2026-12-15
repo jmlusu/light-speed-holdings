@@ -253,6 +253,31 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
               objectPosition="center"
               caption="Pharos · Research & thought leadership · Lilongwe, Malawi"
             />
+          <div className="ph-principles">
+            <div className="ph-principle">
+              <span className="ph-principle-number">1</span>
+              <h3>Explore</h3>
+              <p>
+                Examine emerging technologies, operating models and economic shifts,
+                separating signal from noise.
+              </p>
+            </div>
+            <div className="ph-principle">
+              <span className="ph-principle-number">2</span>
+              <h3>Interpret</h3>
+              <p>
+                Translate evidence and research into meaningful strategic perspectives
+                on what is happening and why it matters.
+              </p>
+            </div>
+            <div className="ph-principle">
+              <span className="ph-principle-number">3</span>
+              <h3>Anticipate</h3>
+              <p>
+                Identify opportunities, challenges and what comes next — then turn
+                that understanding into decisions.
+              </p>
+            </div>
           </div>
         </div>
       </section>

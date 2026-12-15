@@ -21,6 +21,7 @@ export const WhatWeDoHero: React.FC<WhatWeDoHeroProps> = ({ theme, onRequestBrie
           alt={WHATWEDO_IMAGES.hero.alt}
           loading="eager"
           fetchPriority="high"
+          {...{ fetchpriority: 'high' }}
           width={WHATWEDO_IMAGES.hero.width}
           height={WHATWEDO_IMAGES.hero.height}
         />

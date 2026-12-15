@@ -131,8 +131,12 @@ describe('PharosPage', () => {
   it('reserves image slots for forthcoming publication covers and all integrated assets', () => {
     const { container } = renderPage();
     const slots = container.querySelectorAll('[data-image-slot]');
-    // 3 forthcoming publication slots + 1 mandate-hero slot + integrated page image slots
-    expect(slots.length).toBeGreaterThanOrEqual(5);
+    // 15 slots = 3 forthcoming publication covers + 6 editorial sections that
+    // each render two [data-image-slot] elements (the figure wrapper and the
+    // inner PharosImage): mandate, lead analysis, research-to-delivery,
+    // HAOMTGV architecture, frameworks practice and closing perspective.
+    expect(slots).toHaveLength(15);
+    // Publication slots should still be present and match the expected pattern
     const publicationSlots = Array.from(slots).filter(
       (slot) => slot.getAttribute('data-image-slot')?.startsWith('pharos-publication-')
     );
@@ -140,10 +144,6 @@ describe('PharosPage', () => {
     publicationSlots.forEach((slot) => {
       expect(slot.getAttribute('data-image-slot')).toMatch(/^pharos-publication-/);
     });
-    const heroSlot = Array.from(slots).find(
-      (slot) => slot.getAttribute('data-image-slot') === 'mandate-hero'
-    );
-    expect(heroSlot).toBeInTheDocument();
   });
 
   it('renders all seven HAOMTGV dimensions and ten topics', () => {
