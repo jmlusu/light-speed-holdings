@@ -161,7 +161,7 @@ export interface PharosPublication {
   summary: string;
   format: string;
   status: 'Forthcoming';
-  /** Reserved cover ratio, kept until final artwork is commissioned. */
+  /** Cover ratio, matched to the supplied artwork. */
   ratio: string;
   /** Stable image-slot identifier consumed by PharosImage. */
   slot: string;
@@ -182,7 +182,7 @@ export const PHAROS_PUBLICATIONS: PharosPublication[] = [
       'A proposed annual assessment of how organizations are moving from AI-assisted tasks to agentic operating models — the roles, controls and measurements that change as agents take on defined work.',
     format: 'Report',
     status: 'Forthcoming',
-    ratio: '3 / 4',
+    ratio: '4 / 5',
     slot: 'pharos-publication-agentic-enterprise',
     subject:
       'A research report cover for an assessment of agentic operating models, with a restrained analytical art direction.',
@@ -195,7 +195,7 @@ export const PHAROS_PUBLICATIONS: PharosPublication[] = [
       'A proposed whitepaper on the strategy, organizational structure and execution disciplines required to operate as an AI-native enterprise rather than a traditional company adding AI tools.',
     format: 'Whitepaper',
     status: 'Forthcoming',
-    ratio: '3 / 4',
+    ratio: '4 / 5',
     slot: 'pharos-publication-ai-native-organizations',
     subject:
       'A whitepaper cover on AI-native organizational design, conveying strategy, structure and execution.',
@@ -208,7 +208,7 @@ export const PHAROS_PUBLICATIONS: PharosPublication[] = [
       "A proposed policy paper on the infrastructure, talent, governance and investment questions that will shape Africa's position in the emerging intelligence economy.",
     format: 'Policy paper',
     status: 'Forthcoming',
-    ratio: '3 / 4',
+    ratio: '4 / 5',
     slot: 'pharos-publication-africa-intelligence-economy',
     subject:
       'A policy paper cover on Africa and the intelligence economy, with an institutional and forward-looking art direction.',
