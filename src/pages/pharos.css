@@ -213,13 +213,6 @@
   grid-column: 9 / span 5;
 }
 
-/* Mandate section image placeholder */
-.pharos-page .ph-mandate-image {
-  grid-column: 1 / span 1;
-  aspect-ratio: 16 / 9;
-  /* PharosImage will inject inline style for aspect-ratio */
-}
-
 .pharos-page .ph-title {
   margin: 14px 0 0;
   max-width: 58rem;
@@ -1709,4 +1702,488 @@
 .pharos-page .ph-count,
 .pharos-page .ph-media-kicker {
   line-height: var(--ph-t-label-lh);
+}
+
+/* ==========================================================================
+   Integrated artwork compositions.
+   Appended after the base sheet: each component owns one block plus its own
+   responsive rules, ordered the same way as the page.
+   ========================================================================== */
+
+/* ---------- Shared media refinements ---------- */
+.pharos-page .ph-media-img {
+  transition: transform 0.7s ease;
+}
+
+.pharos-page .ph-media-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 30px 16px 12px;
+  background: linear-gradient(0deg, rgba(7, 10, 64, 0.86), rgba(7, 10, 64, 0));
+  color: rgba(255, 255, 255, 0.88);
+  font-size: var(--ph-t-label);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-label-ls);
+  line-height: var(--ph-t-label-lh);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ---------- 02 - Mandate split screen ---------- */
+.pharos-page .ph-mandate {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.pharos-page .ph-mandate-copy {
+  grid-column: 1 / span 6;
+}
+
+.pharos-page .ph-mandate-media {
+  grid-column: 7 / span 6;
+  border: 0;
+}
+
+.pharos-page .ph-principles {
+  display: grid;
+  gap: 18px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.pharos-page .ph-principle {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ph-rule);
+}
+
+.pharos-page .ph-principle-number {
+  grid-row: 1 / span 2;
+  color: var(--ph-kicker);
+  font-size: var(--ph-t-index);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: var(--ph-t-index-ls);
+  line-height: var(--ph-t-index-lh);
+}
+
+.pharos-page .ph-principle h3 {
+  margin: 0;
+  color: var(--ph-fg);
+  font-size: var(--ph-t-h4);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-h4-ls);
+  line-height: var(--ph-t-h4-lh);
+}
+
+.pharos-page .ph-principle p {
+  margin: 6px 0 0;
+  color: var(--ph-muted);
+  font-size: var(--ph-t-small);
+  line-height: var(--ph-t-small-lh);
+}
+
+/* ---------- 03 - Lead analysis feature ---------- */
+.pharos-page .ph-lead-feature {
+  position: relative;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.pharos-page .ph-lead-feature-media {
+  border: 0;
+}
+
+.pharos-page .ph-lead-feature-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(7, 10, 64, 0.94) 0%, rgba(7, 10, 64, 0.72) 38%, rgba(7, 10, 64, 0.18) 72%, rgba(7, 10, 64, 0) 100%),
+    linear-gradient(0deg, rgba(7, 10, 64, 0.72) 0%, rgba(7, 10, 64, 0) 52%);
+  pointer-events: none;
+}
+
+.pharos-page .ph-lead-feature-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  max-width: min(100%, 760px);
+  padding: clamp(24px, 4vw, 56px);
+}
+
+.pharos-page .ph-lead-feature-copy .ph-title {
+  color: var(--ph-white);
+}
+
+.pharos-page .ph-lead-feature-copy .ph-head-lead {
+  margin-top: 18px;
+  max-width: 46ch;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------- 04 - Four ways editorial layout ---------- */
+.pharos-page .ph-ways {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ph-rule);
+}
+
+.pharos-page .ph-way {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  padding-block: clamp(26px, 4vw, 44px);
+  border-bottom: 1px solid var(--ph-rule);
+}
+
+.pharos-page .ph-way:nth-child(even) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.pharos-page .ph-way:nth-child(even) .ph-way-media {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.pharos-page .ph-way:nth-child(even) .ph-way-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.pharos-page .ph-way-media {
+  border: 0;
+}
+
+.pharos-page .ph-way:hover .ph-media-img {
+  transform: scale(1.035);
+}
+
+.pharos-page .ph-way-copy .ph-library-title {
+  margin-top: 10px;
+}
+
+/* ---------- 05 - Research informs delivery ---------- */
+.pharos-page .ph-practice {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.pharos-page .ph-practice-media {
+  grid-column: 1 / span 7;
+  border: 0;
+}
+
+.pharos-page .ph-practice-connections {
+  grid-column: 8 / span 5;
+}
+
+.pharos-page .ph-connection {
+  padding: 20px 0;
+  border-top: 1px solid var(--ph-rule);
+}
+
+.pharos-page .ph-connection:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pharos-page .ph-connection h3 {
+  margin: 0;
+  color: var(--ph-fg);
+  font-size: var(--ph-t-h4);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-h4-ls);
+  line-height: var(--ph-t-h4-lh);
+}
+
+.pharos-page .ph-connection p {
+  margin: 8px 0 0;
+  color: var(--ph-muted);
+  font-size: var(--ph-t-small);
+  line-height: var(--ph-t-small-lh);
+}
+
+/* ---------- 06 - HAOMTGV support visual and diagram ---------- */
+.pharos-page .ph-haomtgv-architecture-support {
+  margin-top: clamp(26px, 4vw, 40px);
+}
+
+.pharos-page .ph-haomtgv-art-col {
+  grid-column: 8 / span 5;
+}
+
+.pharos-page .ph-haomtgv-art--diagram {
+  grid-column: auto;
+  padding: clamp(14px, 2vw, 24px);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.pharos-page .ph-haomtgv-art--diagram img {
+  object-fit: contain;
+}
+
+.pharos-page .ph-haomtgv-art--diagram:hover img {
+  transform: none;
+}
+
+.pharos-page .ph-haomtgv-art-label {
+  margin: 14px 0 0;
+  color: var(--ph-muted);
+  font-size: var(--ph-t-label);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-label-ls);
+  line-height: var(--ph-t-label-lh);
+  text-transform: uppercase;
+}
+
+/* ---------- 07 - Frameworks introduction ---------- */
+.pharos-page .ph-frameworks-intro {
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.pharos-page .ph-frameworks-intro-media {
+  border: 0;
+}
+
+.pharos-page .ph-frameworks-intro-copy {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: min(100%, 760px);
+  margin-top: calc(-1 * clamp(40px, 8vw, 110px));
+  margin-left: clamp(0px, 3vw, 48px);
+  padding: clamp(16px, 3vw, 28px) clamp(18px, 4vw, 44px) 0 0;
+  background: var(--ph-bg);
+}
+
+/* ---------- 08 - Long-form previews ---------- */
+.pharos-page .ph-publication-cover .ph-media {
+  border: 1px solid var(--ph-rule);
+}
+
+.pharos-page .ph-publication {
+  transition: transform 0.3s ease;
+}
+
+.pharos-page .ph-publication:hover {
+  transform: translateY(-4px);
+}
+
+.pharos-page .ph-publication:hover .ph-media-img {
+  transform: scale(1.04);
+}
+
+/* ---------- 09 - Publication cover features ---------- */
+.pharos-page .ph-cover-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  margin: 0 0 clamp(36px, 5vw, 56px);
+  padding: 0;
+  list-style: none;
+}
+
+.pharos-page .ph-cover-grid > li {
+  min-width: 0;
+}
+
+.pharos-page .ph-cover-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pharos-page .ph-cover-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid var(--ph-rule);
+  background: var(--ph-bg-alt);
+}
+
+.pharos-page .ph-cover-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s ease;
+}
+
+.pharos-page .ph-cover-card:hover .ph-cover-media img {
+  transform: scale(1.04);
+}
+
+.pharos-page .ph-cover-card .ph-article-meta {
+  display: block;
+  margin-top: 16px;
+}
+
+.pharos-page .ph-cover-title {
+  display: block;
+  margin-top: 8px;
+  color: var(--ph-fg);
+  font-size: var(--ph-t-h4);
+  font-weight: 700;
+  letter-spacing: var(--ph-t-h4-ls);
+  line-height: var(--ph-t-h4-lh);
+  transition: color 0.25s ease;
+}
+
+.pharos-page .ph-cover-card:hover .ph-cover-title {
+  color: var(--ph-kicker);
+}
+
+.pharos-page .ph-cover-dek {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: 8px;
+  color: var(--ph-muted);
+  font-size: var(--ph-t-small);
+  line-height: var(--ph-t-small-lh);
+}
+
+.pharos-page .ph-cover-arrow {
+  width: 16px;
+  height: 16px;
+  margin-top: 12px;
+  color: var(--ph-kicker);
+  transition: transform 0.25s ease;
+}
+
+.pharos-page .ph-cover-card:hover .ph-cover-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- 11 - Perspective feature ---------- */
+.pharos-page .ph-perspective-feature {
+  position: relative;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.pharos-page .ph-perspective-media {
+  border: 0;
+}
+
+.pharos-page .ph-perspective-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(0deg, rgba(7, 10, 64, 0.94) 0%, rgba(7, 10, 64, 0.55) 45%, rgba(7, 10, 64, 0.06) 82%);
+  pointer-events: none;
+}
+
+.pharos-page .ph-perspective-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(24px, 4vw, 56px);
+}
+
+.pharos-page .ph-perspective-copy .ph-title {
+  color: var(--ph-white);
+}
+
+.pharos-page .ph-perspective-copy .ph-head-lead {
+  margin-top: 16px;
+  max-width: 52ch;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.pharos-page .ph-perspective-cta {
+  align-self: flex-start;
+  margin-top: 24px;
+}
+
+/* ---------- Responsive: tablet ---------- */
+@media (max-width: 960px) {
+  .pharos-page .ph-mandate-copy,
+  .pharos-page .ph-mandate-media,
+  .pharos-page .ph-practice-media,
+  .pharos-page .ph-practice-connections,
+  .pharos-page .ph-haomtgv-art-col {
+    grid-column: 1 / -1;
+  }
+
+  .pharos-page .ph-cover-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Responsive: small tablet / large phone ---------- */
+@media (max-width: 720px) {
+  .pharos-page .ph-way,
+  .pharos-page .ph-way:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pharos-page .ph-way:nth-child(even) .ph-way-media,
+  .pharos-page .ph-way:nth-child(even) .ph-way-copy {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .pharos-page .ph-lead-feature-copy,
+  .pharos-page .ph-perspective-copy {
+    position: static;
+    max-width: none;
+    padding: 24px 0 0;
+  }
+
+  .pharos-page .ph-lead-feature-scrim,
+  .pharos-page .ph-perspective-scrim {
+    display: none;
+  }
+
+  .pharos-page .ph-lead-feature-copy .ph-title,
+  .pharos-page .ph-perspective-copy .ph-title {
+    color: var(--ph-fg);
+  }
+
+  .pharos-page .ph-lead-feature-copy .ph-head-lead,
+  .pharos-page .ph-perspective-copy .ph-head-lead {
+    color: var(--ph-muted);
+  }
+
+  .pharos-page .ph-frameworks-intro-copy {
+    max-width: none;
+    margin: 0;
+    padding: 24px 0 0;
+    background: transparent;
+  }
+}
+
+/* ---------- Responsive: phone ---------- */
+@media (max-width: 560px) {
+  .pharos-page .ph-media-caption {
+    padding: 22px 12px 10px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .pharos-page .ph-cover-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
 }

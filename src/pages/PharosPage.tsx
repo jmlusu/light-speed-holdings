@@ -56,6 +56,48 @@ const HERO_INDEX = [
 ] as const;
 
 /**
+ * Editorial artwork, kept in the same order as the content lists they serve.
+ * Alt text describes each image's role; the surrounding headings carry the
+ * subject matter.
+ */
+const FOUR_WAYS_ART = [
+  {
+    src: pharosFourWays01,
+    alt: 'Editorial artwork for Pharos articles and perspectives',
+  },
+  {
+    src: pharosFourWays02,
+    alt: 'Editorial artwork for Pharos research and whitepapers',
+  },
+  {
+    src: pharosFourWays03,
+    alt: 'Editorial artwork for Pharos frameworks and methodologies',
+  },
+  {
+    src: pharosFourWays04,
+    alt: 'Editorial artwork for Pharos intelligence briefings',
+  },
+] as const;
+
+const LONGFORM_ART = [
+  pharosLongformResearch01,
+  pharosLongformResearch02,
+  pharosLongformResearch03,
+] as const;
+
+/**
+ * Cover imagery for the published analysis index. Only the four most recent
+ * publications receive artwork, and always the same ones, so filtering the
+ * index never re-shuffles an image onto a different article.
+ */
+const PUBLICATION_ART = [
+  pharosPublication01,
+  pharosPublication02,
+  pharosPublication03,
+  pharosPublication04,
+] as const;
+
+/**
  * Pharos — the research and thought-leadership practice of LightSpeed Holdings.
  *
  * Pharos is LightSpeed's in-house thought-leadership team. We turn engineering
@@ -90,6 +132,16 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
           (article) =>
             article.topic === selectedCategory || article.category === selectedCategory,
         );
+
+  /*
+   * The four supplied publication covers belong to the four most recent
+   * analyses. They are only featured in the unfiltered index; filtering falls
+   * back to the plain list so a cover is never shown against an unrelated
+   * article. Featured entries are removed from the list below, never repeated.
+   */
+  const coverArticles =
+    selectedCategory === 'All' ? filteredArticles.slice(0, PUBLICATION_ART.length) : [];
+  const listedArticles = filteredArticles.slice(coverArticles.length);
 
   return (
     <div className="pharos-page" data-theme={theme}>
@@ -150,68 +202,57 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
       {/* ── 02 · Pharos introduction and mandate ───────────────────────────── */}
       <section className="ph-band ph-band--alt" aria-labelledby="pharos-mandate-title">
         <div className="ph-wrap">
-          <header className="ph-head ph-head--split">
-            <div>
+          <div className="ph-mandate">
+            <div className="ph-mandate-copy">
               <p className="ph-kicker">Research for the Age of Intelligent Organizations</p>
               <h2 id="pharos-mandate-title" className="ph-title">
                 Research for the Age of Intelligent Organizations
               </h2>
-            </div>
-            <figure className="ph-mandate-image"
-              data-image-slot="research-intelligent-orgs"
-              role="img"
-              aria-label="Pharos research for intelligent organizations">
-              <PharosImage
-                slot="research-intelligent-orgs"
-                ratio="16 / 9"
-                subject="Research for the Age of Intelligent Organizations"
-                tone={isLight ? 'light' : 'dark'}
-                label="Research mandate illustration"
-              />
-            </figure>
-            <p className="ph-head-lead">
-              Pharos examines the strategic, operational, economic and governance
-              implications of agentic AI for organizations, economies and institutions.
-            </p>
-          </header>
+              <p className="ph-head-lead">
+                Pharos examines the strategic, operational, economic and governance
+                implications of agentic AI for organizations, economies and institutions.
+              </p>
 
-          <figure className="ph-mandate-image" data-image-slot="mandate-hero"
-            role="img"
-            aria-label="Pharos research mandate illustration">
+              <div className="ph-principles">
+                <div className="ph-principle">
+                  <span className="ph-principle-number">1</span>
+                  <h3>Explore</h3>
+                  <p>
+                    Examine emerging technologies, operating models and economic shifts,
+                    separating signal from noise.
+                  </p>
+                </div>
+                <div className="ph-principle">
+                  <span className="ph-principle-number">2</span>
+                  <h3>Interpret</h3>
+                  <p>
+                    Translate evidence and research into meaningful strategic perspectives
+                    on what is happening and why it matters.
+                  </p>
+                </div>
+                <div className="ph-principle">
+                  <span className="ph-principle-number">3</span>
+                  <h3>Anticipate</h3>
+                  <p>
+                    Identify opportunities, challenges and what comes next — then turn
+                    that understanding into decisions.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <PharosImage
+              className="ph-mandate-media"
               slot="mandate-hero"
               ratio="16 / 9"
               subject="Research for the Age of Intelligent Organizations"
               tone={isLight ? 'light' : 'dark'}
               label="Research mandate illustration"
+              src={pharosResearchIntelligentOrganisations}
+              alt="Editorial artwork for Pharos research on intelligent organizations"
+              objectPosition="center"
+              caption="Pharos · Research & thought leadership · Lilongwe, Malawi"
             />
-          </figure>
-
-          <div className="ph-principles">
-            <div className="ph-principle">
-              <span className="ph-principle-number">1</span>
-              <h3>Explore</h3>
-              <p>
-                Examine emerging technologies, operating models and economic shifts,
-                separating signal from noise.
-              </p>
-            </div>
-            <div className="ph-principle">
-              <span className="ph-principle-number">2</span>
-              <h3>Interpret</h3>
-              <p>
-                Translate evidence and research into meaningful strategic perspectives
-                on what is happening and why it matters.
-              </p>
-            </div>
-            <div className="ph-principle">
-              <span className="ph-principle-number">3</span>
-              <h3>Anticipate</h3>
-              <p>
-                Identify opportunities, challenges and what comes next — then turn
-                that understanding into decisions.
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -219,31 +260,30 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
       {/* ── 03 · Featured research ────────────────────────────────────── */}
       <section id="featured-research" className="ph-band ph-band--theme ph-featured" aria-labelledby="pharos-featured-title">
         <div className="ph-wrap">
-          <header className="ph-head ph-head--split">
-            <div>
-              <p className="ph-kicker">Featured research</p>
-              <h2 id="pharos-featured-title" className="ph-title">
-                The lead analysis
-              </h2>
-            </div>
-            <p className="ph-head-lead">
-              A closer look at the shift from AI-assisted work to agentic operating
-              models — and what it asks of the people accountable for them.
-            </p>
-          </header>
-
-          <figure className="ph-lead-image"
-            data-image-slot="lead-analysis-agentic-ai"
-            role="img"
-            aria-label="Pharos lead analysis of agentic AI">
+          <div className="ph-lead-feature">
             <PharosImage
+              className="ph-lead-feature-media"
               slot="lead-analysis-agentic-ai"
-              ratio="4 / 3"
+              ratio="16 / 9"
               subject="Lead analysis of agentic AI and intelligent organizations"
               tone={isLight ? 'light' : 'dark'}
               label="Lead analysis feature image"
+              src={pharosLeadAnalysisAgenticAi}
+              alt="Editorial artwork for the Pharos lead analysis on agentic AI"
+              objectPosition="center"
             />
-          </figure>
+            <div className="ph-lead-feature-scrim" aria-hidden="true" />
+            <div className="ph-lead-feature-copy">
+              <p className="ph-kicker ph-kicker--on-dark">Featured research</p>
+              <h2 id="pharos-featured-title" className="ph-title">
+                The lead analysis
+              </h2>
+              <p className="ph-head-lead">
+                A closer look at the shift from AI-assisted work to agentic operating
+                models — and what it asks of the people accountable for them.
+              </p>
+            </div>
+          </div>
 
           <article className="ph-featured-grid">
             <div className="ph-featured-media">
@@ -293,22 +333,35 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
             </p>
           </header>
 
-          <div className="ph-library-grid">
-            {PHAROS_LIBRARY.map((category) => (
-              <article className="ph-library-card" key={category.id}>
-                <div className="ph-library-top">
-                  <span className="ph-index">{category.index}</span>
-                  <span className="ph-library-formats">{category.formats.join(' · ')}</span>
+          <ol className="ph-ways">
+            {PHAROS_LIBRARY.map((category, position) => (
+              <li className="ph-way" key={category.id}>
+                <PharosImage
+                  className="ph-way-media"
+                  slot={`four-ways-${position + 1}`}
+                  ratio="5 / 4"
+                  subject={`Editorial artwork for ${category.title}`}
+                  tone={isLight ? 'light' : 'dark'}
+                  label={`${category.title} artwork`}
+                  src={FOUR_WAYS_ART[position].src}
+                  alt={FOUR_WAYS_ART[position].alt}
+                  objectPosition="center"
+                />
+                <div className="ph-way-copy">
+                  <div className="ph-library-top">
+                    <span className="ph-index">{category.index}</span>
+                    <span className="ph-library-formats">{category.formats.join(' · ')}</span>
+                  </div>
+                  <h3 className="ph-library-title">{category.title}</h3>
+                  <p className="ph-library-body">{category.description}</p>
+                  <Link className="ph-link ph-link--small" to={category.href}>
+                    <span>{category.cta}</span>
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
                 </div>
-                <h3 className="ph-library-title">{category.title}</h3>
-                <p className="ph-library-body">{category.description}</p>
-                <Link className="ph-link ph-link--small" to={category.href}>
-                  <span>{category.cta}</span>
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -332,43 +385,44 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
             </p>
           </header>
 
-          <figure className="ph-research-to-delivery"
-            data-image-slot="research-to-delivery"
-            role="img"
-            aria-label="Pharos research informing LightSpeed delivery">
+          <div className="ph-practice">
             <PharosImage
+              className="ph-practice-media"
               slot="research-to-delivery"
               ratio="16 / 9"
               subject="Pharos research informing LightSpeed delivery"
               tone={isLight ? 'light' : 'dark'}
               label="Research-to-practice illustration"
+              src={pharosResearchToDelivery}
+              alt="Editorial artwork connecting Pharos research to LightSpeed delivery"
+              objectPosition="center"
             />
-          </figure>
 
-          <div className="ph-practice-connections">
-            <div className="ph-connection">
-              <h3>Strategy & Architecture</h3>
-              <p>
-                Research on African AI economics, model sovereignty, and resource-constrained
-                deployment informs our Data Architecture and Infrastructure capability,
-                ensuring solutions are built for local realities from day one.
-              </p>
-            </div>
-            <div className="ph-connection">
-              <h3>Governance & Assurance</h3>
-              <p>
-                Policy research on SADC frameworks and the five-tier approval matrix
-                directly shapes our AI Governance and Assurance delivery, providing
-                clients with a proven, transparent governance model.
-              </p>
-            </div>
-            <div className="ph-connection">
-              <h3>Venture Building</h3>
-              <p>
-                Field observations from agentic workflow deployments feed into Pharos'
-                venture creation methodology, ensuring that company-building practice
-                is grounded in operational reality rather than theoretical speculation.
-              </p>
+            <div className="ph-practice-connections">
+              <div className="ph-connection">
+                <h3>Strategy & Architecture</h3>
+                <p>
+                  Research on African AI economics, model sovereignty, and resource-constrained
+                  deployment informs our Data Architecture and Infrastructure capability,
+                  ensuring solutions are built for local realities from day one.
+                </p>
+              </div>
+              <div className="ph-connection">
+                <h3>Governance & Assurance</h3>
+                <p>
+                  Policy research on SADC frameworks and the five-tier approval matrix
+                  directly shapes our AI Governance and Assurance delivery, providing
+                  clients with a proven, transparent governance model.
+                </p>
+              </div>
+              <div className="ph-connection">
+                <h3>Venture Building</h3>
+                <p>
+                  Field observations from agentic workflow deployments feed into Pharos'
+                  venture creation methodology, ensuring that company-building practice
+                  is grounded in operational reality rather than theoretical speculation.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -392,18 +446,17 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
                 It is the structure we use to design and govern agentic operations,
                 and the reference point for every framework Pharos publishes.
               </p>
-              <figure className="ph-haomtgv-architecture-support"
-                data-image-slot="haomtgv-architecture"
-                role="img"
-                aria-label="HAOMTGV architectural illustration">
-                <PharosImage
-                  slot="haomtgv-architecture"
-                  ratio="4 / 3"
-                  subject="HAOMTGV seven-dimensional architecture"
-                  tone={isLight ? 'light' : 'dark'}
-                  label="HAOMTGV framework architecture illustration"
-                />
-              </figure>
+              <PharosImage
+                className="ph-haomtgv-architecture-support"
+                slot="haomtgv-architecture"
+                ratio="16 / 9"
+                subject="HAOMTGV seven-dimensional architecture"
+                tone={isLight ? 'light' : 'dark'}
+                label="HAOMTGV framework architecture illustration"
+                src={pharosHaomtgvArchitecture}
+                alt="Supporting architectural artwork for the HAOMTGV operating framework"
+                objectPosition="center"
+              />
               <div className="ph-haomtgv-foot">
                 <Link className="ph-link ph-link--on-dark" to="/haomtgv">
                   <span>Explore HAOMTGV</span>
@@ -413,12 +466,19 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
               </div>
             </div>
 
-<img
-              src={frameworkPillars}
-              alt="Seven pillars representing the HAOMTGV operating dimensions"
-              loading="lazy"
-              decoding="async"
-            />
+            <div className="ph-haomtgv-art-col">
+              <figure className="ph-haomtgv-art ph-haomtgv-art--diagram">
+                <img
+                  src={frameworkPillars}
+                  alt="Seven pillars representing the HAOMTGV operating dimensions"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <p className="ph-haomtgv-art-label">
+                The seven HAOMTGV dimensions · Human authority through measured value
+              </p>
+            </div>
           </div>
 
           <ol className="ph-dimensions">
@@ -437,31 +497,30 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
       {/* ── 05 · Original frameworks ─────────────────────────────────── */}
       <section id="frameworks" className="ph-band ph-band--theme" aria-labelledby="pharos-frameworks-title">
         <div className="ph-wrap">
-          <header className="ph-head ph-head--split">
-            <div>
+          <div className="ph-frameworks-intro">
+            <PharosImage
+              className="ph-frameworks-intro-media"
+              slot="frameworks-practice"
+              ratio="16 / 9"
+              subject="Frameworks built from practice"
+              tone={isLight ? 'light' : 'dark'}
+              label="Frameworks practice introduction image"
+              src={pharosFrameworksPractice}
+              alt="Editorial artwork for Pharos frameworks built from practice"
+              objectPosition="center"
+            />
+            <div className="ph-frameworks-intro-copy">
               <p className="ph-kicker">Original frameworks</p>
               <h2 id="pharos-frameworks-title" className="ph-title">
                 Frameworks built from practice
               </h2>
-              <figure className="ph-frameworks-intro-image"
-                data-image-slot="frameworks-practice"
-                role="img"
-                aria-label="Frameworks built from practice illustration">
-                <PharosImage
-                  slot="frameworks-practice"
-                  ratio="16 / 9"
-                  subject="Frameworks built from practice"
-                  tone={isLight ? 'light' : 'dark'}
-                  label="Frameworks practice introduction image"
-                />
-              </figure>
+              <p className="ph-head-lead">
+                LightSpeed&rsquo;s frameworks translate operating experience into structures
+                other organizations can apply. Published work is linked; forthcoming work
+                is labelled.
+              </p>
             </div>
-            <p className="ph-head-lead">
-              LightSpeed&rsquo;s frameworks translate operating experience into structures
-              other organizations can apply. Published work is linked; forthcoming work
-              is labelled.
-            </p>
-          </header>
+          </div>
 
           <ol className="ph-framework-list">
             {PHAROS_FRAMEWORKS.map((framework, position) => (
@@ -518,8 +577,8 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
             </div>
             <p className="ph-head-lead">
               Two whitepapers are published and readable in full on this page. Three
-              further publications are in development; their covers are placeholders
-              and nothing is available to download until publication.
+              further publications are in development; their cover artwork previews
+              forthcoming research and nothing is available to download until publication.
             </p>
           </header>
 
@@ -562,7 +621,7 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
 
           <h3 className="ph-subhead">In preparation</h3>
           <div className="ph-publications">
-            {PHAROS_PUBLICATIONS.map((publication) => (
+            {PHAROS_PUBLICATIONS.map((publication, position) => (
               <article className="ph-publication" key={publication.id}>
                 <div className="ph-publication-cover">
                   <PharosImage
@@ -571,6 +630,9 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
                     subject={publication.subject}
                     tone={isLight ? 'light' : 'dark'}
                     label="Forthcoming cover"
+                    src={LONGFORM_ART[position]}
+                    alt={`Cover artwork for the forthcoming Pharos publication: ${publication.title}`}
+                    objectPosition="center"
                   />
                   <span className="ph-status ph-status--forthcoming ph-status--cover">
                     {publication.status}
@@ -637,32 +699,67 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
               </button>
             </div>
           ) : (
-            <ol className="ph-article-index">
-              {filteredArticles.map((article, position) => (
-                <li key={article.slug}>
-                  <Link className="ph-article-row" to={`/insights/${article.slug}`}>
-                    <span className="ph-index">{String(position + 1).padStart(2, '0')}</span>
+            <>
+              {coverArticles.length > 0 && (
+                <ol className="ph-cover-grid">
+                  {coverArticles.map((article, position) => (
+                    <li key={article.slug}>
+                      <Link className="ph-cover-card" to={`/insights/${article.slug}`}>
+                        <span className="ph-cover-media">
+                          <img
+                            src={PUBLICATION_ART[position]}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </span>
+                        <span className="ph-article-meta">
+                          {article.category}
+                          <span aria-hidden="true"> · </span>
+                          {formatInsightDate(article.publishedAt)}
+                          <span aria-hidden="true"> · </span>
+                          {article.readMins} MIN
+                          {position === 0 && (
+                            <span className="ph-tag ph-tag--inline">Lead essay</span>
+                          )}
+                        </span>
+                        <span className="ph-cover-title">{article.title}</span>
+                        <span className="ph-cover-dek">{article.dek}</span>
+                        <ArrowUpRight className="ph-cover-arrow" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              )}
 
-                    <span className="ph-article-main">
-                      <span className="ph-article-meta">
-                        {article.category}
-                        <span aria-hidden="true"> · </span>
-                        {formatInsightDate(article.publishedAt)}
-                        <span aria-hidden="true"> · </span>
-                        {article.readMins} MIN
-                        {position === 0 && selectedCategory === 'All' && (
-                          <span className="ph-tag ph-tag--inline">Lead essay</span>
-                        )}
-                      </span>
-                      <span className="ph-article-title">{article.title}</span>
-                    </span>
+              {listedArticles.length > 0 && (
+                <ol className="ph-article-index">
+                  {listedArticles.map((article, position) => (
+                    <li key={article.slug}>
+                      <Link className="ph-article-row" to={`/insights/${article.slug}`}>
+                        <span className="ph-index">
+                          {String(position + coverArticles.length + 1).padStart(2, '0')}
+                        </span>
 
-                    <span className="ph-article-excerpt">{article.dek}</span>
-                    <ArrowUpRight className="ph-article-arrow" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ol>
+                        <span className="ph-article-main">
+                          <span className="ph-article-meta">
+                            {article.category}
+                            <span aria-hidden="true"> · </span>
+                            {formatInsightDate(article.publishedAt)}
+                            <span aria-hidden="true"> · </span>
+                            {article.readMins} MIN
+                          </span>
+                          <span className="ph-article-title">{article.title}</span>
+                        </span>
+
+                        <span className="ph-article-excerpt">{article.dek}</span>
+                        <ArrowUpRight className="ph-article-arrow" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </>
           )}
 
           <div className="ph-section-foot">
@@ -706,31 +803,34 @@ export const PharosPage: React.FC<PharosPageProps> = ({ theme, onRequestBriefing
       {/* ── 09 · The Pharos perspective ──────────────────────────────── */}
       <section id="perspective" className="ph-band ph-band--navy ph-perspective" aria-labelledby="pharos-perspective-title">
         <div className="ph-wrap">
-          <header className="ph-head ph-head--split ph-head--on-dark">
-            <div>
-              <p className="ph-kicker ph-kicker--on-dark">Point of view</p>
-              <h2 id="pharos-perspective-title" className="ph-title">
-                The Pharos perspective
-              </h2>
-            </div>
-            <p className="ph-head-lead">
-              Three disciplines shape everything we publish — and every decision we
-              hope to inform.
-            </p>
-          </header>
-
-          <figure className="ph-perspective-hero"
-            data-image-slot="pharos-closing-perspective"
-            role="img"
-            aria-label="Pharos closing perspective">
+          <div className="ph-perspective-feature">
             <PharosImage
+              className="ph-perspective-media"
               slot="pharos-closing-perspective"
               ratio="16 / 9"
               subject="Pharos closing perspective"
               tone={isLight ? 'light' : 'dark'}
               label="Closing perspective illustration"
+              src={pharosClosingPerspective}
+              alt="Editorial artwork for the Pharos perspective on intelligence, perspective and foresight"
+              objectPosition="center"
             />
-          </figure>
+            <div className="ph-perspective-scrim" aria-hidden="true" />
+            <div className="ph-perspective-copy">
+              <p className="ph-kicker ph-kicker--on-dark">Point of view</p>
+              <h2 id="pharos-perspective-title" className="ph-title">
+                The Pharos perspective
+              </h2>
+              <p className="ph-head-lead">
+                Three disciplines shape everything we publish — and every decision we
+                hope to inform.
+              </p>
+              <a className="ph-btn ph-btn--ghost ph-perspective-cta" href="#latest">
+                <span>Read the research</span>
+                <ArrowRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
 
           <ol className="ph-perspective-grid">
             {PHAROS_PERSPECTIVE_PILLARS.map((pillar) => (

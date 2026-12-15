@@ -20,6 +20,10 @@ interface PharosImageProps {
   label?: string;
   className?: string;
   loading?: 'lazy' | 'eager';
+  /** CSS `object-position` used to protect the focal point while cropping. */
+  objectPosition?: string;
+  /** Optional editorial caption rendered over the image's lower edge. */
+  caption?: React.ReactNode;
 }
 
 /**
@@ -40,6 +44,8 @@ export const PharosImage: React.FC<PharosImageProps> = ({
   label,
   className = '',
   loading = 'lazy',
+  objectPosition,
+  caption,
 }) => {
   const readableRatio = ratio.replace(/\s*\/\s*/, ':');
 
@@ -56,6 +62,7 @@ export const PharosImage: React.FC<PharosImageProps> = ({
           alt={alt ?? ''}
           loading={loading}
           decoding="async"
+          style={objectPosition ? { objectPosition } : undefined}
         />
       ) : (
         <div
@@ -73,6 +80,7 @@ export const PharosImage: React.FC<PharosImageProps> = ({
           </div>
         </div>
       )}
+      {caption ? <figcaption className="ph-media-caption">{caption}</figcaption> : null}
     </figure>
   );
 };
