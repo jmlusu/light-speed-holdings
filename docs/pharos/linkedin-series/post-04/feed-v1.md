@@ -1,23 +1,46 @@
 # Feed v1: Post 4 - What the H-A-O-M-T-G-V Framework Actually Means
 
-Derived 2026-10-02 from `draft-v1.md` (CEO-approved). Verbatim extracts only - no new claims.
+Derived 2026-10-02 from `draft-v1.md`; updated to match the published LinkedIn text (provided by user).
+**Status:** Published on LinkedIn (feed-v1), as confirmed by user.
 
 ---
 
-Every organization claims to "do AI." Most are still traditional organizations with a new expense line. LightSpeed Holdings™ operates a live AI-native enterprise: 90 agents, 20 departments, 5-tier HITL governance, proven in production since 2025. This post is the framework that holds it together: not seven separate ideas, but one interconnected system.
+# What the H-A-O-M-T-G-V Framework Actually Means
 
-Human purpose is the constitutional layer. Strategy, ethics, leadership, relationships, and final accountability stay with named humans. Agents are delegates, never principals. In our architecture, that principle is a mechanism: a five-tier approval matrix (ADR-017) that moves every agentic decision through autonomous → HITL-approved → reviewed → snoozed → cleared. Speed without accountability is not a capability; it is an incident waiting for a date.
+*LightSpeed Holdings™ | AI-Native Enterprise Series*
 
-The structural spine is deliberately boring: a task queue. Every piece of work enters the queue as a task record with an owner. If a task fails repeatedly, it does not vanish and it does not retry forever: it lands in a dead-letter path where it can be inspected and re-enqueued. Boring, and load-bearing. The queue is what makes "90 agents" an organization instead of a pile of concurrent processes.
+Every organisation claims to be doing AI. Yet many remain traditional organisations with a new expense line. LightSpeed Holdings™ operates a live AI-native enterprise comprising 90 agents across 20 departments, supported by five-tier human-in-the-loop (HITL) governance and operating in production since 2025.
 
-Tools stay sandboxed: read, edit, grep, list, bash, webfetch, task. No tool, no action. A tool not on the list cannot be talked into existence, cannot be granted by prompt injection, cannot be smuggled through a session variable. We know the failure mode first-hand, because the registry is a correction. You cannot govern a population you cannot enumerate, and you cannot enumerate a population that was never declared.
+This post explains the framework that holds it together. H-A-O-M-T-G-V is not a collection of seven independent ideas. It is one interconnected operating system.
 
-Humans authorize. Agents act. Orchestration orders. Memory persists. Tools stay sandboxed. Governance gates. Value verified — demonstrated, not merely promised. The sequence is the design discipline. Install authorization and scope before you install throughput. Governance is not a parallel paperwork track. It is a state the workflow passes through.
+**Human purpose** is the constitutional layer. Strategy, ethics, leadership, relationships and ultimate accountability remain with named humans. Agents are delegates, never principals.
 
-Nothing in this structure requires our headcount or our cloud spend. One registry before any agents: define 8–12 agents with named owners, scopes, and approval tiers first. Sovereign data defaults (DPA 2017/2024, GDPR-grade handling), offline-capable operation, and visible variable cost still apply: a 90-day pilot validates the full framework on one department before it touches the institution.
+In our architecture, this principle is operationalised through a five-tier approval matrix (ADR-017), which governs agentic decisions across five states: autonomous → HITL-approved → reviewed → snoozed → cleared.
 
-Follow along if you are designing, governing, or procuring AI systems in Malawi and SADC. We publish the architecture, the metrics, and the failure paths, not just the outcomes.
+Speed without accountability is not a capability; it is an incident waiting to happen.
 
-Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+**Orchestration** rests on a deliberately straightforward structural foundation: a task queue. Every piece of work enters the queue as a task record with an assigned owner. When a task repeatedly fails, it neither disappears nor retries indefinitely. Instead, it enters a dead-letter pathway, where it can be inspected and, where appropriate, re-enqueued.
+
+The mechanism is deliberately simple, but fundamental. The queue is what makes 90 agents an organisation rather than a collection of concurrent processes.
+
+**Tools** remain sandboxed. The authorised toolset comprises read, edit, grep, list, bash, webfetch and task. No tool, no action. A tool outside the authorised list cannot be introduced through prompting, granted through prompt injection or smuggled into a session through a variable.
+
+We know this failure mode first-hand; the registry is a corrective measure. You cannot govern a population you cannot enumerate, and you cannot enumerate a population that was never declared.
+
+The framework's operating sequence is straightforward:
+
+**Humans authorize. Agents act. Orchestration orders. Memory persists. Tools stay sandboxed. Governance gates. Value is verified.**
+
+Each element reinforces the others. The sequence is a design discipline: establish authorization and scope before introducing throughput. Governance is not a parallel paperwork exercise. It is a state through which the workflow must pass.
+
+Importantly, this structure does not require an organisation to replicate our headcount or cloud expenditure.
+
+Start with one registry before introducing agents. Define 8–12 agents, each with named owners, clearly established scopes and appropriate approval tiers.
+
+Sovereign data defaults (DPA 2017/2024, GDPR-grade handling), offline-capable operation and visible variable costs remain essential considerations. A 90-day pilot can validate the full framework within one department before it is extended across the wider institution.
+
+Follow this series if you are designing, governing or procuring AI systems in Malawi and across the SADC region. We publish the architecture, the metrics and the failure paths, not just the outcomes.
+
+Download the **Malawi Agentic AI Monitor** to explore how these patterns apply in the Malawian context.
 
 #AgenticAI #AINativeEnterprise #AIGovernance #Malawi #SADC

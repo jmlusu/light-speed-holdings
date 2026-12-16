@@ -1,23 +1,32 @@
-# Feed v1: Post 7 - Agentic AI & Financial Inclusion
+# Feed v1: Post 7 - How to Govern AI Agents in Financial Inclusion
 
-Derived 2026-10-02 from `draft-v1.md` (CEO-approved). Verbatim extracts only - no new claims.
+Derived from `draft-v1.md`; aligned to the draft article for consistency.
+**Status:** Draft (not yet published)
 
 ---
 
-Financial inclusion is the policy goal: extending affordable, reliable, safe financial services to those outside the formal system. AI-native architecture is not the goal; it is the architecture that makes the goal scalable, auditable, and accountable. The design question is not "can AI expand financial inclusion?" but how the architecture is designed so agents expand inclusion under sovereign data defaults, visible variable cost, and five-tier HITL governance. LightSpeed Holdings™ operates this architecture in production. This post is the G (Governance) layer, and what it means for Malawi and SADC institutions.
+Financial inclusion is the goal: extending affordable, reliable, and safe financial services to people and businesses outside the formal system.
 
-The governance proof is the five-tier approval matrix (ADR-017): autonomous → HITL-approved → reviewed → snoozed → cleared. Every agentic action falls into exactly one tier, per its risk class. Tier 1 (autonomous) covers routine tasks with no external commitment. Tier 2 (HITL-approved) covers data access and customer-facing outcomes. Tier 3 (reviewed) covers policy changes and budget reallocations. Tier 4 (snoozed) defers high-impact actions. Tier 5 (cleared) covers treasury movements, external commitments, and legal or regulatory consequences.
+AI can support that goal. But in financial services, speed without control creates real harm. The real question is not whether AI can expand financial inclusion. It is how to design an agentic system that expands access while keeping decisions accountable, auditable, and safe.
 
-In financial contexts, most actions sit at Tier 3 or Tier 4: new product launches, interest rate changes, and credit policy expansions require explicit human sign-off before any agent acts. Every agent decision is logged: who authorized what, when, and at which tier.
+At LightSpeed Holdings™, we address this through the Governance layer of the H-A-O-M-T-G-V framework.
 
-Gates are only enforceable because tools are sandboxed first. The canonical seven-tool vocabulary (read, edit, grep, list, bash, webfetch, task) narrows further in finance: read limited to de-identified transaction records, edit limited to credit scoring dashboards, webfetch limited to trusted URIs (Bank of Malawi APIs, ministry portals, peer-reviewed repositories).
+Our model uses five approval tiers:
 
-For a Malawi or SADC financial institution, the gate model answers the regulator's core question: who, by name, authorized this action? Is the authorization logged? Can the principal delegate less tomorrow? All three are documented, mechanical, and auditable. Strategy flows down as scope, work flows up as evidence.
+1. Autonomous: routine actions with no external commitment.
+2. HITL-approved: data access or customer-facing outcomes.
+3. Reviewed: policy, budget, or material operating changes.
+4. Snoozed: high-impact actions deferred for a human decision.
+5. Cleared: treasury movements, external commitments, or legal/regulatory consequences.
 
-Start with 3–5 agents (credit scanner, transaction monitor, compliance checker), role, scope, and approval tier defined before any of them runs. Install the gates before the autonomy: Tier-1 actions only after the agent has operated under review. Sovereign data defaults (DPA 2017/2024, GDPR-grade handling) and visible variable cost still apply: a 90-day pilot can validate the G layer on one department.
+In financial inclusion, most meaningful actions should not be fully autonomous. Credit support, transaction monitoring, compliance checks, and policy changes may be assisted by agents, but they need named owners, approval tiers, and an audit trail.
 
-Follow along if you are designing, governing, or procuring AI systems in financial inclusion in Malawi and SADC. We publish the architecture, the metrics, and the failure paths, not just the outcomes.
+Governance only works with the other controls in place: human accountability, defined agent roles, task-queue orchestration, sovereign data defaults (DPA 2017/2024 and GDPR-grade handling), visible costs, and a bounded seven-tool sandbox.
 
-Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+A practical starting point for Malawi and SADC: start with 3 to 5 agents, define role and boundaries before they run, use one task queue, and run a 90-day pilot in one department.
 
-#AgenticAI #FinancialInclusion #Malawi #SADC #AGovernance
+The goal is not to remove humans from the process. It is to let agents do useful work inside boundaries that institutions, regulators, and customers can trust.
+
+Follow this series for the architecture, metrics, and failure paths behind governed AI-native organisations in Malawi, SADC, and beyond.
+
+#AgenticAI #FinancialInclusion #AIGovernance #Malawi #SADC #ResponsibleAI

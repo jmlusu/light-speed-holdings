@@ -1,105 +1,101 @@
-# What the H-A-O-M-T-G-V Framework Actually Means
+# Draft v1: Post 4 - What the H-A-O-M-T-G-V Framework Actually Means
 
 **Series:** AI-Native Organizations (11 posts)
 **Post:** 4
 **Framework Layer:** Full H-A-O-M-T-G-V Deep Dive
+**Status:** Published version recorded (feed-v1 published on LinkedIn; published text provided by user)
 
-## Hook
+---
 
-Every organization claims to "do AI." Most are still traditional organizations with a new expense line. LightSpeed Holdings™ operates a live AI-native enterprise: 90 agents, 20 departments, 5-tier HITL governance, proven in production since 2025. This post is about the framework that makes it all hold together: one interconnected system, not seven separate ideas.
+## LinkedIn Article (v1)
 
-## H: Human Purpose and Authority
+# What the H-A-O-M-T-G-V Framework Actually Means
 
-Human purpose is the constitutional layer: strategy, ethics, leadership, relationships, and final accountability stay with named humans, agents are delegates rather than principals, and the delegation stays reversible with the human answering for the outcome.
+*LightSpeed Holdings™ | AI-Native Enterprise Series*
 
-In our architecture that is a mechanism, not a value statement. A five-tier approval matrix (ADR-017) moves every agentic decision through autonomous → HITL-approved → reviewed → snoozed → cleared, so low-risk work proceeds without ceremony while treasury movements, policy changes, and external commitments sit behind explicit human sign-off.
+Every organisation claims to be doing AI. Yet many remain traditional organisations with a new expense line. LightSpeed Holdings™ operates a live AI-native enterprise comprising 90 agents across 20 departments, supported by five-tier human-in-the-loop (HITL) governance and operating in production since 2025.
 
-Hand authority to agents without a sign-off path and the system moves faster while nothing is accountable: speed without accountability is not a capability, it is an incident waiting for a date.
+This post explains the framework that holds it together. H-A-O-M-T-G-V is not a collection of seven independent ideas. It is one interconnected operating system.
 
-## A: Agentic Workforce
+**Human purpose** is the constitutional layer. Strategy, ethics, leadership, relationships and ultimate accountability remain with named humans. Agents are delegates, never principals.
 
-The A layer asks one question: what work can AI agents perform? Our answer has four parts.
+In our architecture, this principle is operationalised through a five-tier approval matrix (ADR-017), which governs agentic decisions across five states: autonomous → HITL-approved → reviewed → snoozed → cleared.
 
-1. **Clear task ownership.** Every agent has a defined role, and tasks are enqueued to owners rather than shouted into a shared channel.
+Speed without accountability is not a capability; it is an incident waiting to happen.
 
-2. **Measurable engagement.** Agent Utilization (KPI-003) tracks how much of the available task window each department's agents actually consume, with a target defined in `config/company/kpis.yaml`, because an agent you cannot measure is an agent you do not actually have.
+**Orchestration** rests on a deliberately straightforward structural foundation: a task queue. Every piece of work enters the queue as a task record with an assigned owner. When a task repeatedly fails, it neither disappears nor retries indefinitely. Instead, it enters a dead-letter pathway, where it can be inspected and, where appropriate, re-enqueued.
 
-3. **Governed decision-making.** The five-tier matrix (per ADR-017) decides, per action class, whether an agent may proceed alone or must wait for a human.
+The mechanism is deliberately simple, but fundamental. The queue is what makes 90 agents an organisation rather than a collection of concurrent processes.
 
-4. **Permissioned tools.** Agents interact with the world through a canonical seven-tool sandbox. No tool, no action.
+**Tools** remain sandboxed. The authorised toolset comprises read, edit, grep, list, bash, webfetch and task. No tool, no action. A tool outside the authorised list cannot be introduced through prompting, granted through prompt injection or smuggled into a session through a variable.
 
-The number 90 is canonical, confirmed in ADR-032, but the transferable asset is not the count: one registry, bounded tools, measured utilization, five-tier approvals, and revenue that funds the experiment.
+We know this failure mode first-hand; the registry is a corrective measure. You cannot govern a population you cannot enumerate, and you cannot enumerate a population that was never declared.
 
-## O: Orchestration
+The framework's operating sequence is straightforward:
 
-Coordination, the daily ordering of who does what, in what sequence, with what failure handling, is the job of the O layer: one message bus, 20 departments, a live org chart with metrics, and the governance that cascades from executive to specialist level.
+**Humans authorize. Agents act. Orchestration orders. Memory persists. Tools stay sandboxed. Governance gates. Value is verified.**
 
-### One message bus, twenty departments
+Each element reinforces the others. The sequence is a design discipline: establish authorization and scope before introducing throughput. Governance is not a parallel paperwork exercise. It is a state through which the workflow must pass.
 
-The structural spine is deliberately boring: a task queue. Work enters as a task record with an owner, repeated failures land in a dead-letter path for re-enqueue, and tasks carry leases so a crashed worker cannot double-spend them. That is what makes "90 agents" an organization instead of a pile of processes: idempotency, durability, and observability.
+Importantly, this structure does not require an organisation to replicate our headcount or cloud expenditure.
 
-On top of the queue sit **20 departments** (engineering, security, data, sales, finance, legal, Pharos, and the rest), each an owner of agent capacity rather than a folder in a slide, where budgets, KPIs, and accountability attach. Agents belong to departments; departments roll up to the executive.
+Start with one registry before introducing agents. Define 8–12 agents, each with named owners, clearly established scopes and appropriate approval tiers.
 
-Three mechanisms order the work: **nine recurring workflows** with tracking and SLA monitoring, so a breached SLA becomes a signal with an owner; **org metrics as a live graph**, where every node carries capacity, activity, trend, and risk on a short TTL, so the org chart is a query about the company; and an **executive rollup** aggregating department health into the CEO scorecard.
+Sovereign data defaults (DPA 2017/2024, GDPR-grade handling), offline-capable operation and visible variable costs remain essential considerations. A 90-day pilot can validate the full framework within one department before it is extended across the wider institution.
 
-### Governance that cascades
+Follow this series if you are designing, governing or procuring AI systems in Malawi and across the SADC region. We publish the architecture, the metrics and the failure paths, not just the outcomes.
 
-Structure without a chain of command is a network, not an organization. Ours cascades: the **executive level** sets strategy, owns the scorecard, and holds absolute approval authority for high-impact classes; the **department level** owns agent capacity, KPIs (utilization, build success), and the workflows that pass through it; the **agent level** executes within declared scope and tool boundaries and escalates anything outside its tier.
+Download the **Malawi Agentic AI Monitor** to explore how these patterns apply in the Malawian context.
 
-An agent that hits an unfamiliar decision does not improvise: the task moves up a tier until a human decides. Approval-gated tasks pause in the queue at their tier and the audit log records who authorized what. The answer to the board's first question, who is in charge, is never "the model": twenty departments and ninety agents do not dilute accountability, they make it more explicit: every task has an owner at exactly one level at a time.
+#AgenticAI #AINativeEnterprise #AIGovernance #Malawi #SADC
 
-## M→T→G→V: The Execution & Governance Stack
+---
 
-The final four layers turn a working structure into a provable one. Each layer answers a design question and provides a governance proof.
+## Claims Traceability
 
-**M — Models Run Sovereign.** How do we ensure AI models operate under sovereign data defaults, visible variable cost, and no lock-in? The governance proof: Data Protection Act 2017/2024 + GDPR by default, no foreign-owned models without in-country safeguards, model deployments registered like agents with scope and an explicit owner. Variable cost tracked per-model and per-department from week one; a 90-day pilot lets an institution decide with an invoice in hand rather than a forecast. Our agent economy is underwritten by eight recurring revenue products (per `config/company/kpis.yaml`), so agents exist to serve work that has a buyer.
+| Claim | Traceable To | Status |
+|-------|-------------|--------|
+| 90 role-bounded agents in one company registry | `company-registry.yaml`, `company/agent-registry.json` | Verified |
+| 20 departments, agent utilization tracked per department (KPI-003) | `config/company/kpis.yaml`, `graph/engine.py` | Verified |
+| Five-tier HITL (autonomous → HITL-approved → reviewed → snoozed → cleared, ADR-017) | `orchestrator/approval.py`, ADR-017 | Verified |
+| MessageBus task queue, crash-safe, idempotent; dead-letter path | `orchestrator/message_bus.py`, `executor/loop.py`, `executor/dead_letter.py` | Verified |
+| 9 workflow definitions with step tracking + SLA monitoring | `workflow/engine.py` | Verified |
+| Org graph: capacity/activity/trend/risk with short TTL cache | `graph/engine.py` `compute_org_metrics()` | Verified |
+| Executive scorecard / department health rollup | `data_service.py` `get_executive_scorecard()` | Verified |
+| 8 recurring revenue products | `config/company/kpis.yaml` | Verified |
+| Canonical 7-tool sandbox (read, edit, grep, list, bash, webfetch, task) | `templates/agents/agent.md.j2`, tool validators | Verified |
+| DPA 2017/2024 + GDPR by default / sovereign data defaults | Architecture defaults, `positioning.md` | Verified |
+| 90-day pilot, no lock-in | `positioning.md` | Verified |
+| "Proven in production since 2025" | - | **Needs verification** (no production uptime record cited in repo) |
 
-**T — Tools Stay Sandboxed.** What tools may agents interact with, and how are boundaries enforced? The governance proof: the canonical seven-tool sandbox (read, edit, grep, list, bash, webfetch, task). No tool, no action. Anything outside the approved set is rejected at the Runtime layer, so a tool not on the list cannot be talked into existence or smuggled through a session variable. We know the failure mode first-hand: agents once existed wherever they were convenient and the count was unknowable. Consolidating to a single registry (ADR-032) earned the right to scale, because you cannot govern a population you cannot enumerate.
+## Framework Layer
 
-**G — Gates Approve.** Who decides which actions may proceed, and on what basis? The governance proof: the five-tier approval matrix (ADR-017): autonomous → HITL-approved → reviewed → snoozed → cleared. Every agentic action falls into exactly one tier by risk class. Tier 1 (autonomous): routine task execution. Tier 2 (HITL-approved): data access, customer-facing outcomes. Tier 3 (reviewed): policy changes, budget reallocations. Tier 4 (snoozed): high-impact actions deferred. Tier 5 (cleared): treasury movements, external commitments, legal/regulatory consequences. The approval sweep retires stale requests so nothing blocks silently or slips through. For a Malawi or SADC institution, this answers the regulator's core question: who, by name, authorized this action, is it logged?
+**Full H-A-O-M-T-G-V.** Design question per layer: H — who authorizes? A — what work can agents perform? O — how do agents coordinate? M — sovereign data/cost defaults? T — which tools and boundaries? G — who approves which actions? V — how is value verified?
 
-**V — Verification Records.** How do we prove value, not just promise it? The governance proof: the verification framework. Every claim maps to a source of record. Agent utilization → KPI-003 logs. Approval decisions → audit log. Revenue → eight recurring products in `config/company/kpis.yaml`. Org metrics → computable graph in `graph/engine.py`. The procurement argument: an architecture where agents are registry entries, actions are approval-gated, and utilization is a dashboard number converts the conversation from trust-me to check-this. It does not require believing our numbers, only checking our receipts, and we publish them.
+## Malawi/SADC Context
 
-### The Full Framework in Sequence
-
-Humans authorize. Agents act. Orchestration orders. Memory persists. Tools stay sandboxed. Governance gates. Value verified — demonstrated, not merely promised.
-
-The sequence is the design discipline: install authorization and scope before you install throughput.
-
-### What a Malawi or SADC Institution Can Copy
-
-Nothing in this structure requires our headcount or our cloud spend. The transferable parts:
-
-- **One registry before any agents.** Define 8–12 agents with named owners, scopes, and approval tiers before any of them run: cheap to write, expensive to skip.
-- **One queue before any agents.** Even a file-backed inbox with leases and a dead-letter path gives durability, audit, and a place for failure to land: days of work, not a platform purchase.
-- **Departments as the unit of accountability.** Assign agents to real owners with real KPIs from day one; utilization without an owner is a number, not a management instrument.
-- **Make the org chart a query.** Capacity, activity, trend, risk: computed, cached, displayed, which in low-bandwidth settings is also a performance decision.
-- **Workflows with SLAs, not tribal memory.** Declare the recurring processes your institution runs, give each step an owner and a clock, and let exceptions surface.
-- **Sequence: H → A → O.** Install authorization and scope before you install throughput.
-- **Sovereign data defaults (DPA 2017/2024, GDPR-grade handling), offline-capable operation, and visible variable cost** still apply; a 90-day pilot can validate the framework on one department first.
-
-### What Comes Next
-
-Post 5 applies the V (Value & Impact) layer to Malawian SMEs: start with 8–12 agents, prove the output, then scale. The agent economy is underwritten by recurring revenue, not a blank cheque. Posts 6–8 then walk T, G, and G (policy) through health & M&E, financial inclusion, and Malawi governance contexts respectively.
-
-**Follow along** if you are designing, governing, or procuring AI systems in Malawi and SADC: we publish the architecture, the metrics, and the failure paths, not just the outcomes.
+Sovereign data defaults (DPA 2017/2024 + GDPR-grade handling), offline-capable operation, and visible variable cost. Start with 8–12 agents, 90-day pilot, one department before wider rollout.
 
 ## CTA
 
-Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+Follow the series. Published CTA: "Follow this series if you are designing, governing or procuring AI systems in Malawi and across the SADC region. We publish the architecture, the metrics and the failure paths, not just the outcomes. Download the Malawi Agentic AI Monitor to explore how these patterns apply in the Malawian context."
 
 ## Hashtags
 
-#AgenticAI #AINativeEnterprise #AIGovernance #Malawi #SADC #DigitalTransformation
+#AgenticAI #AINativeEnterprise #AIGovernance #Malawi #SADC
 
 ## Voice Checklist (Per CEO Review)
 
 - [x] No emojis in text
 - [x] `™` on first mention of "LightSpeed Holdings"
-- [x] Every claim traceable to registry/results/Pharos artifact
-- [x] Framework layer (H-A-O-M-T-G-V) explicitly named (here: full framework)
+- [ ] "Proven in production since 2025" appears in published text but is not backed by a cited production-uptime record in this repo — mark as needs verification for future use
+- [x] Every other claim traceable to registry/results/Pharos artifact
+- [x] Framework layer (H-A-O-M-T-G-V) explicitly named
 - [x] Malawi/SADC context present (not generic)
-- [x] CTA aligned: Build / Evidence / Shape
+- [x] CTA aligned: follow the series / evidence
 - [x] Voice matches "builder-writer-advocate" (professional, authoritative, first-person plural for company work)
-- [x] Length within 1,200–1,800 word spec
-- [x] 3–5 H2s (here: 4 H2s + hook + combined M→T→G→V + framework/copy/next, within spec)
+
+## Publication Note
+
+- This file records the published LinkedIn post text as provided by the user (feed-v1 published on LinkedIn).
+- The published text is preserved as-is.

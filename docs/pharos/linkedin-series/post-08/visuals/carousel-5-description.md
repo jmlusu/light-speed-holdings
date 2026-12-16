@@ -17,7 +17,7 @@
   * Academic/research: Universities, Research institutions
   * International: SADC, development partners
 - Connection lines showing stakeholder influence and touchpoints
-- LightSea brand colors differentiating stakeholder groups
+- LightSpeed brand colors differentiating stakeholder groups
 - Progress indicators: "planned", "in progress", "completed" per milestone
 - Title: "Malawi National AI Governance Roadmap (2024-2027)"
 

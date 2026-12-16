@@ -9,7 +9,7 @@
   * MACRA regulatory domain (Telecommunications and Broadcasting Act)
   * Four reservations visualization (data privacy, security, sovereignty, consent)
   * SADC (Southern African Development Community) framework integration borders
-- Color-coded zones for each governance element using LightSea palette:
+- Color-coded zones for each governance element using LightSpeed palette:
   * DPA: Navy #070A40 zone
   * MACRA: Cyan #00BFFF zone
   * Four reservations: Red #DC3641 accent zones

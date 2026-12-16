@@ -1,21 +1,34 @@
 # Feed v1: Post 10 - What Should an AI Agent Decide?
 
-Derived 2026-10-02 from `draft-v1.md` (CEO-approved). Verbatim extracts only - no new claims.
+Derived from `draft-v1.md`; aligned to the draft article for consistency.
+**Status:** Draft (not yet published)
 
 ---
 
-"Let the agent handle it" is not a governance strategy. The single hardest question in an AI-native organization is not how capable the models are: it is which decisions a machine is allowed to make alone, which require a shared call with a human in the loop, and which are forbidden outright regardless of how well the system performs. This closes the G (Gates Approve) layer with decision rights: the five-tier matrix our own agents at LightSpeed Holdings™ operate under (ADR-017), and the one-page version a board can read in a single sitting.
+As organisations adopt AI agents, one question becomes unavoidable: what should an agent be allowed to decide on its own?
 
-The five tiers, exact per ADR-017: autonomous, HITL-approved, reviewed, snoozed, cleared. Tier 1 autonomous acts without pausing and is audited after: routing, formatting, status updates. Tier 2 HITL-approved proposes and parks in the approval queue until a named human approves before execution: data access, external sends, spend. Tier 3 reviewed executes with a human retro review within SLA: customer commitments. Tier 4 snoozed is paused pending escalation, and a human must clear the class: new integrations. Tier 5 cleared is forbidden and not delegable at all: secret exfiltration, self-modifying governance, and irreversible external commitments without human co-signature.
+If the boundary is unclear, the organisation either gives agents too much freedom and creates risk, or gives them too little and loses value.
 
-Two properties matter more than the labels. Tiers attach to action classes, not to agents, and autonomy is earned per action class through demonstrated reliability, never granted at onboarding. Tier 5 is not a higher approval; it is a wall. A model that proposes raising its own tier is executing a Tier 5 violation.
+At LightSpeed Holdings™, we handle this through decision rights.
 
-The registry is what makes decision rights enforceable at all: 90 agents, 20 departments, each registered with scope and permissions in company-registry.yaml. You cannot attach tiers to actions you cannot enumerate. Gates and queues are one system: without the queue, approval is a screenshot habit; without gates, the queue is just dispatch. The audit log records who approved what, when, and at which tier. Expired approvals are governance data too: the approval sweep transitions stale pending requests to EXPIRED, which means a human did not answer in time. Boards should read that count weekly.
+We use a five-tier approval model:
 
-For a Malawi or SADC institution: start at Tier 2 by default and promote to Tier 1 only after measured reliability in your own queue; write the forbidden list first; keep one matrix across departments; publish the expired count; and wire gates to one queue. Approval without a queue is an inbox; a queue without approval tiers is dispatch.
+1. Autonomous: routine actions with no external commitment and no treasury movement.
+2. HITL-approved: actions affecting data access or customer-facing outcomes.
+3. Reviewed: policy, budget, or material operating changes.
+4. Snoozed: high-impact actions deferred for a later human decision.
+5. Cleared: treasury movements, external commitments, or legal/regulatory consequences.
 
-Follow along if you design, govern, or procure AI systems in Malawi and SADC: we publish the architecture, the metrics, and the failure paths, not just the outcomes.
+The same agent may act autonomously in one situation and require human approval in another. The decision right belongs to the action, not to the agent's title.
 
-Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+Before allowing an agent to act, ask: What is the action? What is the risk? Who is accountable? What log will exist? Can it be reversed?
 
-#AgenticAI #AIGovernance #DecisionRights #Malawi #SADC
+Agents can prepare, classify, draft, monitor, and recommend. But humans must remain accountable for policy changes, external commitments, legal or regulatory exposure, major financial decisions, and the rules that govern the agents themselves.
+
+For Malawi and SADC, define the matrix before deployment: action, risk tier, human owner, approval path, audit log.
+
+The goal is not maximum autonomy. It is appropriate autonomy.
+
+Follow this series for the architecture, metrics, and failure paths behind governed AI-native organisations in Malawi, SADC, and beyond.
+
+#AIGovernance #AgenticAI #DecisionRights #Malawi #SADC #ResponsibleAI

@@ -1,30 +1,28 @@
-# Video Script - Post 8: AI Governance in Malawi
+# Video Script: Post 8 - AI Governance in Malawi: From Policy Questions to Operating Design
 
 **Series:** AI-Native Organizations (11 posts)
 **Post:** 8
-**Format:** 60–90 second script, 7-shot list
-**Generated:** 2026-09-28
+**Framework Layer:** G (Governance)
+**Source of truth:** `post-08/draft-v1.md`, `post-08/feed-v1.md`
+**Status:** Draft (not yet published)
+**Target length:** 75 seconds (60-90 seconds)
 
-## Shot List
+## Script
 
-| Shot | Duration | Visual | Script |
-|------|----------|--------|--------|
-| 1 | 0–8s | LightSpeed logo on navy background, `™` mark | "LightSpeed Holdings Limited™" |
-| 2 | 8–22s | Four reservation cards animating in: bandwidth / data / debt / skepticism | "Every conversation about agentic AI in Malawi hits the same four objections." |
-| 3 | 22–38s | Split screen: objection → engineered answer (4 rows, red-to-cyan resolve) | "These are not objections to argue away; they are design requirements." |
-| 4 | 38–52s | Policy landscape timeline: Strategy → Act → Law; MACRA/SADC/UNDP markers | "DPA 2017/2024, MACRA, the National AI Strategy consultation, the SADC framework." |
-| 5 | 52–64s | Governance mechanism diagram: registry → queue → approval matrix → audit log | "You do not need perfect regulation to install gates. You need a registry, a queue, an approval matrix, and an audit log." |
-| 6 | 64–80s | Call to action: Malawi Agentic AI Monitor cover | "Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context." |
-| 7 | 80–90s | Fade to black, website URL | "LightspeedHoldings.vercel.app" |
+| Shot | Time | On-screen text | Voiceover |
+|---|---:|---|---|
+| 1 | 0:00-0:10 | AI Governance in Malawi / From Policy Questions to Operating Design | When leaders in Malawi discuss AI governance, the conversation often starts with policy. Policy is necessary, but it does not answer the operating question. |
+| 2 | 0:10-0:20 | How do you design, deploy, and supervise AI agents safely? | The real question is how an organisation should design, deploy, and supervise AI agents in a way that is safe, lawful, and useful. |
+| 3 | 0:20-0:32 | 4 concerns in Malawi and SADC | Four concerns come up repeatedly: low bandwidth, data protection, technology debt and lock-in, and past AI failures. Each one needs a design answer. |
+| 4 | 0:32-0:45 | Design answers, not hype | Plan for intermittent connectivity. Use clear data rules and audit records. Our baseline is Malawi's Data Protection Act, 2017, as amended in 2024, plus GDPR-grade handling. Use modular design and a 90-day pilot. |
+| 5 | 0:45-0:58 | Governance lives in the operating model | Governance must show up in the system: named human owners, defined agent roles, a five-tier approval structure, a bounded tool sandbox, audit logs, and escalation. |
+| 6 | 0:58-1:08 | Match control to risk | The point is not to slow everything down. The point is to match the level of control to the level of risk. |
+| 7 | 1:08-1:15 | Follow the series / Download the Malawi Agentic AI Monitor | Good AI governance decides where AI can help and where humans must decide. Follow the series and download the Malawi Agentic AI Monitor. |
 
-## Script Narrative (Full)
+## Production Notes
 
-"LightSpeed Holdings Limited™ operates a live AI-native enterprise: 90 agents, 20 departments, five-tier human-in-the-loop governance. Every conversation we have with Malawian and SADC institutions hits the same four objections: won't work in low bandwidth, where does the data go, technology debt and lock-in, AI failed before. Our answer: these are design requirements, not arguments. Offline-capable and messaging-native queues answer bandwidth. Data Protection Act 2017 plus GDPR-grade defaults answer data: in-country by default, registry an auditor can read. A 90-day pilot with visible variable cost answers lock-in. Five-tier HITL governance, autonomous, approved, reviewed, snoozed, cleared, answers skepticism, with audit logs and honesty badges. The policy landscape is moving: MACRA, the National AI Strategy consultation, the SADC Agentic AI Governance Framework. Every one asks who decides, on what basis, and how would we know. Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context."
-
-## Technical Notes
-
-- Duration: 60–90 seconds
-- Voice: CEO "builder-writer-advocate", professional, authoritative, first-person plural for company work
-- Brand enforcement: navy/red/cyan palette, Arial type scale, `™` on first company mention, no emojis
-- Output format: MP4 via ComfyUI pipeline or Vite React SPA demo
-- Captions: burned-in, sentence case, no emoji
+- Tone: calm, executive, practical.
+- No emojis. No em dashes.
+- Use LightSpeed Holdings™ in the opening frame or lower-third on first mention.
+- Visuals should remain draft placeholders until final brand-approved render.
+- Do not add client names, metrics, or deployment claims not present in the draft.

@@ -1,19 +1,22 @@
-# X Thread — Post 10: What Should an AI Agent Decide?
+# X Thread - Post 10: What Should an AI Agent Decide?
 
-🧵 "Let the agent handle it" is not a governance strategy. The hardest question in an AI-native org is not how capable the models are — it is which decisions a machine may make alone, which need a human, and which are forbidden outright. The decision-rights matrix, one thread. 🧵
+**Source:** `post-10/draft-v1.md`
+**Status:** Draft (not yet published)
 
-1/7 🪜 Five tiers (ADR-017): 1 Autonomous — acts without pausing, audited after. 2 HITL-approved — proposes, parks in queue. 3 Reviewed — executes, human reviews after. 4 Snoozed — paused pending escalation. 5 Cleared — forbidden, not delegable at all.
+1/9 As organisations adopt AI agents, one question becomes unavoidable: what should an agent be allowed to decide on its own? This is a management and accountability question, not only a technical one.
 
-2/7 🎯 Two properties matter more than the labels. First: tiers attach to ACTION CLASSES, not agents. The same agent is Tier-1 for formatting and Tier-2 for sending. Autonomy is earned per class through reliability — never granted at onboarding.
+2/9 If the boundary is unclear, two failures follow. Too much freedom creates risk. Too little freedom loses value.
 
-3/7 🧱 Second: Tier 5 is not a higher approval — it is a wall. Secret exfiltration. Self-modifying governance. Unauthorized tier changes. Irreversible external commitments without human co-signature. A model that proposes raising its own tier is executing a Tier-5 violation.
+3/9 At LightSpeed Holdings™, we handle this through decision rights. This is the Governance layer in the H-A-O-M-T-G-V framework.
 
-4/7 📋 The RACI in one line: the agent is always Responsible for execution proposals; the named human is always Accountable for anything above Tier 1. One matrix across all 20 departments — the per-department dialect is how governance drift starts.
+4/9 Not every action carries the same risk. We use a five-tier approval model: Autonomous, HITL-approved, Reviewed, Snoozed, and Cleared.
 
-5/7 ⚙️ The gate stack is mechanisms, not slogans: registry, queue, approval matrix (versioned ADR), approval sweep (PENDING → EXPIRED, terminal), audit log, tool sandbox, circuit breakers, honesty badges. Regulator questions are answered by artifacts, not slides.
+5/9 Autonomous covers routine actions with no external commitment and no treasury movement. Cleared covers treasury movements, external commitments, or legal and regulatory consequences.
 
-6/7 📏 Copy this: start new action classes at Tier 2 or Tier 4. Write the forbidden list first (cheap to write, expensive to skip). Publish the expired-approval count — if nobody reports unanswered approvals, the human layer is theater.
+6/9 The same agent may act autonomously in one situation and require human approval in another. The decision right belongs to the action, not to the agent's title.
 
-7/7 📥 Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+7/9 Before an agent acts, ask: What is the action? What is the risk? Who is accountable? What log will exist? Can it be reversed?
 
-#AIGovernance #DecisionRights #AgenticAI #Malawi #SADC
+8/9 Agents can prepare, classify, draft, monitor, and recommend. Humans remain accountable for policy, external commitments, legal exposure, major financial decisions, and the rules governing agents.
+
+9/9 For Malawi and SADC, define the matrix before deployment: action, risk tier, human owner, approval path, audit log. The goal is appropriate autonomy. #AIGovernance #AgenticAI #DecisionRights #Malawi #SADC #ResponsibleAI

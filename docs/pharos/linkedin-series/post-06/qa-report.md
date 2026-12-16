@@ -1,46 +1,34 @@
-﻿# QA Report ,  Post 6: Agentic AI in Health & M&E
+﻿# QA Report: Post 6 - How to Keep AI Agents Safe in Health Administration: The Tools and Actions Layer
 
-**Generated:** 2026-09-28
-**Revised:** 2026-09-29 (correction: prior version claimed render-level PASS with measured contrast/palette results, but no rendered assets exist for this post ,  `visuals/` absent. Claims withdrawn.)
-**QA Gate:** `ls-artifact-qa` (visual / brand / UX / accessibility / content)
+**Series:** AI-Native Organizations (11 posts)
+**Post:** 6
+**Status:** Published on LinkedIn (feed-v1), as confirmed by user
+**QA date:** 2026-12-16
 
-## Five-Pass Verdict Table
+## Summary
 
-| Pass | Verdict | Notes |
-|------|---------|-------|
-| Visual QA | PENDING RENDER | No PNGs exist for this post (`post-06/visuals/` absent); only copy available |
-| Brand QA | PENDING RENDER | Palette/type/logo/tagline enforcement applies at render |
-| UX QA | PASS (copy) | One primary CTA per `carousel-copy.md`; part indicators `n / 3` specified in copy |
-| Accessibility QA | PENDING RENDER | Contrast measured at render; alt text bound at post level |
-| Content QA | **STYLE PASS** | Draft within spec; em-dash style pass complete; CEO review batch-2 pending |
+The six support documents were rewritten to align with `post-06/draft-v1.md` and `post-06/feed-v1.md`. No new facts, metrics, clients, deployments, revenue claims, or evidence were invented. The published framing uses "Health Administration" (not "Health and M&E") and the published CTA/hashtags from the draft/feed.
 
-**VERDICT: STYLE PASS ,  draft within spec; em-dash style pass complete; CEO review batch-2 pending**
+## Checks
 
-## Render QA (PENDING)
+| Check | Result | Notes |
+|-------|--------|-------|
+| Source alignment (title, thesis, CTA, hashtags, framework layer) | PASS | Aligned to draft/feed: T (Tools & Actions), title matches published version, thesis preserved, CTA matches published draft/feed, hashtags match (#AgenticAI #HealthAdministration #DigitalHealth #AIGovernance #Malawi #SADC). |
+| Copy/style alignment (no emojis, no em dashes, plain English, executive tone) | PASS | No emojis or em dashes used. Tone is professional and executive. |
+| First mention rule (`LightSpeed Holdings™`) | PASS | First mention uses `LightSpeed Holdings™` in each rewritten document. |
+| Factual integrity (no invented claims) | PASS | Claims are traceable to draft; no new metrics, clients, deployments, revenue, or evidence added. |
+| X thread format | PASS | 10 tweets numbered 1/10 to 10/10; CTA tweet included (9/10); hashtag tweet included (10/10); each tweet kept at or under 280 characters. |
+| Carousel format | PASS | 5 cards (1 cover + 3 content + 1 CTA); copy kept tight and aligned to draft. |
+| Substack section length | PASS | Approximately 300 words; aligned to draft. |
+| Video script format | PASS | 6 shots; 75 seconds total; includes on-screen text and VO for each shot. |
+| Render/visual QA | PENDING | Placeholders exist in `visuals/`; final brand-approved render pending. No visual render was reviewed in this pass. |
+| Publication status | PASS (accurate) | feed-v1 was published on LinkedIn, as confirmed by user. |
 
-Render the card set per plan Â§4 (T-layer visual), then run `ls-artifact-qa`:
-- [ ] Dimensions 1200Ã—627
-- [ ] Hierarchy / 4px spacing / no clipping
-- [ ] Palette checker `check_brand_palette.py --tolerance 3` â†’ 100%
-- [ ] Contrast â‰¥ 4.5:1 body, â‰¥ 3:1 large text
-- [ ] Arial scale; official logos; tagline "ASPIRE. ACT. ACHIEVE."
+## Claims Marked Needs Verification
 
-## Content QA
+- `webfetch` restricted to trusted sources, including WHO APIs and ministry portals (named as trusted-source examples in draft; specific live integrations not evidenced).
 
-- [x] Card copy traceable to `post-06/carousel-copy.md` (copy-level check only)
-- [x] Tier sequence in copy exact per ADR-017: `autonomous â†’ HITL-approved â†’ reviewed â†’ snoozed â†’ cleared`
-- [x] No invented statistics (excluded claims absent: "+30% productivity", SME leapfrog, cross-department agent split)
-- [x] No emojis; builder register
-- [x] Framework layer T named in hero copy ("T ,  Tools & Actions")
-- [x] Malawi/SADC health & M&E context present in CTA card copy
-- [ ] **1,749 words within 1,200â€“1,800 spec.**
-- [ ] **CEO review: pending batch (Posts 4â€“11 submitted together; only Posts 1â€“3 approved via CEO-review-batch-1.md 2026-09-28).**
-- [ ] Em dashes: 0 occurrences. Unslop rule 13 satisfied.
+## Outstanding Items
 
-## Notes
-
-- Prior version of this report asserted rendered-pixel evidence (contrast ratios, palette %, "verified on all 4 PNGs") that could not have been produced; withdrawn 2026-09-29.
-- Pillow/`Image.getdata()` note from prior version: applies only once rendering begins.
-
-**QA Gate: ls-artifact-qa, copy STYLE PASS, render PENDING**, render **PENDING**
-**Review Date:** 2026-09-29 (corrected)
+- Final brand-approved visual render and visual QA for assets in `visuals/`.
+- Verify any specific external source integrations (WHO APIs, ministry portals) before presenting them as concrete implemented integrations in future assets.

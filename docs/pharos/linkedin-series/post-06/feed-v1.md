@@ -1,25 +1,43 @@
-# Feed v1: Post 6 - Agentic AI in Health & M&E
+# Feed v1: Post 6 - How to Keep AI Agents Safe in Health Administration: The Tools and Actions Layer
 
-Derived 2026-10-02 from `draft-v1.md` (CEO-approved). Verbatim extracts only - no new claims.
+Derived from `draft-v1.md`; updated to match the published LinkedIn text (provided by user).
+**Status:** Published on LinkedIn (feed-v1), as confirmed by user.
 
 ---
 
-AI in health and monitoring & evaluation is not a separate category; it is AI-native architecture applied to two of the most regulation-sensitive domains in our region. The design question is not "can AI improve outcomes?" but how the architecture is designed so agents improve under sovereign data defaults, visible variable cost, and five-tier HITL governance. This post is the T (Tools & Actions) layer, and what it means for Malawi and SADC institutions.
+# How to Keep AI Agents Safe in Health Administration: The Tools and Actions Layer
 
-The governance proof is the canonical seven-tool sandbox: read, edit, grep, list, bash, webfetch, task. No tool, no action. A tool not on the list cannot be talked into existence, cannot be granted by prompt injection, cannot be smuggled through a session variable.
+AI in health administration is not simply another application of technology. It is the application of AI-native architecture to one of the most sensitive and consequential areas of institutional operations.
 
-But in health and M&E, the stakes narrow the sandbox further. Read access might be limited to de-identified patient records only. Edit access might be limited to KPI dashboards, not raw patient data. Webfetch might be limited to trusted URIs (WHO APIs, ministry portals, peer-reviewed repositories), not arbitrary web sites.
+The question is not simply whether AI can improve administrative efficiency. It is how we design agentic systems that can support health administration while maintaining sovereign data defaults, visible and measurable operating costs, and clear human accountability.
 
-A general workforce grows by screenshots and side-chats. A bounded workforce grows by registry entries someone approved, recording tool permissions, approval tier, and data scope. We know the failure mode first-hand: the registry is a correction (ADR-032), and consolidating to one registry was about earning the right to scale. You cannot govern a population you cannot enumerate, and you cannot enumerate a population that was never declared.
+At LightSpeed Holdings™, the answer begins with the **Tools and Actions layer**.
 
-In health contexts, most actions sit at Tier 3 (reviewed) or Tier 4 (snoozed) per ADR-017: policy changes, budget reallocations, and new service rollouts require explicit human sign-off before any agent acts. Every decision is logged: who authorized what, when, and at which tier.
+Agents operate within a canonical seven-tool sandbox: `read`, `edit`, `grep`, `list`, `bash`, `webfetch`, and `task`. Each tool defines a specific boundary within which an agent can operate. No tool, no action.
 
-Sovereign data defaults (DPA 2017/2024, GDPR-grade handling), offline-capable operation, and visible variable cost apply from step one, not as a later compliance phase. At LightSpeed Holdings™, model deployments are registered like agents, and a 90-day pilot with cost visible from week one lets a ministry decide with an invoice in hand rather than a forecast.
+In health administration environments, these permissions must be narrowed further:
 
-For institutions in our region, the sandbox converts the AI conversation from trust-me to check-this: buyers, regulators, and boards can audit the structure without understanding the models. Start with 3–5 agents (data quality checker, KPI pull, compliance monitor), with role, scope, and approval tier defined before any agent runs.
+- **`read`** is restricted to de-identified records and approved datasets.
+- **`edit`** is limited to administrative reporting outputs and KPI dashboards, not raw patient records.
+- **`webfetch`** is restricted to trusted sources, including WHO APIs and ministry portals.
+- **`task`** is confined to clearly defined administrative workflow steps, each with a named owner.
 
-Follow along if you are designing, governing, or procuring AI systems in health and M&E in Malawi and SADC. We publish the architecture, the metrics, and the failure paths, not just the outcomes.
+These restrictions are fundamental to making an agent workforce governable.
 
-Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+A general-purpose agent setup can gradually expand through informal practices, undocumented permissions, and assumptions about what agents are allowed to do. A bounded agent workforce operates differently. Its capabilities and responsibilities are established through declared registry entries specifying each agent's role, owner, permitted tools, approval tier, and data scope.
 
-#AgenticAI #Health #Malawi #SADC #ToolsActions
+The Tools and Actions layer does not operate in isolation. Its effectiveness depends on complementary governance and operational controls: human sign-off through a five-tier approval model, task-queue orchestration supported by audit logs and dead-letter handling, sovereign data defaults, and visible operating costs from week one.
+
+Together, these controls establish the conditions under which agents can execute defined administrative tasks without compromising accountability, data governance, or institutional oversight.
+
+For health institutions in Malawi and across the Southern African Development Community (SADC), a practical starting point need not be complicated.
+
+Start with three to five agents. Define each agent's administrative role, ownership, and operational boundaries before deployment. Establish a single task queue, and run a 90-day pilot within one department.
+
+The objective is not to deploy the largest possible agent workforce. It is to establish a controlled administrative operating model that can be evaluated, governed, and expanded with confidence.
+
+**Safe agentic AI in health administration does not begin with a smarter model. It begins with bounded tools, clear ownership, and auditable governance.**
+
+Follow this series for further perspectives on the architecture, metrics, and failure paths behind governed AI-native organisations in Malawi, SADC, and beyond.
+
+#AgenticAI #HealthAdministration #DigitalHealth #AIGovernance #Malawi #SADC

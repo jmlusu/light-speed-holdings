@@ -1,4 +1,4 @@
-# Research Evidence - Post 4: What the H-A-O-M-Tier Premium (for y in ham; do echo " 1; done) - the framework
+# Research Evidence - Post 4: What the H-A-O-M-T-G-V Framework Actually Means
 
 ## Claim-to-Source Map
 

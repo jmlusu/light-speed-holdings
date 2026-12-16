@@ -1,31 +1,40 @@
-# Carousel Copy - Post 7: Agentic AI & Financial Inclusion
+# Carousel Copy: Post 7 - How to Govern AI Agents in Financial Inclusion
 
-## Card 1: The Inclusion Question
+**Series:** AI-Native Organizations (11 posts)
+**Post:** 7
+**Status:** Draft (not yet published)
 
-**Title:** Financial Inclusion & AI
+---
 
-**Key Point:** Financial inclusion is the policy goal: extending affordable, reliable, safe financial services to those outside the formal system. AI-native architecture is the architecture that makes the goal scalable, auditable, and accountable.
+## Card 1 (Cover)
+**Headline:** How to Govern AI Agents in Financial Inclusion
+**Subhead:** The Governance Layer
+**Brand:** LightSpeed Holdings™
 
-## Card 2: Start Small
+## Card 2 (The Stakes)
+**Headline:** Speed without control creates harm
+**Body:** AI can support financial inclusion. But in financial services, ungoverned agents can mishandle data, trigger the wrong action, and weaken trust.
+**Note:** The goal is accountable, auditable, and safe access.
 
-**Title:** Start with 3–5 Agents
+## Card 3 (Five Approval Tiers)
+**Headline:** Autonomy is earned by risk class
+**Body:**
+- Autonomous: routine actions with no external commitment
+- HITL-approved: data access or customer-facing outcomes
+- Reviewed: policy, budget, or material operating changes
+- Snoozed: high-impact actions deferred for a human decision
+- Cleared: treasury, external commitments, or legal/regulatory consequences
 
-**Key Point:** Define role, scope, and approval tier before any agent runs. The registry is cheap to write and expensive to skip. An SME can start with 3 agents and expand to 12 as the system proves its value.
+## Card 4 (Controls That Build Trust)
+**Headline:** Governance needs the full stack
+**Body:**
+- Named human accountability and defined agent roles
+- Task queue with owner, audit log, and dead-letter path
+- Sovereign data defaults (DPA 2017/2024 and GDPR-grade)
+- Bounded seven-tool sandbox and visible variable cost
 
-## Card 3: The Queue
-
-**Title:** One Queue Before Any Agents
-
-**Key Point:** Even a file-backed inbox with leases and a dead-letter path gives you durability, audit, and a place for failure to land. This is days of work, not a platform purchase.
-
-## Card 4: Utilization
-
-**Title:** Utilization from Day One
-
-**Key Point:** If you cannot see which agents are consuming work this week, you are operating on anecdote. KPI-003-style utilization is the cheapest possible sensor.
-
-## Card 5: CTA
-
-**Title:** Download the Monitor
-
-**Key Point:** Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+## Card 5 (CTA)
+**Headline:** Start small, keep trust intact
+**Body:** Start with 3 to 5 agents. Define role, owner, scope, tools, and approval tier before they run. Run a 90-day pilot in one department.
+**CTA:** Follow the series. Download the Malawi Agentic AI Monitor.
+**Hashtags:** #AgenticAI #FinancialInclusion #AIGovernance #Malawi #SADC #ResponsibleAI

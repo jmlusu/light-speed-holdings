@@ -13,7 +13,7 @@
   * Key policy requirements or prohibitions
   * stakeholder groups affected
   * Compliance markers (✓ met, ✗ pending, ! partial)
-- Color coding using LightSea palette for each reservation:
+- Color coding using LightSpeed palette for each reservation:
   * Navy #070A40: Data sovereignty
   * Cyan #00BFFF: Privacy protections
   * Red #DC3641: Security standards

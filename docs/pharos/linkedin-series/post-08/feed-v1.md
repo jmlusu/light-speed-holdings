@@ -1,23 +1,27 @@
-# Feed v1: Post 8 - AI Governance in Malawi
+# Feed v1: Post 8 - AI Governance in Malawi: From Policy Questions to Operating Design
 
-Derived 2026-10-02 from `draft-v1.md` (CEO-approved). Verbatim extracts only - no new claims.
+Derived from `draft-v1.md`; aligned to the draft article for consistency.
+**Status:** Draft (not yet published)
 
 ---
 
-Every conversation we have with a Malawian or SADC institution about agentic AI runs into the same four objections. Won't work in low bandwidth. Where does the data go. What about technology debt and lock-in. And the oldest one: AI failed before, why would it work here. These are not objections to argue away. They are design requirements. This is AI governance in Malawi: how the G (Governance) layer answers each with architecture rather than reassurance.
+When leaders in Malawi discuss AI governance, the conversation often starts with policy. That is necessary. But policy alone does not answer the operating question: how should an organisation actually design, deploy, and supervise AI agents in a way that is safe, lawful, and useful?
 
-Bandwidth first. LightSpeed Holdings™ runs in this reality daily. Our architecture assumes intermittent connectivity as the default: offline-capable runtimes, messaging-native interfaces, and queues that buffer work until the link returns. If your oversight mechanism requires a dashboard nobody can load, you do not have oversight. Our approval matrix works over messaging: requests reach the named human on the channel they already use and expire through the approval sweep.
+At LightSpeed Holdings™, we treat governance as an operating design problem.
 
-Data protection. Malawi's Data Protection Act 2017, as amended in 2024, sets the obligations, from lawful basis to cross-border transfer safeguards. Our default posture is DPA 2017/2024 plus GDPR-grade handling: data stays in-country by default, and the registry, the single source of truth our 90 agents run from, is what an auditor reads.
+Four concerns come up repeatedly in Malawi and across SADC:
 
-Technology debt. The engineered answer is economics you can inspect: a 90-day pilot, no multi-year lock-in, and variable cost visible from week one. Agents that once existed as convenient scripts were consolidated into one registry (ADR-032): you cannot govern a population you cannot enumerate.
+1. Low bandwidth: design for intermittent connectivity and lightweight workflows.
+2. Data protection: be clear about where data goes, who can access it, and how decisions are logged. Our baseline is Malawi's Data Protection Act (2017), as amended in 2024, plus GDPR-grade handling.
+3. Technology debt and lock-in: use modular design, visible variable cost, and a 90-day pilot.
+4. Past AI failures: use bounded scope, human approval for material decisions, audit logs, and honest reporting.
 
-AI skepticism. The answer is that governance is the product. Five-tier human-in-the-loop governance lands every agentic action in exactly one tier by risk class, from Tier 1 autonomous to Tier 5 cleared for treasury movements and external commitments. Autonomy is earned per action class, not granted at onboarding.
+Governance cannot sit in a policy document while the system behaves differently. It must show up in the operating model: named human owners, defined agent roles, a five-tier approval structure, a bounded tool sandbox, audit logs, and escalation when an agent reaches its limit.
 
-For institutions in Malawi and across SADC, the policy landscape is moving: DPA 2017/2024 is the operative floor; our gate model answers MACRA's questions of authorization and accountability mechanically; the National AI Strategy consultation is the moment to argue that governance belongs in architecture; the SADC Agentic AI Governance Framework means a design that satisfies Malawi should travel; and UNDP cares most about the 90-day, no-lock-in answer. An institution does not need to wait for perfect regulation to install gates: a registry, a queue, an approval matrix, and an audit log.
+A practical starting point for a Malawian institution: choose one department, one low-risk use case, 3 to 5 agents, clear decision rights, sovereign data defaults, and a 90-day pilot.
 
-Follow along if you design, govern, or procure AI systems in Malawi and SADC: we publish the architecture, the metrics, and the failure paths, not just the outcomes.
+Good AI governance is not about saying yes or no to AI. It is about deciding where AI can help, where humans must decide, and how the organisation proves that boundary is respected.
 
-Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+Follow this series for the architecture, metrics, and failure paths behind governed AI-native organisations in Malawi, SADC, and beyond.
 
-#AgenticAI #AIGovernance #Malawi #SADC #DigitalTransformation
+#AIGovernance #Malawi #SADC #AgenticAI #ResponsibleAI #DataProtection

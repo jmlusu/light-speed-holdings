@@ -16,7 +16,7 @@
   * "Consumer protection for AI-mediated services"
   * "Quality of service metrics for AI agents"
 - Compliance checkpoints and certification markers
-- LightSea brand colors applied to MACRA domains
+- LightSpeed brand colors applied to MACRA domains
 - Title: "MACRA Regulatory Framework: Telecommunications & AI Governance in Malawi"
 
 **Purpose:** Visualizes how MACRA's telecommunications regulatory framework intersects with and governs AI agent operations in Malawi.

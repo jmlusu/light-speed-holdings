@@ -15,6 +15,8 @@
 
 **VERDICT (copy): STYLE PASS ,  draft length within spec; em-dash style resolved; CEO review batch-2 pending**
 
+**Publication note:** `feed-v1.md` published on LinkedIn (confirmed by user, 2026).
+
 ## Content QA Findings
 
 - [ ] **Word count: 1,795 words within 1,200–1,800 spec.** Draft trimmed and within spec; no CEO waiver needed.

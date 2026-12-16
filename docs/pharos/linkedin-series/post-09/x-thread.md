@@ -1,19 +1,38 @@
-# X Thread - Post 9: Measuring AI-native Organizations
+# X Thread: Post 9 - How to Measure an AI-Native Organisation
 
-🧵 You cannot govern what you cannot measure, and you cannot scale what you cannot govern. Every AI-native claim we have made in this series is checkable against numbers computed from real sources, including the flattering ones and the embarrassing ones. Here is how the measurement layer works. 🧵
+**Series:** AI-Native Organizations (11 posts)
+**Post:** 9
+**Framework Layer:** V (Value & Impact)
+**Source of truth:** `post-09/draft-v1.md`, `post-09/feed-v1.md`
+**Status:** Draft (not yet published)
 
-1/7 📐 The measurement chain mirrors an OKR tree: Input → Process → Output → Outcome. Input: what did we fund and equip. Process: did the system work as designed. Output: what shipped. Outcome: did the organization get better. Skip a level and you get vanity metrics.
+## Thread (8 tweets)
 
-2/7 🎯 Rule one: no owner, no KPI. Every KPI in our file has a named owner, a target, a formula, and a source, printed next to it. A number nobody acts on is not a KPI. It is decoration.
+1/8
+Many organisations can describe their AI ambitions. Far fewer can measure whether their AI operating model is actually working. That is a problem.
 
-3/7 📊 Agent Utilization (KPI-003): distinct active agents in the 30-day window / registered agents × 100. Target 80. Why the registry matters: the denominator is a governed list, so utilization cannot be gamed by quietly adding agents. No registry, no KPI: build the registry first.
+2/8
+If an organisation cannot measure its AI system, it cannot govern it. And if it cannot govern it, it should not scale it.
 
-4/7 😬 The honesty test. Our KPI-003 reads 1.5% against an 80% target. KPI-004 Build Success Rate reads 100%. Publishing both is the credibility strategy. An org that quotes only flattering metrics is running marketing, not measurement.
+3/8
+At LightSpeed Holdings™, we treat measurement as part of the operating architecture. This is the V (Value & Impact) layer of the H-A-O-M-T-G-V framework.
 
-5/7 ⭕ The nulls are features. ARR, customer satisfaction, and employee NPS read `current: null` and render "n/a", because no real source exists yet. CEO rule (2026-08-08): KPIs computed from real sources, never hardcoded dummies. A KPI you cannot trace is a KPI you should not quote to a board.
+4/8
+A useful measurement model answers four questions:
+1. Input: what did we put in?
+2. Process: did it work as designed?
+3. Output: what did it produce?
+4. Outcome: did the organisation improve?
 
-6/7 🗓️ What to instrument: 30 days → one registry, one queue, utilization weekly, success rate, dead-letter count. Five numbers, all files you own. By 90 days → cost per agent on the invoice, decisions by tier, SLA adherence, one outcome metric with a real source.
+5/8
+A few rules matter. Every KPI needs an owner. Every KPI needs a source. Denominators must be real. Agent utilisation only makes sense when the agent registry is defined.
 
-7/7 📥 Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+6/8
+Report uncomfortable numbers. Honest measurement builds trust. Do not invent missing data. If there is no source yet, the correct value is n/a.
 
-#AINative #ValueImpact #Malawi #SADC #AgenticAI
+7/8
+For a Malawi or SADC pilot, start simple. First 30 days: registered agents, tasks completed, failed tasks, human approvals, basic operating cost. By 90 days: utilisation, approval time, failure rate, cost per workflow, one outcome metric.
+
+8/8
+A small, well-measured pilot is more credible than a large AI announcement with no evidence. Follow the series. Download the Malawi Agentic AI Monitor.
+#AgenticAI #AIGovernance #DigitalTransformation #Malawi #SADC #PerformanceManagement

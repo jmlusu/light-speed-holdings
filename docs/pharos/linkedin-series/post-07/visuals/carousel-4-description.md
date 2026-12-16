@@ -12,7 +12,7 @@
   * Credit bureaus
 - Overlap/intersection areas showing coordinated governance zones
 - Handoff points and coordination protocols between institutions
-- LightSea brand colors for each institution type
+- LightSpeed brand colors for each institution type
 - Protocol annotations: "data sharing agreements", "approval reciprocity", "conflict resolution mechanisms"
 - Central coordination hub or coordination council representation
 - Title: "Cross-Institutional Governance Coordination"

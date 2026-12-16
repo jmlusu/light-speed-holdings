@@ -1,37 +1,47 @@
-# Carousel Copy - Post 8: AI Governance in Malawi
+# Carousel Copy: Post 8 - AI Governance in Malawi: From Policy Questions to Operating Design
 
-**Card structure (per plan §4):** 4 cards - Reservations → Answers → Policy → Adoption
+**Series:** AI-Native Organizations (11 posts)
+**Post:** 8
+**Framework Layer:** G (Governance)
+**Source of truth:** `post-08/draft-v1.md`, `post-08/feed-v1.md`
+**Status:** Draft (not yet published)
 
-## Card 1: The Four Reservations
+## Card 1 (Cover)
 
-**Title:** Four Objections, Four Answers
+**Title:** AI Governance in Malawi
+**Subtitle:** From Policy Questions to Operating Design
+**Footer:** LightSpeed Holdings™ | H-A-O-M-T-G-V: G (Governance)
 
-**Key Point:** Every conversation about agentic AI in Malawi runs into the same four objections: won't work in low bandwidth. where does the data go. tech debt and lock-in. AI failed before. These are not objections to argue away; they are design requirements.
+## Card 2 (The Operating Question)
 
-## Card 2: The Engineered Answers
+**Headline:** Policy is necessary. It is not enough.
+**Body:** The operating question: how should an organisation design, deploy, and supervise AI agents in a way that is safe, lawful, and useful in Malawi?
+**Note:** Governance is an operating design problem.
 
-**Title:** Answers, Not Reassurances
+## Card 3 (Four Concerns, Four Design Answers)
 
-**Key Point:**
-- Bandwidth → offline-capable runtimes, messaging-native queues, PWA buffering
-- Data → DPA 2017/2024 + GDPR defaults, in-country by default, registry an auditor can read
-- Debt → 90-day pilot, no rip-and-replace, visible variable cost
-- Skepticism → five-tier HITL (ADR-017) with audit logs, circuit breakers, honesty badges
+**Headline:** Four concerns we hear in Malawi and SADC
+**Body:**
+- Low bandwidth: design for intermittent connectivity and lightweight workflows.
+- Data protection: clear data rules, access controls, audit records. Baseline: Malawi DPA (2017, amended 2024) plus GDPR-grade handling.
+- Lock-in: modular design, visible variable cost, 90-day pilot.
+- Past AI failures: bounded scope, human approval, audit logs, honest reporting.
 
-## Card 3: The Policy Landscape
+## Card 4 (Governance in the Operating Model)
 
-**Title:** Policy Is Moving
+**Headline:** Governance must live in the system
+**Body:**
+- Named human owners for decisions
+- Defined agent roles and boundaries
+- Five-tier approval structure
+- Bounded tool sandbox
+- Audit logs and escalation
 
-**Key Point:** DPA 2017/2024. MACRA. The National AI Strategy consultation. The SADC Agentic AI Governance Framework. UNDP-funded pilots. Every one asks: who decides, on what basis, how would we know? That is the governance layer's design question.
+**Line:** Match the level of control to the level of risk.
 
-## Card 4: What to Install First
+## Card 5 (CTA)
 
-**Title:** Install the Gates First
-
-**Key Point:** You do not need perfect regulation to start. You need: a registry of who can do what, one queue with leases and a dead-letter path, a five-tier approval matrix, and an audit log. Governance in the architecture, not the prompt.
-
-## CTA Card (end card)
-
-**Title:** Download the Monitor
-
-**Key Point:** Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+**Headline:** A practical starting point
+**Body:** One department. One low-risk use case. 3 to 5 agents. Clear decision rights. Sovereign data defaults. Audit log from day one. Review after a 90-day pilot.
+**CTA:** Follow the series. Download the Malawi Agentic AI Monitor.
+**Hashtags:** #AIGovernance #Malawi #SADC #AgenticAI #ResponsibleAI #DataProtection
