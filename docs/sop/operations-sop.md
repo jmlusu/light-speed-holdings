@@ -412,7 +412,22 @@ The operations team follows a continuous improvement cycle:
 - Metrics must be collected and reported on the defined cadence
 - Escalation rules must be tested monthly
 
-## 15. Related Documents
+## 15. Thought Leadership Planning Artifacts
+
+This register covers operational control for Pharos/marketing thought-leadership planning artifacts.
+
+| Artifact | Path | Owner | Review cadence | Notes |
+|----------|------|-------|----------------|-------|
+| Series 2 AI-Native Orgs / Malawi & SADC governance plan | `docs/Pharos/ai-native-orgs-sadc-governance-series-plan.md` | Chief of Staff (planning), Internal Comms Lead (publishing ops) | Review before S2-P1 drafting starts; then weekly during active series | Planning/doc scaffold only. Do not publish until Series 1 publishing/visual backlog is clear. |
+
+**Operating rules:**
+
+- **Extend, do not bloat:** Approved/published governance articles keep original scope. Series 1 Post 8 remains focused on the original Four Reservations (#1-#4). Concerns #5-#14 become separate posts/articles.
+- **Review owners:** Legal Owner reviews policy/legal/data-protection claims; Marketing Owner reviews voice/positioning/CTA; Product Owner/CTO reviews technical/architecture claims; Internal Comms Lead confirms package completeness and scheduling.
+- **Cadence:** Legal/Marketing/Product review at plan approval and before each post moves to `Ready for CEO review`; weekly publishing-ops check during active series; post-series retrospective after S2-P10.
+- **Evidence gate:** External statistics and policy claims must carry source/date and `Needs verification` status until exact wording is confirmed.
+
+## 16. Related Documents
 
 - `docs/ARCHITECTURE.md` - System architecture
 - `docs/DEVOPS-PLAN.md` - DevOps and infrastructure
@@ -422,6 +437,7 @@ The operations team follows a continuous improvement cycle:
 - `src/ai_company/orchestrator/scheduler.py` - Scheduled operations
 - `src/ai_company/orchestrator/escalation.py` - Escalation management
 - `src/ai_company/dashboard/` - CEO Dashboard
+- `docs/Pharos/ai-native-orgs-sadc-governance-series-plan.md` - Series 2 planning artifact (governance concern landscape)
 
 ---
 
