@@ -218,6 +218,22 @@ LLM data processing considerations:
 | Accessibility | WCAG 2.1 AA for dashboard | Quarterly audit |
 | Industry standards | SOC 2 Type II (target) | Annual audit |
 
+### 7.3 AI Governance Claims & Public-Content Review
+
+This control applies to thought-leadership, policy, marketing, and sales content that makes legal, regulatory, data-protection, cybersecurity, or governance claims.
+
+**Required checks before publication:**
+
+- **Malawi data protection references:** Verify the exact instrument name and status before publishing: Malawi Data Protection Act, 2017 (Act No. 3 of 2017), as amended in 2024. Do not cite an amendment as in force unless the effective status/date is confirmed.
+- **GDPR-grade baseline phrasing:** GDPR may be referenced as a baseline/position for handling discipline (for example, "GDPR-grade handling as the baseline") only where accurate. Do not present GDPR as Malawi law and do not present baseline alignment as formal legal certification or legal advice.
+- **Cross-border transfer claims:** Any claim about data leaving Malawi, regional transfers, sovereign hosting, or local processing must be reviewed against the actual data flow, vendor terms, and applicable legal basis/safeguards. Mark unverified transfer claims as `Needs verification`.
+- **No-legal-advice rule:** Public content must not be framed as legal advice. Use plain-language caveats where appropriate ("general information", "not legal advice") for policy explainers and regulator-facing briefs.
+- **Accuracy review trigger:** Legal review is required before publication when content includes: statutory/regulatory citations; data protection or cross-border transfer claims; cybersecurity/fraud incident references; claims about regulator expectations; or commitments that create legal/compliance obligations.
+- **Evidence standard:** Policy/statutory claims must include source name, URL, date accessed/issued, and exact wording note in the supporting research package. Unverified claims remain marked `Needs verification`.
+- **Incident language:** Cybersecurity and fraud examples in public content must be generic unless a real incident is public, sourced, and approved for reference. No confidential client incidents.
+
+**Approval path:** Content owner drafts -> Legal reviews legal/policy claims -> Marketing/Comms reviews voice -> CTO/Product reviews technical claims where relevant -> final approver per Marketing SOP matrix.
+
 ## 8. Risk Assessment
 
 ### 8.1 Legal Risk Matrix

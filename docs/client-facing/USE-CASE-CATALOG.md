@@ -60,9 +60,11 @@ discipline, honesty-badged, and built into every offer.
 | Reservation | Answer (summary) |
 |-------------|-----------------|
 | Low-bandwidth | Offline-first architecture, local models via Ollama, WhatsApp-native, PWA with offline queues. Traffic quota-first on weak links. We test where you operate because we operate there. |
-| Data protection | Sovereign in-country processing; every cross-border LLM flow documented in G1–G4 governance gates; DPA 2017/2024 + GDPR from day one; no client data used to train models. |
-| Technology debt | 90-day pilot API connectors — no rip-and-replace, no lock-in. Our own engineering debt is tracked, linted, and budgeted. Agent cost is variable, visible, and optimisable. |
-| Skepticism | 5-tier human-in-the-loop approvals, immutable audit trails, risk-classified tiers, circuit breakers, red-team and eval gates. Honesty badges on every claim — we never fabricate proof. |
+| Data protection | Sovereign in-country processing; every cross-border LLM flow documented in G1-G4 governance gates; DPA 2017/2024 + GDPR from day one; no client data used to train models. |
+| Technology debt | 90-day pilot API connectors, no rip-and-replace, no lock-in. Our own engineering debt is tracked, linted, and budgeted. Agent cost is variable, visible, and optimisable. |
+| Skepticism | 5-tier human-in-the-loop approvals, immutable audit trails, risk-classified tiers, circuit breakers, red-team and eval gates. Honesty badges on every claim, we never fabricate proof. |
+
+**Messaging guardrails (14 concerns / 5 themes, no new capability claims):** The Four Reservations remain the trust core. Extended concern map for messaging and content planning: Theme 1 Infrastructure & digital readiness (#1 connectivity/bandwidth, #6 electricity/compute, #5 digital inequality/affordability cross-link). Theme 2 Data, sovereignty & security (#2 data protection/sovereignty, #7 data quality/interoperability, #9 cybersecurity/malicious use). Theme 3 Responsible & inclusive AI (#5 inclusive access, #8 language/cultural relevance, #10 bias/fairness/accountability). Theme 4 Institutional & regulatory readiness (#11 skills/institutional readiness, #12 regulatory fragmentation, #14 workforce transition). Theme 5 Economic & operational sustainability (#3 technology debt/lock-in, #13 financial sustainability). Cross-cutting: #4 previous AI failures. Use this as framing only; do not claim new offers, deployments, certifications, or outcomes.
 
 Full doctrine, evidence mapping, and capability DNA framing:
 `docs/RESERVATIONS-STRATEGY.md`

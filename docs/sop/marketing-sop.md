@@ -238,7 +238,49 @@ Handoff is recorded as a `MessageBus` task (`sender_id: cmo`, `receiver_id: sale
 | Content production volume | 8+ pieces per month | Monthly | Content Manager |
 | Brand consistency score | >= 95% | Quarterly | Marketing Lead |
 
-## 10. Compliance Requirements
+## 10. Thought Leadership Series Planning Rule
+
+This rule applies to Pharos thought-leadership series and public policy/strategy content.
+
+- **Extend, do not bloat:** Approved or published governance articles keep their original scope. Series 1 Post 8 remains focused on the original Four Reservations (#1-#4: connectivity/bandwidth, data protection/sovereignty, technology debt/lock-in, previous AI failures/skepticism). Do not convert it into a 14-concern catalogue.
+- **New concerns become separate posts:** Extended concerns (#5-#14) are planned as separate articles with explicit concern/theme mapping, CTA, and evidence package.
+- **Strategic framing required:** Every Series 2 planning artifact must preserve the distinction: AI readiness is not the same as AI governance, and AI governance is not the same as AI operating capability. Core question: How do African organisations move from experimenting with AI to operating AI-enabled organisations that are accountable, sustainable, and fit for their operating environments?
+- **Readiness gate before publication:** Series 2 starts only after the Series 1 publishing/visual backlog is clear. S2-P1 provisional publish is Mon 2026-12-22 07:00 CAT only if backlog is clear; otherwise slip to the next Mon/Wed/Fri 07:00 CAT slot. Default holiday skip: Fri 2026-12-26 and Fri 2027-01-02.
+
+### 10.1 Extended AI Governance Concern Landscape (14 concerns / 5 themes)
+
+| Theme | Concerns | Lens |
+|-------|----------|------|
+| 1. Infrastructure & digital readiness | #1 Connectivity and bandwidth (Reliable access); #6 Electricity and computing infrastructure (Infrastructure readiness); #5 Digital inequality and affordability (Inclusive access, cross-links Theme 3) | Can the environment access and sustain AI-enabled work? |
+| 2. Data, sovereignty & security | #2 Data protection and sovereignty (Privacy and control); #7 Data quality and interoperability (Reliable information); #9 Cybersecurity and malicious use (System and institutional security) | Is data controlled, reliable, and protected? |
+| 3. Responsible & inclusive AI | #5 Digital inequality and affordability (Inclusive access); #8 Language and cultural relevance (Local applicability); #10 Algorithmic bias and discrimination (Fairness and accountability) | Is AI usable and fair in local context? |
+| 4. Institutional & regulatory readiness | #11 Skills and institutional readiness (Human and organisational capacity); #12 Regulatory fragmentation (Legal and institutional coordination); #14 Workforce transition (Organisational and human impact) | Can institutions govern and absorb AI? |
+| 5. Economic & operational sustainability | #3 Technology debt and lock-in (Long-term technology independence); #13 Financial sustainability (Long-term economic viability) | Can AI remain affordable, maintainable, and independent? |
+| Cross-cutting | #4 Previous AI failures (Trust and operational safeguards) | Proof, safeguards, and honest reporting. |
+
+### 10.2 Required Per-Post Package and QA Gates
+
+Before a Series 2 post is marked `Ready for CEO review` or scheduled:
+
+- Required package: `draft-v1.md`, `feed-v1.md`, `research-evidence.md`, `x-thread.md`, `carousel-copy.md`, `substack-section.md`, `video-script.md`, `qa-report.md`, and `visuals/README.md` (or equivalent visual brief assets).
+- Metadata required in draft/feed: series/post number, title, H-A-O-M-T-G-V layer, concern/theme mapping, CTA, status, and provisional/published date.
+- Evidence gate: external statistics, legal claims, and policy claims must include source name, URL, date, and a `Needs verification` note until exact wording/date is confirmed.
+- Voice gate: builder-writer-advocate; professional plain English; Malawi/SADC grounded; no emojis; no em dashes; `LightSpeed Holdings™` on first mention in each document.
+- Honesty gate: no invented clients, deployments, revenue, ROI, or "proven" outcomes. Cybersecurity/fraud examples must be generic.
+- Review gate: Legal reviews policy/legal claims; Marketing reviews voice and positioning; Product/CTO reviews technical/architecture claims.
+
+### 10.3 Source Verification Rule (External Stats)
+
+Before quoting or publishing external statistics, confirm the exact source wording, date, and scope. Default sources to verify for Series 2:
+
+- OECD, "Governing with Artificial Intelligence: The State of Play and Way Forward in Core Government Functions" / OECD AI Governance in Africa context (2026) - verify exact title/date/URL used.
+- UNDP, "Malawi Digital Readiness Assessment" (2024).
+- Malawi Government/UNFCCC, "Malawi Technology Needs Assessment" (2024).
+- IMF, "Unlocking the Potential of AI in Sub-Saharan Africa" (2026) - verify exact title/date/URL.
+- UNDP, "AI and Compute Infrastructure in Africa" / local compute infrastructure report (2026) - verify exact title/date/URL.
+- GSMA connectivity/mobile internet figures for Malawi/SADC/Sub-Saharan Africa (2026) - mark as `Needs verification` until exact figure wording/date is confirmed. Do not publish "~80% offline despite coverage" as verified without confirmed source wording.
+
+## 11. Compliance Requirements
 
 - All published content must be reviewed before publication
 - Technical claims must be verifiable against the codebase
@@ -246,6 +288,7 @@ Handoff is recorded as a `MessageBus` task (`sender_id: cmo`, `receiver_id: sale
 - Content must comply with platform-specific advertising guidelines
 - User testimonials require written consent
 - Content archives must be maintained for 2 years
+- External stats/policy claims in thought-leadership content must carry source/date and `Needs verification` status until confirmed
 
 ## 11. Related Documents
 
