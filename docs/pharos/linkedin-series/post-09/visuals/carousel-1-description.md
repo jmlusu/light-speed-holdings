@@ -13,7 +13,7 @@
   * "Stakeholder Satisfaction" - NPS or satisfaction scores across stakeholders
 - Each KPI with: current value, target value, trend arrow (up/down/sideways)
 - Progress bars showing % of target achieved
-- LightSea brand colors for KPI indicators and status colors
+- LightSpeed brand colors for KPI indicators and status colors
 - Title: "Key Performance Indicators for AI-native Organizations"
 
 **Purpose:** Provides a standardized set of metrics that AI-native organizations can use to measure their performance and value creation.

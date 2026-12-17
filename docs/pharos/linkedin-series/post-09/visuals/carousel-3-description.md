@@ -12,7 +12,7 @@
   * Stage 5: Enterprise-wide strategic impact measurement
 - Each stage with: key metrics, measurement tools, data sources
 - Transition annotations showing how measurement sophistication increases
-- LightSea brand colors marking different framework stages
+- LightSpeed brand colors marking different framework stages
 - Comparative before/after metric snapshots at each stage
 - Title: "Impact Measurement Framework Evolution for AI-native Organizations"
 

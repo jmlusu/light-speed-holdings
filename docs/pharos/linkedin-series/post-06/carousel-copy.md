@@ -1,31 +1,39 @@
-# Carousel Copy - Post 6: Agentic AI in Health & M&E
+# Carousel Copy: Post 6 - How to Keep AI Agents Safe in Health Administration: The Tools and Actions Layer
 
-## Card 1: The Health Question
+**Series:** AI-Native Organizations (11 posts)
+**Post:** 6
+**Status:** Published on LinkedIn (feed-v1), as confirmed by user
 
-**Title:** AI in Health & M&E
+---
 
-**Key Point:** AI in health and M&E is not a separate category. It is AI-native architecture applied to regulation-sensitive domains. The question is not "can AI improve health outcomes?" but "how is the architecture designed?"
+## Card 1 (Cover)
+**Headline:** How to Keep AI Agents Safe in Health Administration
+**Subhead:** The Tools and Actions Layer
+**Brand:** LightSpeed Holdings™
 
-## Card 2: Start Small
+## Card 2 (The Rule)
+**Headline:** No tool, no action
+**Body:** Safe agentic AI does not begin with a smarter model. It begins with bounded tools, clear ownership, and auditable governance.
+**Note:** Agents operate within a canonical seven-tool sandbox: read, edit, grep, list, bash, webfetch, and task.
 
-**Title:** Start with 3–5 Agents
+## Card 3 (Bounded Tools in Health Administration)
+**Headline:** Narrow the sandbox for sensitive work
+**Body:**
+- read: de-identified records and approved datasets only
+- edit: administrative reporting outputs and KPI dashboards, not raw patient records
+- webfetch: trusted sources, including WHO APIs and ministry portals
+- task: clearly defined administrative workflow steps with a named owner
 
-**Key Point:** Define role, scope, and approval tier before any agent runs. The registry is cheap to write and expensive to skip. An SME can start with 3 agents and expand to 12 as the system proves its value.
+## Card 4 (Controls That Make It Safe)
+**Headline:** Tools need the other layers
+**Body:**
+- Human sign-off through a five-tier approval model
+- Task-queue orchestration with audit logs and dead-letter handling
+- Sovereign data defaults and visible operating costs from week one
+- Declared registry entries: role, owner, tools, approval tier, data scope
 
-## Card 3: The Queue
-
-**Title:** One Queue Before Any Agents
-
-**Key Point:** Even a file-backed inbox with leases and a dead-letter path gives you durability, audit, and a place for failure to land. This is days of work, not a platform purchase.
-
-## Card 4: Utilization
-
-**Title:** Utilization from Day One
-
-**Key Point:** If you cannot see which agents are consuming work this week, you are operating on anecdote. KPI-003-style utilization is the cheapest possible sensor.
-
-## Card 5: CTA
-
-**Title:** Download the Monitor
-
-**Key Point:** Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+## Card 5 (CTA)
+**Headline:** Start small, govern early
+**Body:** Start with 3 to 5 agents. Define administrative role, ownership, and operational boundaries before deployment. Establish one task queue and run a 90-day pilot in one department.
+**CTA:** Follow this series for further perspectives on the architecture, metrics, and failure paths behind governed AI-native organisations in Malawi, SADC, and beyond.
+**Hashtags:** #AgenticAI #HealthAdministration #DigitalHealth #AIGovernance #Malawi #SADC

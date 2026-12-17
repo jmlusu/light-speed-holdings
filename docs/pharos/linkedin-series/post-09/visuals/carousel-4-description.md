@@ -14,7 +14,7 @@
   * Employee productivity
   * Revenue growth rate
 - Each dimension with: traditional org metric, AI-native org metric, % improvement
-- LightSea brand colors differentiating the two organizational types
+- LightSpeed brand colors differentiating the two organizational types
 - Central "AI-Native Advantage" highlight with key improvement statistic
 - Title: "Traditional vs AI-native: Value Creation Comparison"
 

@@ -1,29 +1,38 @@
-# Video Script - Post 6: Agentic AI in Health & M&E
+# Video Script: Post 6 - How to Keep AI Agents Safe in Health Administration: The Tools and Actions Layer
 
 **Series:** AI-Native Organizations (11 posts)
 **Post:** 6
-**Format:** 60–90 second script, 5-shot list
-**Generated:** 2026-09-28
+**Status:** Published on LinkedIn (feed-v1), as confirmed by user
+**Target length:** 75 seconds (6 shots)
 
-## Shot List
+---
 
-| Shot | Duration | Visual | Script |
-|------|----------|--------|--------|
-| 1 | 0–10s | LightSpeed logo on navy background, `™` mark | "LightSpeed Holdings Limited™" |
-| 2 | 10–25s | Screen recording: 3-agent health dashboard, MessageBus task flow | "AI in health and monitoring & evaluation is not a separate category." |
-| 3 | 25–40s | Org chart visualization: 3 agents → departments → governance tiers | "It is AI-native architecture applied to regulation-sensitive domains." |
-| 4 | 40–55s | HITL governance flow diagram: autonomous → approved → reviewed → snoozed → cleared | "Five-tier human-in-the-loop governance ensures every agentic action is accountable." |
-| 5 | 55–70s | Malawi flag + LightSpeed logo split screen | "For Malawi and SADC health institutions: sovereign data defaults, 90-day pilot, visible variable cost, no lock-in." |
-| 6 | 70–85s | Call to action: Malawi Agentic AI Monitor cover | "Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context." |
-| 7 | 85–90s | Fade to black, website URL | "LightspeedHoldings.vercel.app" |
+## Shot 1 (0:00-0:10)
+**On-screen text:** AI in Health Administration Needs Bounded Tools
+**VO:** "AI in health administration is not just another technology project. At LightSpeed Holdings™, we see it as AI-native architecture applied to a sensitive institutional domain."
+**Visual direction:** Title card with series branding placeholder.
 
-## Script Narrative (Full)
+## Shot 2 (0:10-0:24)
+**On-screen text:** No tool, no action
+**VO:** "Safe agentic AI does not begin with a smarter model. It begins with bounded tools. Our agents operate within a canonical seven-tool sandbox: read, edit, grep, list, bash, webfetch, and task. If a tool is not approved, it cannot be used."
+**Visual direction:** Simple graphic showing the seven tool names inside a bounded container.
 
-"LightSpeed Holdings Limited™ operates a live AI-native enterprise. We have 90 AI agents coordinated across 20 departments through a MessageBus task queue. Every agentic decision is governed by a five-tier human-in-the-loop approval matrix: from fully autonomous operation through to cleared decisions. For Malawi and SADC health institutions, this framework requires sovereign data defaults, offline-first operation, and visible variable cost: no rip-and-replace, 90-day pilot model. The agent economy is underwritten by eight recurring revenue products, so every agent serves work with a clear economic purpose. The seven-tool sandbox limits what agents can do: read, edit, grep, list, bash, webfetch, task. No tool, no action. Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context."
+## Shot 3 (0:24-0:40)
+**On-screen text:** Narrow the sandbox for Health Administration
+**VO:** "In health administration, those tools are narrowed further. Read is limited to de-identified records and approved datasets. Edit is limited to administrative reporting outputs and KPI dashboards, not raw patient records. Webfetch is limited to trusted sources such as WHO APIs and ministry portals."
+**Visual direction:** Three-column callout for read, edit, and webfetch limits.
 
-## Technical Notes
+## Shot 4 (0:40-0:54)
+**On-screen text:** Tools need the other controls
+**VO:** "Tools only work safely with other controls: human sign-off through a five-tier approval model, task-queue orchestration with audit logs and dead-letter handling, and sovereign data defaults with visible operating costs."
+**Visual direction:** Layered diagram placeholder showing H, A, O, M, T, G, V with T highlighted.
 
-- Duration: 60–90 seconds
-- Voice: CEO "builder-writer-advocate", professional, authoritative, first-person plural for company work
-- Brand enforcement: navy/red/cyan palette, Arial type scale, `™` on first company mention, no emojis
-- Output format: MP4 via ComfyUI pipeline or Vite React SPA demo
+## Shot 5 (0:54-1:06)
+**On-screen text:** Start small. Govern early.
+**VO:** "A practical start for Malawi and SADC is simple. Start with three to five agents. Define role, ownership, and operational boundaries before deployment. Then run a 90-day pilot in one department."
+**Visual direction:** Checklist graphic with four starting steps.
+
+## Shot 6 (1:06-1:15)
+**On-screen text:** Bounded tools. Clear ownership. Auditable governance.
+**VO:** "Safe agentic AI in health administration does not begin with a smarter model. It begins with bounded tools, clear ownership, and auditable governance. Follow the series."
+**Visual direction:** Closing card with CTA and series hashtags placeholder.

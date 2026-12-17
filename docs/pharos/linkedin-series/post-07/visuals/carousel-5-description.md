@@ -12,7 +12,7 @@
 - Real-time indicators: live status counters, waiting times, queue lengths
 - Color-coded paths: green = approved, red = rejected, yellow = pending review
 - Decision point diamonds at each stage
-- LightSea brand colors for status indicators
+- LightSpeed brand colors for status indicators
 - Title: "Real-Time Financial Agent Approval Workflow"
 
 **Purpose:** Provides a concrete, visual representation of how financial agent approvals happen in real-time, from proposal to execution.

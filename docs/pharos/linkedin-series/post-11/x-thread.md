@@ -1,19 +1,22 @@
-# X Thread - Post 11: Lessons From Building LightSpeed
+# X Thread - Post 11: Lessons from Building an AI-Native Organisation
 
-🧵 Ten posts, one framework, and now the honest close: the lessons from actually building an AI-native company, including the ones that cost me time. If you are building in Malawi or SADC, these are the six I would hand you first. 🧵
+**Source:** `post-11/draft-v1.md`
+**Status:** Draft (not yet published)
 
-1/7 🗂️ Lesson 1: The registry is the product. Not the agents, not the models: the enumerated inventory with scope and permissions. When I finally enforced it (ADR-032), it came back at 152 registered agents, most dormant. Consolidating to 90 was the precondition for everything else being true.
+1/9 Building an AI-native organisation teaches a simple lesson: the technology matters, but the operating model matters more. This is the final post in the LightSpeed Holdings™ series.
 
-2/7 📉 Lesson 2: Reliability failures are governance data, not embarrassment. My scheduler missed runs. I let it surface in the metrics, because a system that hides its misses trains you to distrust its hits. An honest null beats a green dashboard nobody believes.
+2/9 Lesson 1: Start with the organisation, not the tool. Define the work, owner, decision rights, data boundaries, and success measure first.
 
-3/7 🪜 Lesson 3: Autonomy is earned per action class, never granted at onboarding. The five-tier sequence is a ratchet: promotion requires measured reliability in your own queue; demotion is always available when the queue says otherwise.
+3/9 Lesson 2: Governance is not a later phase. Approval tiers, audit logs, data boundaries, and escalation paths must be designed in from the start.
 
-4/7 🚪 Lesson 4: One human standard, applied uniformly. The per-department dialect ("legal is stricter," "sales moves fast") is how drift starts. One matrix, one approval sweep, one expired-approval count, reported weekly.
+4/9 Lesson 3: Bounded systems scale better than clever ones. A defined role, limited toolset, named owner, task queue, and five-tier approval model are easier to trust.
 
-5/7 🌍 Lesson 5: Sovereignty is a default you install, not a claim you make. Data in-country, models registered, foreign models behind safeguards - evidenceable at audit time, or stop claiming it.
+5/9 Lesson 4: Evidence matters more than claims. Measure what matters, report uncomfortable numbers, and use n/a when data does not exist.
 
-6/7 💰 Lesson 6: Cost is a dial you watch, not a contract you sign. Per-model, per-department variable cost from week one made the 90-day pilot honest: per-agent cost on the invoice, renegotiated from evidence, not hope.
+6/9 Lesson 5: Local context is a design input. In Malawi and SADC, bandwidth, data protection, trust, and cost discipline shape the system.
 
-7/7 📥 What I got wrong: capability before measurement, demos before audit trails. Starting again, I would invert: registry → queue → 3 traceable KPIs → forbidden list → one tier → then agents. Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+7/9 Lesson 6: Humans must remain accountable. Agents can execute, but humans remain responsible for direction and judgment.
 
-#AINative #StartupLessons #Malawi #SADC #AgenticAI
+8/9 The framework principle: Humans authorize. Agents act. Orchestration orders. Memory persists. Tools stay sandboxed. Governance gates. Value is verified.
+
+9/9 The future belongs to organisations that can organise agents well. Follow the series and download the Malawi Agentic AI Monitor. #AgenticAI #AINative #AIGovernance #Leadership #Malawi #SADC

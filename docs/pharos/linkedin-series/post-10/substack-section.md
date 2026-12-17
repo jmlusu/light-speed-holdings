@@ -1,60 +1,24 @@
 # Substack Section - Post 10: What Should an AI Agent Decide?
 
-**Series:** AI-Native Organizations (11 posts)
-**Post:** 10
-**Issue:** November digest - "AI-Native Organizations: Use Cases & Governance" (policy brief component)
+**Source:** `post-10/draft-v1.md`
+**Status:** Draft (not yet published)
 
-## Monthly Digest Slice
+## What Should an AI Agent Decide?
 
-This issue's decision-rights brief: what an AI agent may decide alone, what requires a shared call, and what is forbidden outright: the five-tier matrix (ADR-017), the RACI a board reads in one page, and the gate stack that makes it auditable.
+As organisations adopt AI agents, leaders face a practical question: what should an agent be allowed to decide on its own? The answer is not only technical. It is a question of management, risk, and accountability.
 
-### The Five Tiers
+If the boundary is unclear, the organisation falls into one of two traps. It gives agents too much freedom and creates avoidable risk. Or it gives agents too little freedom and loses the value the system could have delivered.
 
-| Tier | Name | Agent authority | Human requirement |
-|------|------|-----------------|-------------------|
-| 1 | Autonomous | Acts without pausing | Audited after |
-| 2 | HITL-approved | Proposes; parks in queue | Named human approves first |
-| 3 | Reviewed | Executes | Human reviews within SLA |
-| 4 | Snoozed | Paused | Human must clear the class |
-| 5 | Cleared | Forbidden | Not delegable at all |
+At LightSpeed Holdings™, we handle this through decision rights. This is the Governance layer in the H-A-O-M-T-G-V framework. The starting point is simple: not every action carries the same risk.
 
-Two properties matter more than the labels. **Tiers attach to action classes, not agents** : the same agent is Tier-1 for formatting and Tier-2 for sending, and autonomy is earned per class through measured reliability, never granted at onboarding. **Tier 5 is a wall, not a higher approval** : secret exfiltration, self-modifying governance, unauthorized tier changes, and irreversible external commitments without co-signature are not delegable regardless of performance; a model proposing its own promotion is executing a violation, not making a request.
+We use a five-tier approval model. Autonomous actions are routine actions with no external commitment and no treasury movement. HITL-approved actions affect data access or customer-facing outcomes. Reviewed actions cover policy, budget, or material operating changes. Snoozed actions are high-impact actions deferred for a later human decision. Cleared actions include treasury movements, external commitments, or actions with legal or regulatory consequences.
 
-### The RACI in One Line
+The same agent may act autonomously in one situation and require human approval in another. The decision right belongs to the action, not to the agent's title.
 
-The agent is always **Responsible** for execution proposals; the named human is always **Accountable** for anything above Tier 1. One matrix across all departments — the per-department governance dialect is how drift starts. Expired approvals are governance data: the approval sweep moves stale PENDING requests to EXPIRED (terminal, re-submission required), and the expired count tells you whether the human layer is real.
+Before allowing an agent to act, leaders should ask five questions. What is the action? What is the risk if it goes wrong? Who is accountable for the outcome? What evidence or log will exist after the action? Can the action be reversed? When an action is hard to reverse, affects people materially, involves money, or creates legal exposure, a human should review or approve it.
 
-### The Gate Stack (Mechanisms, Not Slogans)
+Agents can prepare, classify, draft, monitor, and recommend. But humans must remain accountable for policy changes, external commitments, legal or regulatory exposure, major financial decisions, and the rules that govern the agents themselves.
 
-- **Registry**: enumerates agents, scope, permissions
-- **Queue**: parks Tier-2+ actions; leases and SLA clocks
-- **Approval matrix**: versioned ADR; tiers attach to action classes
-- **Approval sweep**: PENDING → EXPIRED, terminal
-- **Audit log**: who, what, when, tier, outcome
-- **Tool sandbox**: the canonical seven tools bound what any action could do
-- **Circuit breakers**: stop runaway loops regardless of tier
-- **Honesty badges**: confidence surfaced at the decision point
+For institutions in Malawi and across SADC, the practical starting point is a decision matrix defined before deployment. List the actions the agent may perform, assign each action a risk tier, name the human owner, define the approval path, and record the decision in an audit log.
 
-Regulator questions ("who authorized this, by name, is it logged, can the principal delegate less tomorrow?") are answered by artifacts, not slides.
-
-### What to Copy
-
-- Start new action classes at Tier 2 or Tier 4; promote to Tier 1 only after measured reliability in your own queue
-- Write the forbidden list first, cheap to write, expensive to skip
-- Wire gates to one queue; approval without a queue is an inbox, a queue without tiers is dispatch
-- Publish the expired count weekly
-
-### Key Takeaways
-
-- Decision rights start with purpose (H): every tier is a delegation from a named human authority, never a grant the system gave itself
-- G and O are one system: the queue provides timing, the tiers provide permission, the audit log provides proof
-- Sandboxes and tiers both fail closed: either one alone leaves an audit finding
-- Gates without counters are untested; a matrix with zero escalations has never been exercised
-
-### CTA
-
-Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
-
-### Archive Link
-
-Previous issues compile Posts 1–10. Post 11 (lessons from building LightSpeed) closes the series; the policy brief synthesizes Posts 8–10.
+The goal is not maximum autonomy. The goal is appropriate autonomy. AI executes. Humans decide. Clear decision rights protect both.

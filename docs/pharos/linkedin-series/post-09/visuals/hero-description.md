@@ -11,7 +11,7 @@
   * Strategic Business Outcomes
   * Operational Efficiency Gains
 - Each quadrant with key KPI gauges, progress bars, and trend indicators
-- LightSea brand color scheme applied across measurement dimensions:
+- LightSpeed brand color scheme applied across measurement dimensions:
   * Navy #070A40 for foundational metrics
   * Cyan #00BFFF for impact metrics
   * Red #DC3641 for strategic outcomes

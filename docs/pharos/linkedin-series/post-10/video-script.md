@@ -1,30 +1,36 @@
-# Video Script — Post 10: What Should an AI Agent Decide?
+# Video Script - Post 10: What Should an AI Agent Decide?
 
-**Series:** AI-Native Organizations (11 posts)
-**Post:** 10
-**Format:** 60–90 second script, 7-shot list
-**Generated:** 2026-09-28
+**Source:** `post-10/draft-v1.md`
+**Status:** Draft (not yet published)
+**Target length:** 60-90 seconds
+**Format:** 6 shots
 
-## Shot List
+## Shot 1 (0-10s)
 
-| Shot | Duration | Visual | Script |
-|------|----------|--------|--------|
-| 1 | 0–8s | LightSpeed logo on navy background, `™` mark | "LightSpeed Holdings Limited™" |
-| 2 | 8–22s | Tier ladder animating: 1 Autonomous → 2 HITL → 3 Reviewed → 4 Snoozed → 5 Cleared (cyan → red) | "Five tiers. What the agent may decide alone, what needs a human, and what is forbidden outright." |
-| 3 | 22–38s | Action-class split: one agent card, two rows — formatting = Tier 1 (green), sending = Tier 2 (amber) | "Tiers attach to action classes, not agents. The same agent formats autonomously but needs approval to send." |
-| 4 | 38–52s | Tier 5 wall visual: four forbidden actions listed, model-proposed promotion stamped VIOLATION | "Tier 5 is a wall, not a higher approval. A model proposing its own promotion is executing a violation." |
-| 5 | 52–66s | RACI one-pager: agent = Responsible, named human = Accountable; expired-approval counter ticking | "The agent is always Responsible. The named human is always Accountable. And the expired count proves the human layer is real." |
-| 6 | 66–80s | Call to action: Malawi Agentic AI Monitor cover | "Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context." |
-| 7 | 80–90s | Fade to black, website URL | "LightspeedHoldings.vercel.app" |
+**On-screen text:** What should an AI agent decide?
+**VO:** "As organisations adopt AI agents, one question becomes unavoidable. What should an agent be allowed to decide on its own?"
 
-## Script Narrative (Full)
+## Shot 2 (10-22s)
 
-"LightSpeed Holdings Limited™ operates a live AI-native enterprise — 90 agents, 20 departments, five-tier human-in-the-loop governance. The hardest question we answer every day is not how capable the models are. It is what may the agent decide. Five tiers: autonomous, HITL-approved, reviewed, snoozed, cleared. Tiers attach to action classes, not agents — the same agent formats autonomously but needs human approval to send. Tier 5 is a wall: secret exfiltration, self-modifying governance, unauthorized tier changes, irreversible commitments without co-signature. A model proposing its own promotion is executing a violation, not making a request. The RACI is one line: the agent is always Responsible, the named human is always Accountable. And we publish the expired-approval count, because if nobody reports unanswered approvals, the human layer is theater. Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context."
+**On-screen text:** Too much freedom creates risk. Too little loses value.
+**VO:** "This is not only a technical question. It is a question of management, risk, and accountability. Unclear boundaries create two failures: too much freedom, or too little value."
 
-## Technical Notes
+## Shot 3 (22-40s)
 
-- Duration: 60–90 seconds
-- Voice: CEO "builder-writer-advocate" — professional, authoritative, first-person plural for company work
-- Brand enforcement: navy/red/cyan palette, Arial type scale, `™` on first company mention, no emojis
-- Output format: MP4 via ComfyUI pipeline or Vite React SPA demo
-- Captions: burned-in, sentence case, no emoji
+**On-screen text:** 5 approval tiers
+**VO:** "At LightSpeed Holdings™, we use a five-tier approval model. Autonomous for routine actions. HITL-approved for data access or customer-facing outcomes. Reviewed for policy, budget, or material changes. Snoozed for high-impact actions deferred to a human. Cleared for treasury, external commitments, or legal and regulatory consequences."
+
+## Shot 4 (40-55s)
+
+**On-screen text:** The decision right belongs to the action.
+**VO:** "The same agent may act autonomously in one situation and need human approval in another. The decision right belongs to the action, not to the agent's title."
+
+## Shot 5 (55-75s)
+
+**On-screen text:** 5 questions before action
+**VO:** "Before an agent acts, ask five questions. What is the action? What is the risk? Who is accountable? What log will exist? Can it be reversed? If the action affects people, money, legal exposure, or is hard to reverse, a human should decide."
+
+## Shot 6 (75-90s)
+
+**On-screen text:** Appropriate autonomy. AI executes. Humans decide.
+**VO:** "For Malawi and SADC, define the matrix before deployment: action, risk tier, human owner, approval path, audit log. The goal is not maximum autonomy. It is appropriate autonomy. Follow the series and download the Malawi Agentic AI Monitor."

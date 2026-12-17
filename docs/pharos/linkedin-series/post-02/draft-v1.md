@@ -15,7 +15,7 @@
 
 "90 AI agents" is the kind of number that invites two reactions. Skeptics assume it means 90 chatbots. Enthusiasts assume it means 90 employees replaced. Both are wrong, and the distance between the assumption and the reality is where the actual lesson lives.
 
-When we say LightSpeed Holdings runs 90 AI agents, we mean something specific and checkable: 90 role-bounded personas defined in one company registry, distributed across 20 departments, each with an explicit domain scope and permission boundary, each measured, each governed by the same approval matrix that governs everything else in the company. The number is a claim about architecture, not about headcount reduction.
+When we say LightSpeed Holdings™ runs 90 AI agents, we mean something specific and checkable: 90 role-bounded personas defined in one company registry, distributed across 20 departments, each with an explicit domain scope and permission boundary, each measured, each governed by the same approval matrix that governs everything else in the company. The number is a claim about architecture, not about headcount reduction.
 
 So let's take the number apart.
 

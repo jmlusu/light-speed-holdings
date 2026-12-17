@@ -1,60 +1,37 @@
-# QA Report ,  Post 8: AI Governance in Malawi
+# QA Report: Post 8 - AI Governance in Malawi: From Policy Questions to Operating Design
 
-**Generated:** 2026-09-28
-**QA Gate:** `ls-artifact-qa` (visual / brand / UX / accessibility / content)
+**Series:** AI-Native Organizations (11 posts)
+**Post:** 8
+**Framework Layer:** G (Governance)
+**Source of truth reviewed:** `post-08/draft-v1.md`, `post-08/feed-v1.md`
+**Reviewed artifacts:** `research-evidence.md`, `x-thread.md`, `carousel-copy.md`, `substack-section.md`, `video-script.md`
+**Status:** Draft (not yet published)
 
-## Five-Pass Verdict Table
+## Summary
 
-| Pass | Verdict | Notes |
-|------|---------|-------|
-| Visual QA | PENDING RENDER | Copy complete for 4-card set (Reservations → Answers → Policy → Adoption) per plan §4; PNGs not yet generated |
-| Brand QA | PENDING RENDER | Copy carries no palette/type assets; enforcement applies at render (80/10/10, Arial scale, official logos, tagline) |
-| UX QA | PASS (copy) | One primary CTA (end card); cards follow 4-card narrative with single dominant idea each |
-| Accessibility QA | PENDING RENDER | Contrast measurement + alt-text binding occur at render/post level |
-| Content QA | PASS | Every claim traceable per `research-evidence.md`; excluded claims absent; no emojis; builder register |
+| Check | Result | Notes |
+|---|---|---|
+| Style and copy alignment | PASS | Titles, thesis, CTA, hashtags, and G (Governance) framework layer align with `draft-v1.md` and `feed-v1.md`. |
+| Factual discipline | PASS | No new facts, metrics, clients, deployments, revenue, or evidence were added. Claims remain traceable to draft statements. |
+| Tone and format rules | PASS | No emojis. No em dashes. Plain English, professional, executive tone. `LightSpeed Holdings™` appears on first mention in each rewritten document. |
+| CTA and hashtags | PASS | CTA matches draft: follow the series and download the Malawi Agentic AI Monitor. Hashtags match draft set. |
+| Render/visual QA | PENDING | Placeholders exist in `visuals/`; final brand-approved render pending. No visual render was reviewed in this pass. |
+| Publication status | PASS (draft) | Post 8 is a draft and is not claimed as published. |
 
-**VERDICT (copy): APPROVE ,  render + re-run required before schedule (G3/G6 gate). Em dashes: 0 occurrences. Unslop rule 13 satisfied (draft and all supporting files enforced).**
+## File-Level Notes
 
-## Content QA Detail
+- `research-evidence.md`: Claim-to-source map includes only claims present in the draft; statuses used are Verified, Internal governance rule, and Needs verification.
+- `x-thread.md`: 8 tweets, numbered `1/8` to `8/8`, each within 280 characters; ends with CTA and hashtags.
+- `carousel-copy.md`: 5 cards (cover, 3 content, 1 CTA); copy kept tight and aligned to draft.
+- `substack-section.md`: 348 words; aligned to draft thesis and structure.
+- `video-script.md`: 75 seconds total, 7 shots; includes on-screen text and voiceover.
 
-- [x] Four reservations framed as design requirements, not arguments (matches Reservations Playbook structure)
-- [x] Card copy traceable to `post-08/carousel-copy.md` ,  4 content cards + CTA end card
-- [x] Tier sequence `autonomous → HITL-approved → reviewed → snoozed → cleared` exact per ADR-017
-- [x] DPA 2017/2024 cited as statute, not paraphrased beyond source; no penalty amounts or MACRA positions attributed
-- [x] No invented statistics (+30% productivity, SME leapfrog, subscriber projections all absent)
-- [x] No emojis; builder register; first-person plural for company work
-- [x] Framework layer G named in draft header and hook ("G (Governance)")
-- [x] Malawi/SADC context present (DPA, MACRA, National AI Strategy, SADC framework, UNDP)
-- [x] `™` on first company mention ("LightSpeed Holdings Limited™" in draft hook)
-- [x] CTA: Download the Malawi Agentic AI Monitor (standard series CTA)
-- [x] Hashtags: 5 (#AgenticAI #AIGovernance #Malawi #SADC #DigitalTransformation)
-- [x] Length: draft within 1,200–1,800 word spec (10.7 KB markdown ≈ 1,500 words)
-- [x] CEO review status: pending batch (Posts 4–11 submitted together; only Posts 1–3 approved via CEO-review-batch-1.md 2026-09-28)
+## Claims Marked Needs Verification
 
-## Brand QA Checklist (pre-render)
+- Malawi's Data Protection Act (2017), as amended in 2024, and GDPR-grade handling as the baseline reference (confirm applicable scope for the specific use case before external publication).
+- The four recurring concerns in Malawi and across SADC are framed as concerns heard in context; confirm phrasing with field evidence if used as a research claim.
 
-- [ ] Palette 80% navy / 10% red / 10% cyan at `--tolerance 3` → 100% on-palette
-- [ ] Arial type scale (36/32/28/24/18/16/14/13/12pt)
-- [ ] Official logos only (`icononly_transparent.png` on navy / `fulllogo_transparent.png` on white)
-- [ ] Tagline "ASPIRE. ACT. ACHIEVE." exact on navy surfaces
-- [ ] Dimensions 1200×627 per card
+## Open Items
 
-## Accessibility QA (at render)
-
-- [ ] Contrast ≥ 4.5:1 body / ≥ 3:1 large text on all pairs
-- [ ] Color not the only signal (chips carry labels, indicators numeric)
-- [ ] Alt text bound at post level: hero = "AI Governance in Malawi"; cards mirror titles
-
-## Visual QA (at render)
-
-- [ ] Hierarchy: one dominant element per card
-- [ ] 4px-grid spacing, 64px inset, no clipping/overflow
-- [ ] Part indicators `n / 4` on every card
-
-## Notes
-
-- Post 8 is a policy-edition post: copy approved for CEO review; visuals follow the plan's Post 8 spec (4-card Reservations→Answers→Policy→Adoption; 4-quadrant Reservations vs Engineering; timeline Strategy→Act→Law).
-- Render + `ls-artifact-qa` re-run required before enqueue (Phase Gate: VISUALS → QA → SCHEDULE).
-
-**QA Gate:** `ls-artifact-qa` ,  copy **APPROVE**, render **PENDING**
-**Review Date:** 2026-09-28
+- Final brand-approved visual render and visual QA remain pending.
+- Confirm legal reference scope for the DPA/GDPR baseline claim before external publication.

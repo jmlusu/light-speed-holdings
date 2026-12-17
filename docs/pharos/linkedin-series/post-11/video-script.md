@@ -1,30 +1,41 @@
-# Video Script - Post 11: Lessons From Building LightSpeed
+# Video Script - Post 11: Lessons from Building an AI-Native Organisation
 
-**Series:** AI-Native Organizations (11 posts)
-**Post:** 11 (series close)
-**Format:** 60–90 second script, 7-shot list
-**Generated:** 2026-09-28
+**Source:** `post-11/draft-v1.md`
+**Status:** Draft (not yet published)
+**Target length:** 75-90 seconds
+**Format:** 7 shots
 
-## Shot List
+## Shot 1 (0-10s)
 
-| Shot | Duration | Visual | Script |
-|------|----------|--------|--------|
-| 1 | 0–8s | LightSpeed logo on navy background, `™` mark | "LightSpeed Holdings Limited™" |
-| 2 | 8–22s | Messy accretion visual (scattered scripts) resolving into one registry grid, counter 152 → 90 | "I built capability before I built measurement. The registry came back at 152 agents, most dormant. Consolidating to 90 changed everything." |
-| 3 | 22–36s | Three breakthrough cards: Queue → Matrix → Honest numbers | "Three shifts: queues before chat, one matrix for everyone, and publishing the ugly numbers." |
-| 4 | 36–52s | Six lesson chips building: Registry / Failures / Autonomy / One standard / Sovereignty / Cost | "Six lessons: the registry is the product. Reliability failures are governance data. Autonomy is earned per action class." |
-| 5 | 52–66s | Inversion arrow: Registry → Queue → KPIs → Forbidden list → Tier → Agents | "Starting again, I would invert: registry, queue, three honest KPIs, forbidden list, one tier - then agents." |
-| 6 | 66–80s | Framework final: H → A → O → M → T → G → V with 90 / 20 / 5 counters | "Ninety agents, twenty departments, five-tier governance. Capability with discipline is a company you can hand to an auditor." |
-| 7 | 80–90s | Call to action + fade: Malawi Agentic AI Monitor, website URL | "Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context. LightspeedHoldings.vercel.app" |
+**On-screen text:** Lessons from building an AI-native organisation
+**VO:** "What does building an AI-native organisation actually teach you? At LightSpeed Holdings™, the biggest lessons were about design, not just tools."
 
-## Script Narrative (Full)
+## Shot 2 (10-22s)
 
-"LightSpeed Holdings Limited™: ten posts, one framework, and the honest close. I built capability before I built measurement: agents before the queue, the queue before the registry. When I enforced the registry (ADR-032) it came back at 152 agents, most dormant; consolidating to 90 made every other claim checkable. Three shifts turned it into a company: queues before chat, one five-tier matrix for every department, and publishing ugly numbers: utilization at 1.5 percent against an 80 percent target, nulls rendered honestly, never hardcoded. Six lessons: the registry is the product. Reliability failures are governance data. Autonomy is earned per action class. One human standard, uniformly. Sovereignty is a default you install. Cost is a dial you watch. Starting again, I would invert: registry, queue, three honest KPIs, forbidden list, one tier, then agents. Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context."
+**On-screen text:** 1. Start with the organisation, not the tool.
+**VO:** "Lesson one: start with the organisation. Define the work, the owner, decision rights, data boundaries, and what success looks like."
 
-## Technical Notes
+## Shot 3 (22-34s)
 
-- Duration: 60–90 seconds
-- Voice: CEO "builder-writer-advocate" - first-person singular for this lessons post (series designated Post 11 voice), professional and authoritative
-- Brand enforcement: navy/red/cyan palette, Arial type scale, `™` on first company mention, no emojis
-- Output format: MP4 via ComfyUI pipeline or Vite React SPA demo
-- Captions: burned-in, sentence case, no emoji
+**On-screen text:** 2. Governance is not a later phase.
+**VO:** "Lesson two: governance is not a later phase. Approval tiers, audit logs, data boundaries, and escalation paths must be designed in from the start."
+
+## Shot 4 (34-48s)
+
+**On-screen text:** 3. Bounded systems scale better.
+**VO:** "Lesson three: bounded systems scale better than clever ones. Use practical controls: a registry, a task queue, a bounded tool sandbox, and a five-tier approval model."
+
+## Shot 5 (48-62s)
+
+**On-screen text:** 4. Evidence matters more than claims.
+**VO:** "Lesson four: evidence matters more than claims. Measure what matters, report uncomfortable numbers, and use n/a when data does not exist."
+
+## Shot 6 (62-76s)
+
+**On-screen text:** 5. Local context is a design input. 6. Humans remain accountable.
+**VO:** "Lesson five: local context is a design input. In Malawi and SADC, bandwidth, data protection, trust, and cost discipline shape the system. Lesson six: humans remain accountable for direction and judgment."
+
+## Shot 7 (76-90s)
+
+**On-screen text:** Humans authorize. Agents act. Value is verified.
+**VO:** "The framework is simple. Humans authorize. Agents act. Orchestration orders. Memory persists. Tools stay sandboxed. Governance gates. Value is verified. Follow the series and download the Malawi Agentic AI Monitor."

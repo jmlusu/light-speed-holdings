@@ -1,49 +1,46 @@
 # Carousel Copy - Post 10: What Should an AI Agent Decide?
 
-**Card structure (per plan §4):** 4 cards: Human-only → Shared → Agent-only → Forbidden
+**Source:** `post-10/draft-v1.md`
+**Status:** Draft (not yet published)
+**Format:** 5 cards (cover + 3 content + CTA)
 
-## Card 1: Human-Only
+## Card 1 (Cover)
 
-**Title:** Humans Decide
+**Title:** What Should an AI Agent Decide?
+**Line:** A decision-rights guide for leaders.
+**Footer:** LightSpeed Holdings™ | AI-Native Organisations Series
 
-**Key Point:**
-- Strategy, ethics, leadership, final accountability (H layer)
-- Governance changes: matrix, registry, tier assignments
-- Tier promotion: raising an action class to Tier 1
-- Accountable party is always a named human
+## Card 2
 
-## Card 2: Shared (The Working Middle)
+**Title:** The Risk of Unclear Boundaries
+**Body:**
+- Too much freedom creates risk.
+- Too little freedom loses value.
+- The boundary is a management decision.
 
-**Title:** Shared Decisions
+## Card 3
 
-**Key Point:**
-- Tier 2: agent proposes, human approves before execution (external sends, data access, spend in envelope)
-- Tier 3: agent executes, human reviews after (customer commitments, contract language)
-- Tier 4: paused pending human clearance (new integrations, novel action classes)
+**Title:** Five Approval Tiers
+**Body:**
+- Autonomous: routine, no external commitment, no treasury movement.
+- HITL-approved: data access or customer-facing outcomes.
+- Reviewed: policy, budget, or material operating changes.
+- Snoozed: high-impact action deferred for a human decision.
+- Cleared: treasury, external commitments, or legal/regulatory consequences.
 
-## Card 3: Agent-Only
+## Card 4
 
-**Title:** Agent Decides
+**Title:** Ask Before the Agent Acts
+**Body:**
+- What is the action?
+- What is the risk if it goes wrong?
+- Who is accountable?
+- What log will exist?
+- Can it be reversed?
 
-**Key Point:**
-- Tier 1 autonomous actions, audited after the fact
-- Format normalization, routing, internal drafting, routine status updates
-- Earned per action class through measured reliability
-- Bounded by the seven-tool sandbox even when autonomous
+## Card 5 (CTA)
 
-## Card 4: Forbidden
-
-**Title:** Tier 5: Not Delegable
-
-**Key Point:**
-- Secret exfiltration
-- Self-modifying governance
-- Unauthorized tier changes
-- Irreversible external commitments without human co-signature
-- A model proposing its own promotion is a violation, not a request
-
-## CTA Card (end card)
-
-**Title:** Download the Monitor
-
-**Key Point:** Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
+**Title:** Appropriate Autonomy
+**Body:** Define the action, risk tier, human owner, approval path, and audit log before deployment.
+**CTA:** Follow the series. Download the Malawi Agentic AI Monitor.
+**Hashtags:** #AIGovernance #AgenticAI #DecisionRights #Malawi #SADC #ResponsibleAI

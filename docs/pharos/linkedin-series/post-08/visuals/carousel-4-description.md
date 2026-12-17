@@ -15,7 +15,7 @@
   * MACRA compliance vs. SADC recommendations
   * Four reservations mapped to SADC principles
 - Member state connections showing cross-border coordination
-- LightSea brand colors for SADC (blue/white) vs. Malawi (national colors accented)
+- LightSpeed brand colors for SADC (blue/white) vs. Malawi (national colors accented)
 - Compliance synchronization markers: "aligned", "partially aligned", "not yet aligned"
 - Title: "SADC Framework Integration with Malawi AI Governance"
 

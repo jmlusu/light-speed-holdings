@@ -1,44 +1,25 @@
-# Substack Section - Post 8: AI Governance in Malawi
+# Substack Section: Post 8 - AI Governance in Malawi: From Policy Questions to Operating Design
 
 **Series:** AI-Native Organizations (11 posts)
 **Post:** 8
-**Issue:** November digest - "AI-Native Organizations: Use Cases & Governance" (policy brief component)
+**Framework Layer:** G (Governance)
+**Source of truth:** `post-08/draft-v1.md`, `post-08/feed-v1.md`
+**Status:** Draft (not yet published)
 
-## Monthly Digest Slice
+## Section Draft
 
-This issue's policy brief: AI governance in Malawi. The four reservations every SADC institution raises: bandwidth, data, debt, skepticism, mapped to engineering mechanisms, plus the policy landscape those mechanisms must satisfy.
+When leaders in Malawi discuss AI governance, the conversation often starts with policy. Policy matters. But policy alone does not answer the operating question: how should an organisation actually design, deploy, and supervise AI agents in a way that is safe, lawful, and useful in Malawi?
 
-### The Four Reservations, Engineered
+At LightSpeed Holdings™, we treat governance as an operating design problem. This is the G (Governance) layer of the H-A-O-M-T-G-V framework. The goal is not to produce a document that sounds reassuring. The goal is to build an operating model where the controls are visible in daily work.
 
-**1. "Won't work in low bandwidth."** We operate in this reality daily. Offline-capable runtimes, local models where the workload allows, messaging-native interfaces, PWA queues that buffer until the link returns. Governance version: a Tier-3 review request reaches the named human on the channel they already use, carries the context to decide, and expires through the approval sweep if unanswered. If oversight requires a dashboard nobody can load, you have a screenshot habit, not oversight.
+Four concerns come up repeatedly in Malawi and across SADC. Low bandwidth is a design constraint, so systems should handle intermittent connectivity, lightweight workflows, and offline-capable operation where needed. Data protection is a governance question: organisations need clear data handling rules, sovereign data defaults, access controls, and audit records. Our baseline is Malawi's Data Protection Act (2017), as amended in 2024, plus GDPR-grade handling. Technology debt and lock-in require modular design, visible variable cost, and the ability to exit without rebuilding everything; a 90-day pilot is a practical way to test value before scale. Past AI failures call for bounded scope, human approval for material decisions, audit logs, and honest reporting on what works and what does not.
 
-**2. "Where does the data go?"** Malawi's Data Protection Act 2017 (amended 2024) plus GDPR-grade handling as default. Data stays in-country; no foreign-owned models touch personal data without in-country safeguards; model deployments are registered like agents with scope, permissions, and a named owner. The registry is what an auditor reads to answer "who can see what." Data-access actions default to Tier 2 (HITL-approved) or higher; every decision logs who, what, when, and tier.
+In a governed AI-native organisation, governance shows up in the system itself: named human owners for decisions, defined agent roles and boundaries, a five-tier approval structure for agent actions, a bounded tool sandbox, audit logs for decisions and task execution, and clear escalation when an agent reaches its limit. The point is not to slow everything down. The point is to match the level of control to the level of risk.
 
-**3. "Technology debt and lock-in."** A 90-day pilot, no rip-and-replace, no multi-year lock-in, variable cost visible from week one: the cost curve is a dial, not a contract. KPI-003 (Agent Utilization) and KPI-004 (Build Success Rate) are computed from real sources, because a KPI you cannot trace is a KPI you should not quote to a board. And we track our own debt: ADR-032 consolidated stray scripts and session prompts into one registry, the precondition for scaling, not a cleanup project.
+A practical starting point for a Malawian institution is small and concrete: one department, one low-risk use case, 3 to 5 agents, clear decision rights, sovereign data defaults, and an audit log from day one. Run a 90-day pilot and review evidence before scaling.
 
-**4. "AI failed before."** The answer is not that AI is different now; it is that governance is the product. Five-tier HITL (ADR-017): autonomous → HITL-approved → reviewed → snoozed → cleared. Approval sweep, audit log, circuit breakers, honesty badges: mechanisms, not slogans. Autonomy is earned per action class, never granted at onboarding.
+Good AI governance is not about saying yes or no to AI. It is about deciding where AI can help, where humans must decide, and how the organisation proves that the boundary is being respected.
 
-### The Policy Landscape
+*Follow the series. Download the Malawi Agentic AI Monitor to explore how these patterns apply in the Malawian context.*
 
-- **DPA 2017/2024**: the floor for any agent handling personal data
-- **MACRA**: answers our gate model gives mechanically: who authorized this action, by name, is it logged, can the principal delegate less tomorrow
-- **National AI Strategy consultation**: the moment to argue governance belongs in architecture, not policy documents alone
-- **SADC Agentic AI Governance Framework**: a design that satisfies Malawi should travel regionally
-- **UNDP and development partners**: fund pilots, so they care most about the 90-day, visible-cost answer
-
-Every one of these asks: who decides, on what basis, how would we know? That is the G layer's design question verbatim. You do not need perfect regulation to install gates: you need a registry, a queue, an approval matrix, and an audit log.
-
-### Key Takeaways
-
-- Treat reservations as design requirements, not objections
-- Map each reservation to a mechanism: bandwidth → offline/messaging queues; data → DPA defaults + readable registry; debt → 90-day pilot with visible cost; skepticism → five-tier HITL with audit logs
-- Brief the regulator with structure, not slides: show the registry, the approval matrix, and a decision's audit trail
-- Governance in the architecture, not in the prompt
-
-### CTA
-
-Download the Malawi Agentic AI Monitor to explore how these patterns apply in-Malawi context.
-
-### Archive Link
-
-Previous issues compile Posts 1–8. Post 9 (measurement frameworks) arrives next; the policy brief for this digest synthesizes Posts 8–10.
+#AIGovernance #Malawi #SADC #AgenticAI #ResponsibleAI #DataProtection

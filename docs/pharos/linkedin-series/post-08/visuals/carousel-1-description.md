@@ -16,7 +16,7 @@
   * "Data localization requirements"
   * "Penalty structures (MK amounts)"
 - Compliance tracker: "Fully compliant", "Partially compliant", "Non-compliant" status per year
-- LightSea brand colors marking different periods
+- LightSpeed brand colors marking different periods
 - Title: "DPA 2017/2024 Compliance Timeline for Malawi"
 
 **Purpose:** Illustrates the evolution of data protection law in Malawi and key provisions that govern AI data practices.

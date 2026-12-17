@@ -12,7 +12,7 @@
   * "Governance Compliance Status" - real-time compliance percentage
   * "Innovation Pipeline" - new agents/in development count
 - Alert indicators for thresholds breached or attention needed
-- LightSea brand color scheme with status colors (green healthy, yellow warning, red critical)
+- LightSpeed brand color scheme with status colors (green healthy, yellow warning, red critical)
 - Time range selector (24h, 7d, 30d, custom)
 - Title: "Real-Time Value Monitoring for AI-native Organizations"
 
