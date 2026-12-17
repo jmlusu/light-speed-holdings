@@ -52,37 +52,37 @@ export const WhoWeAreHero: React.FC<WhoWeAreHeroProps> = () => {
         <div className="max-w-3xl space-y-8">
           <div className="inline-flex items-center gap-3">
             <span className="w-2 h-2 shrink-0 bg-ls-red" aria-hidden="true" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ls-red-bright sm:text-xs sm:tracking-[0.28em]">
+            <span className="typ-eyebrow text-ls-red-bright">
               01 · The AI-Native Company Builder
             </span>
           </div>
 
-          <h1 className="text-[2.9rem] sm:text-6xl lg:text-[6.5rem] font-bold tracking-[-0.04em] leading-[0.95] font-display">
+          <h1 className="typ-h1-display">
             <Headline text={companyIdentity.northStar} />
           </h1>
 
           <div className="h-px w-24 bg-ls-red" aria-hidden="true" />
 
-          <p className="text-lg md:text-2xl leading-relaxed text-white/90 max-w-2xl">
+          <p className="typ-subtitle max-w-2xl">
             LightSpeed Holdings builds intelligent businesses by bringing artificial
             intelligence, operating architecture, governance and human authority together as
             one integrated system.
           </p>
-          <p className="text-base md:text-lg leading-relaxed text-white/70 max-w-2xl">
+          <p className="typ-subtitle max-w-2xl text-white/70">
             For organisations across Malawi, Southern Africa and the wider African continent.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
               href="#our-story"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-ls-red-cta text-white font-bold text-xs tracking-[0.2em] uppercase transition-colors hover:bg-white hover:text-ls-navy"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 typ-button bg-ls-red-cta text-white hover:bg-white hover:text-ls-navy"
             >
               <span>Explore Our Story</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 border border-white/50 text-white font-bold text-xs tracking-[0.2em] uppercase transition-colors hover:bg-white/10 hover:border-white"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 border border-white/50 typ-button text-white hover:bg-white/10 hover:border-white"
             >
               <span>Start a Conversation</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

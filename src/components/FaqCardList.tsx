@@ -60,7 +60,7 @@ export const FaqCardList: React.FC<FaqCardListProps> = ({ theme }) => {
             >
               <div>
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-body font-bold uppercase tracking-wider ${
+                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full typ-eyebrow ${
                     isLight ? 'bg-cyan-50 text-cyan-700 border border-cyan-200' : 'bg-cyan-950/60 text-cyan-300 border border-cyan-800/40'
                   }`}>
                     <ShieldCheck className="w-3.5 h-3.5" />
@@ -73,7 +73,7 @@ export const FaqCardList: React.FC<FaqCardListProps> = ({ theme }) => {
 
                 <h3
                   onClick={() => toggleFaq(faq.id)}
-                  className={`text-lg sm:text-xl font-bold font-display tracking-tight cursor-pointer flex items-center justify-between gap-4 select-none ${
+                  className={`text-lg sm:text-xl cursor-pointer flex items-center justify-between gap-4 select-none ${
                     isLight ? 'text-ls-navy hover:text-ls-red' : 'text-white hover:text-ls-cyan'
                   }`}
                 >
@@ -83,12 +83,12 @@ export const FaqCardList: React.FC<FaqCardListProps> = ({ theme }) => {
 
                 {(isOpen || searchQuery.length > 0) && (
                   <div className="mt-4 pt-4 border-t border-slate-200 dark:border-white/10 animate-in fade-in duration-200 space-y-3">
-                    <p className={`text-sm sm:text-base leading-relaxed ${isLight ? 'text-slate-700' : 'text-slate-200'}`}>
+                    <p className={`typ-body ${isLight ? 'text-slate-700' : 'text-slate-200'}`}>
                       {faq.answer}
                     </p>
 
                     {/* Evidence Sources footer */}
-                    <div className="pt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-body">
+                    <div className="pt-2 flex flex-wrap items-center gap-1.5 typ-caption">
                       <span className={isLight ? 'text-slate-400 font-bold' : 'text-slate-500 font-bold'}>Evidence:</span>
                       {faq.evidence.map((ev, i) => (
                         <span
@@ -106,7 +106,7 @@ export const FaqCardList: React.FC<FaqCardListProps> = ({ theme }) => {
               {!isOpen && searchQuery.length === 0 && (
                 <button
                   onClick={() => toggleFaq(faq.id)}
-                  className={`mt-6 pt-3 text-xs font-bold tracking-widest uppercase flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  className={`mt-6 pt-3 typ-button transition-colors cursor-pointer ${
                     isLight ? 'text-ls-red hover:text-ls-navy' : 'text-ls-cyan hover:text-white'
                   }`}
                 >
@@ -121,13 +121,13 @@ export const FaqCardList: React.FC<FaqCardListProps> = ({ theme }) => {
 
       {filteredFaqs.length === 0 && (
         <div className={`text-center py-16 rounded-3xl ${isLight ? 'bg-white border border-slate-200' : 'bg-ls-navy/60 border border-white/10'}`}>
-          <p className={`text-sm ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+          <p className={`typ-body text-sm ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
             No questions match your search.
           </p>
         </div>
       )}
 
-      <div className={`text-center pt-4 text-sm ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
+      <div className={`text-center pt-4 typ-caption ${isLight ? 'text-slate-600' : 'text-slate-400'}`}>
         <span>Can&apos;t find the answer? </span>
         <a
           href="/contact"
