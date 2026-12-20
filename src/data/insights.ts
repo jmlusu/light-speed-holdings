@@ -19,8 +19,6 @@ export interface InsightArticle {
   readMins: number;
   publishedAt: string; // ISO date
   source: string; // first-party provenance (honesty grounding)
-  /** Dated correction note rendered above the body; body text stays unchanged for the audit trail. */
-  correction?: { date: string; text: string };
   seo?: { title: string; description: string }; // head metadata; title <=~65ch, description <=~155ch
   blocks: InsightBlock[];
   relatedSolutions: string[]; // solution slugs (siteContent.ts `solutions`)
@@ -294,7 +292,6 @@ export const insightArticles: InsightArticle[] = [
     },
     source:
       'src/ai_company/llm/model_router.py, src/ai_company/llm/client.py, harness/research/2026-10-21-open-source-ecosystem-analysis.md.',
-    correction: { date: '2026-10-25', text: 'Correction (2026-10-25): the canonical operating model is 90 roles: 89 AI agents plus 1 Human CEO. Earlier wording in this article counted 91 agents by treating the Human CEO as an AI agent. The body is left unchanged for the audit trail.' },
     blocks: [
       { kind: 'h', text: 'The 80% discount claim' },
       {
@@ -372,7 +369,6 @@ export const insightArticles: InsightArticle[] = [
     },
     source:
       'docs-site/src/content/docs/commercial/pricing.mdx, docs/COMMERCIAL_PRICING.md, src/ai_company/llm/cost_tracker.py.',
-    correction: { date: '2026-10-25', text: 'Correction (2026-10-25): the canonical operating model is 90 roles: 89 AI agents plus 1 Human CEO. Earlier wording in this article counted 91 agents by treating the Human CEO as an AI agent. The body is left unchanged for the audit trail.' },
     blocks: [
       { kind: 'h', text: 'The fixed-retainer problem' },
       {
@@ -426,7 +422,6 @@ export const insightArticles: InsightArticle[] = [
     },
     source:
       'src/ai_company/orchestrator/approval.py, src/ai_company/governance/.',
-    correction: { date: '2026-10-25', text: 'Correction (2026-10-25): the canonical operating model is 90 roles: 89 AI agents plus 1 Human CEO. Earlier wording in this article counted 91 agents by treating the Human CEO as an AI agent. The body is left unchanged for the audit trail.' },
     blocks: [
       { kind: 'h', text: 'Why a generic human review step is insufficient' },
       {
@@ -476,7 +471,6 @@ export const insightArticles: InsightArticle[] = [
     },
     source:
       'company-registry.yaml, src/ai_company/orchestrator/message_bus.py, src/ai_company/orchestrator/approval.py.',
-    correction: { date: '2026-10-22', text: 'Correction (2026-10-22): Jessica, Chen, Grace, David, Marcus, Aisha, and Samuel are role-level examples from a 90-role demo manifest. They are not canonical shipped registry identities. `company-registry.yaml` declares the live agent set: 20 departments and 90 operating roles, including 89 AI agents and the Human CEO, plus one additional human-gated role. The counts and role shapes are accurate; do not read the individual names as deployed staff.' },
     blocks: [
       { kind: 'h', text: 'A registry, not a prompt' },
       {
@@ -682,7 +676,6 @@ export const insightArticles: InsightArticle[] = [
     },
     source:
       'src/ai_company/orchestrator/approval.py, MISSION_AND_VISION.md.',
-    correction: { date: '2026-10-25', text: 'Correction (2026-10-25): the canonical operating model is 90 roles: 89 AI agents plus 1 Human CEO. Earlier wording in this article counted 91 agents by treating the Human CEO as an AI agent. The body is left unchanged for the audit trail.' },
     blocks: [
       {
         kind: 'p',
@@ -746,7 +739,6 @@ export const insightArticles: InsightArticle[] = [
     },
     source:
       'MISSION_AND_VISION.md, company-registry.yaml.',
-    correction: { date: '2026-10-25', text: 'Correction (2026-10-25): the canonical operating model is 90 roles: 89 AI agents plus 1 Human CEO. Earlier wording in this article counted 91 agents by treating the Human CEO as an AI agent. The body is left unchanged for the audit trail.' },
     blocks: [
       {
         kind: 'quote',

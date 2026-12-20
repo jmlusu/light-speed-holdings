@@ -34,7 +34,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ theme, id }) => {
               <span className="text-xs font-bold tracking-widest uppercase text-ls-red">
                 Honest Answers
               </span>
-              <h2 className={`mt-4 text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[0.96] font-display ${
+              <h2 className={`mt-4 typ-h2 ${
                 isLight ? 'text-ls-navy' : 'text-white'
               }`}>
                 Frequently Asked Questions
@@ -59,7 +59,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ theme, id }) => {
                     }`}
                   >
                     <summary
-                      className={`flex items-start justify-between gap-6 py-6 cursor-pointer list-none text-lg sm:text-xl font-bold font-display leading-snug transition-colors ${
+                      className={`flex items-start justify-between gap-6 py-6 cursor-pointer list-none typ-body leading-snug transition-colors ${
                         isLight ? 'text-ls-navy hover:text-ls-red' : 'text-white hover:text-ls-cyan'
                       }`}
                     >

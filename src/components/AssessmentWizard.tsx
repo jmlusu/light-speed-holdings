@@ -375,7 +375,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({
 
             {/* Question Title & Lead */}
             <div className="mb-8">
-              <h3 className={`text-base sm:text-lg font-bold leading-snug mb-2 ${
+              <h3 className={`text-base sm:text-lg font-bold leading-snub mb-2 ${
                 isLight ? 'text-ls-navy' : 'text-ls-white'
               }`}>
                 {activeDomain.question}
@@ -420,7 +420,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2 mb-1 flex-wrap">
-                        <span className={`font-bold text-sm tracking-tight ${
+                        <span className={`typ-caption ${
                           isSelected
                             ? isLight ? 'text-ls-navy font-extrabold' : 'text-ls-white font-extrabold'
                             : isLight ? 'text-ls-navy' : 'text-ls-white'
@@ -431,7 +431,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({
                           {option.level}
                         </span>
                       </div>
-                      <p className={`text-xs leading-relaxed ${
+                      <p className={`typ-body ${
                         isLight ? 'text-ls-grey-dark' : 'text-ls-grey-light-text'
                       }`}>
                         {option.description}
@@ -460,7 +460,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({
                 type="button"
                 onClick={handleNext}
                 disabled={selectedOptionIndex === undefined}
-                className={`btn-milled btn-milled-primary px-7 py-3 rounded-full font-bold text-xs tracking-widest uppercase transition-all flex items-center gap-2.5 ${
+                className={`btn-milled btn-milled-primary px-7 py-3 rounded-full typ-button transition-all flex items-center gap-2.5 ${
                   selectedOptionIndex === undefined ? 'opacity-40 cursor-not-allowed' : ''
                 }`}
               >
@@ -524,7 +524,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({
                           <div className="w-8 h-8 rounded-xl bg-ls-cyan/10 flex items-center justify-center text-ls-cyan">
                             {React.createElement(domain.icon, { className: 'w-4 h-4' })}
                           </div>
-                          <h3 className={`font-display font-bold text-base tracking-tight ${
+                          <h3 className={`typ-h3 ${
                             isLight ? 'text-ls-navy' : 'text-ls-white'
                           }`}>
                             {domain.title}
@@ -544,7 +544,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({
                     </div>
 
                     <div className="pt-3">
-                      <span className="font-body text-[9px] font-bold tracking-widest text-ls-red uppercase block mb-1">
+                      <span className="typ-caption text-ls-red uppercase block mb-1">
                         RECOMMENDED ACTION
                       </span>
                       <p className={`text-xs font-medium leading-relaxed ${
