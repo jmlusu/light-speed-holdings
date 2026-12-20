@@ -37,8 +37,7 @@ describe('canonical agent counts', () => {
 
 /**
  * Copy guard. Published insight articles keep their original body text for the
- * audit trail and carry a dated correction note instead (see `correction` in
- * src/data/insights.ts). Their historical titles are mirrored in siteContent.ts.
+ * audit trail. Their historical titles are mirrored in siteContent.ts.
  * The claims registry keeps historical counts on purpose.
  */
 const ALLOWED: { file: string; patterns: string[] }[] = [

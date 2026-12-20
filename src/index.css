@@ -255,6 +255,112 @@ input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:f
   }
 }
 
+/* ── Section 6: Typography System ──────────────────────────────────────────── */
+:root {
+  --typ-h1-clamp: clamp(2rem, 5vw + 1rem, 3.5rem);
+  --typ-h1-line-height: 1.1;
+  --typ-h1-letter-spacing: -0.02em;
+
+  --typ-h2-clamp: clamp(1.75rem, 4vw + 0.8rem, 2.75rem);
+  --typ-h2-line-height: 1.2;
+  --typ-h2-letter-spacing: -0.015em;
+
+  --typ-h3-clamp: clamp(1.5rem, 3vw + 0.6rem, 2rem);
+  --typ-h3-line-height: 1.3;
+  --typ-h3-letter-spacing: -0.01em;
+
+  --typ-subtitle-clamp: clamp(1.25rem, 2.5vw + 0.5rem, 1.75rem);
+  --typ-subtitle-line-height: 1.4;
+  --typ-subtitle-letter-spacing: 0;
+
+  --typ-body-clamp: clamp(1rem, 1.5vw + 0.4rem, 1.25rem);
+  --typ-body-line-height: 1.6;
+  --typ-body-letter-spacing: 0;
+
+  --typ-eyebrow-font-size: clamp(0.75rem, 1.5vw + 0.2rem, 1rem);
+  --typ-eyebrow-line-height: 1.5;
+  --typ-eyebrow-letter-spacing: 0.15em;
+
+  --typ-caption-font-size: clamp(0.75rem, 1.2vw + 0.3rem, 0.875rem);
+  --typ-caption-line-height: 1.4;
+  --typ-caption-letter-spacing: 0.05em;
+
+  --typ-button-font-size: 0.875rem;
+  --typ-button-line-height: 1.5;
+  --typ-button-letter-spacing: 0.05em;
+}
+
+@layer utilities {
+  .typ-h1 {
+    font-family: var(--font-display, Arial, Helvetica, sans-serif);
+    font-size: var(--typ-h1-clamp);
+    line-height: var(--typ-h1-line-height);
+    letter-spacing: var(--typ-h1-letter-spacing);
+    font-weight: 700;
+  }
+
+  .typ-h1-display {
+    font-size: clamp(3rem, 6vw + 1.5rem, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  .typ-h2 {
+    font-family: var(--font-display, Arial, Helvetica, sans-serif);
+    font-size: var(--typ-h2-clamp);
+    line-height: var(--typ-h2-line-height);
+    letter-spacing: var(--typ-h2-letter-spacing);
+    font-weight: 700;
+  }
+
+  .typ-h3 {
+    font-family: var(--font-display, Arial, Helvetica, sans-serif);
+    font-size: var(--typ-h3-clamp);
+    line-height: var(--typ-h3-line-height);
+    letter-spacing: var(--typ-h3-letter-spacing);
+    font-weight: 700;
+  }
+
+  .typ-subtitle {
+    font-size: var(--typ-subtitle-clamp);
+    line-height: var(--typ-subtitle-line-height);
+    letter-spacing: var(--typ-subtitle-letter-spacing);
+    font-weight: 600;
+  }
+
+  .typ-body {
+    font-size: var(--typ-body-clamp);
+    line-height: var(--typ-body-line-height);
+    letter-spacing: var(--typ-body-letter-spacing);
+  }
+
+  .typ-eyebrow {
+    font-size: var(--typ-eyebrow-font-size);
+    line-height: var(--typ-eyebrow-line-height);
+    letter-spacing: var(--typ-eyebrow-letter-spacing);
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+
+  .typ-caption {
+    font-size: var(--typ-caption-font-size);
+    line-height: var(--typ-caption-line-height);
+    letter-spacing: var(--typ-caption-letter-spacing);
+    font-weight: 500;
+    font-size: 0.75rem;
+  }
+
+  .typ-button {
+    font-size: var(--typ-button-font-size);
+    line-height: var(--typ-button-line-height);
+    letter-spacing: var(--typ-button-letter-spacing);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+}
+
 /* ── Section 6: Long-Form Text High-Contrast Container Layer ── */
 .longform-contrast-layer {
   position: relative;

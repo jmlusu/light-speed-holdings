@@ -285,9 +285,7 @@ export const BeforeAfterWorkflow: React.FC<BeforeAfterWorkflowProps> = ({ theme 
               <span>WORKFLOW COLLAPSING ARCHITECTURE</span>
             </div>
 
-            <h2 className={`mt-6 text-4xl sm:text-6xl lg:text-7xl font-black font-display tracking-tight leading-[0.95] ${
-              isLight ? 'text-[#070A40]' : 'text-white'
-            }`}>
+            <h2 className={`mt-6 typ-h2 ${isLight ? 'text-[#070A40]' : 'text-white'}`}>
               Governed AI-Native Operations
             </h2>
           </div>
