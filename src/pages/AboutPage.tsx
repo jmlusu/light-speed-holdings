@@ -4,8 +4,6 @@ import { OurStorySection } from '../components/OurStorySection';
 import { WhatDefinesSection } from '../components/WhatDefinesSection';
 import { WhatWeBuildSection } from '../components/WhatWeBuildSection';
 import { FounderSection } from '../components/FounderSection';
-import { WhyMalawiSadcSection } from '../components/WhyMalawiSadcSection';
-import { PhilosophySection } from '../components/PhilosophySection';
 import { PharosSection } from '../components/PharosSection';
 import { MissionVisionValuesSection } from '../components/MissionVisionValuesSection';
 import { WhoWeAreCTASection } from '../components/WhoWeAreCTASection';
@@ -55,9 +53,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme }) => {
       </Reveal>
       <Reveal>
         <PharosSection theme={theme} />
-      </Reveal>
-      <Reveal>
-        <WhyMalawiSadcSection theme={theme} />
       </Reveal>
       <Reveal>
         <MissionVisionValuesSection theme={theme} />
