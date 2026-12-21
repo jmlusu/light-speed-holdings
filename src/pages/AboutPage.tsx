@@ -4,6 +4,7 @@ import { OurStorySection } from '../components/OurStorySection';
 import { WhatDefinesSection } from '../components/WhatDefinesSection';
 import { WhatWeBuildSection } from '../components/WhatWeBuildSection';
 import { FounderSection } from '../components/FounderSection';
+import { PhilosophySection } from '../components/PhilosophySection';
 import { PharosSection } from '../components/PharosSection';
 import { MissionVisionValuesSection } from '../components/MissionVisionValuesSection';
 import { WhoWeAreCTASection } from '../components/WhoWeAreCTASection';
