@@ -2,12 +2,11 @@ import React from 'react';
 import { WhoWeAreHero } from '../components/WhoWeAreHero';
 import { OurStorySection } from '../components/OurStorySection';
 import { WhatDefinesSection } from '../components/WhatDefinesSection';
+import { PhilosophySection } from '../components/PhilosophySection';
 import { WhatWeBuildSection } from '../components/WhatWeBuildSection';
 import { FounderSection } from '../components/FounderSection';
-
-import { PhilosophySection } from '../components/PhilosophySection';
-import { PharosSection } from '../components/PharosSection';
 import { MissionVisionValuesSection } from '../components/MissionVisionValuesSection';
+import { PharosSection } from '../components/PharosSection';
 import { WhoWeAreCTASection } from '../components/WhoWeAreCTASection';
 import { Reveal } from '../motion';
 import './about.css';
@@ -18,14 +17,14 @@ interface AboutPageProps {
 }
 
 /**
- * /about ? corporate identity and leadership (reconciled baseline, Option A).
+ * /about — corporate identity and leadership (reconciled baseline, Option A).
  *
  * A coherent institutional narrative: who LightSpeed Holdings is, why it exists,
  * what it believes, what it builds, and who leads it. The company story leads; the
  * founder reinforces the institution.
  *
- * Current section order (10): Hero, Our Story, What Defines Us, Our Capabilities,
- * Philosophy, Founder, Pharos, Why Malawi/SADC, Mission & Vision & Values, Closing CTA.
+ * Section order (9): Hero, Our Story, What Defines Us, Philosophy, Our Capabilities,
+ * Founder, Mission & Vision & Values, Pharos, Closing CTA.
  *
  * Evidence discipline: company facts come from `data/shipped/company.ts` and the
  * company registry; founder facts come from `data/shipped/founder.ts` (CEO-confirmed
@@ -45,22 +44,19 @@ export const AboutPage: React.FC<AboutPageProps> = ({ theme }) => {
         <WhatDefinesSection theme={theme} />
       </Reveal>
       <Reveal>
-        <WhatWeBuildSection theme={theme} />
+        <PhilosophySection theme={theme} />
       </Reveal>
       <Reveal>
-        <PhilosophySection theme={theme} />
+        <WhatWeBuildSection theme={theme} />
       </Reveal>
       <Reveal>
         <FounderSection theme={theme} />
       </Reveal>
       <Reveal>
-        <PharosSection theme={theme} />
-      </Reveal>
-      <Reveal>
-
-      </Reveal>
-      <Reveal>
         <MissionVisionValuesSection theme={theme} />
+      </Reveal>
+      <Reveal>
+        <PharosSection theme={theme} />
       </Reveal>
       <Reveal>
         <WhoWeAreCTASection theme={theme} />
